@@ -1637,6 +1637,15 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 }
 .gim.var i { color: #ffd06a; }
 
+/* v5.8 — 전투 HUD·기믹 칩 픽셀 아이콘 */
+.hpIcon .pix { width: 1.05rem; height: 1.05rem; }
+.goldBox .coin .pix { width: .95rem; height: .95rem; }
+.intent .int-ic { display: inline-flex; vertical-align: -2px; margin-right: .18rem; }
+.intent .int-ic .pix { width: 1rem; height: 1rem; }
+.gim .gim-ic { display: inline-flex; align-items: center; margin-right: .22rem; vertical-align: -2px; }
+.gim .gim-ic .pix { width: .84rem; height: .84rem; }
+.anom-ic .pix { width: 1.5rem; height: 1.5rem; }
+
 </style>
 </head>
 <body>
@@ -1861,7 +1870,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.7.0';
+CD.VERSION = '5.8.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2383,7 +2392,7 @@ CD.PNG_ASSETS = [];
   /* ---------- 업적 ---------- */
   CD.ACHIEVEMENTS = [
     { id: 'first', name: '첫 승리', desc: '첫 전투에서 승리한다' },
-    { id: 'bingo', name: '첫 체인 버스트', desc: '처음으로 한 줄을 완성한다' },
+    { id: 'bingo', pix: 'chalBingo', name: '첫 체인 버스트', desc: '처음으로 한 줄을 완성한다' },
     { id: 'bingo3', name: '연쇄 폭발', desc: '한 전투에서 체인 3회' },
     { id: 'boss1', name: '돌의 정점', desc: '1막 보스를 격파한다' },
     { id: 'clear', name: '새벽의 용', desc: '새벽의 용을 꺾는다' },
@@ -2422,13 +2431,13 @@ CD.PNG_ASSETS = [];
 
   /* ---------- 심연의 변칙 (8층 주기) ---------- */
   CD.NIGHT_ANOMS = [
-    { id: 'reel', name: '굳은 주사위', ic: '⟳', tone: '#818cf8', desc: '이번 구간 동안 리롤이 1 줄어듭니다.' },
-    { id: 'even', name: '짝수의 결계', ic: '⚃', tone: '#67e8f9', desc: '짝수 눈 1개당 발동 피해 +3. 대신 몬스터 체력이 10% 늘어납니다.' },
-    { id: 'bingo', name: '격앙의 결계', ic: '✦', tone: '#facc15', desc: '체인 폭발 피해가 1.5배가 됩니다. 대신 몬스터 체력이 15% 늘어납니다.' },
-    { id: 'fog', name: '안개의 결계', ic: '☾', tone: '#c084fc', desc: '룬석판 한 칸이 더 저주에 잠깁니다.' },
-    { id: 'greed', name: '탐욕의 결계', ic: '✋', tone: '#fbbf24', desc: '승리 골드가 30% 줄어듭니다. 대신 보상이 3장 나옵니다.' },
-    { id: 'seal', name: '봉인의 결계', ic: '❄', tone: '#93c5fd', desc: '6의 눈이 봉인되어 1로 변조됩니다.' },
-    { id: 'thorn', name: '가시의 결계', ic: '✖', tone: '#f87171', desc: '몬스터가 반사 2를 얻습니다. 대신 내 방어 룬이 3 늘어납니다.' }
+    { id: 'reel', pix: 'reroll', name: '굳은 주사위', ic: '⟳', tone: '#818cf8', desc: '이번 구간 동안 리롤이 1 줄어듭니다.' },
+    { id: 'even', pix: 'die', name: '짝수의 결계', ic: '⚃', tone: '#67e8f9', desc: '짝수 눈 1개당 발동 피해 +3. 대신 몬스터 체력이 10% 늘어납니다.' },
+    { id: 'bingo', pix: 'chalBingo', name: '격앙의 결계', ic: '✦', tone: '#facc15', desc: '체인 폭발 피해가 1.5배가 됩니다. 대신 몬스터 체력이 15% 늘어납니다.' },
+    { id: 'fog', pix: 'moon', name: '안개의 결계', ic: '☾', tone: '#c084fc', desc: '룬석판 한 칸이 더 저주에 잠깁니다.' },
+    { id: 'greed', pix: 'coin', name: '탐욕의 결계', ic: '✋', tone: '#fbbf24', desc: '승리 골드가 30% 줄어듭니다. 대신 보상이 3장 나옵니다.' },
+    { id: 'seal', pix: 'snow', name: '봉인의 결계', ic: '❄', tone: '#93c5fd', desc: '6의 눈이 봉인되어 1로 변조됩니다.' },
+    { id: 'thorn', pix: 'spike', name: '가시의 결계', ic: '✖', tone: '#f87171', desc: '몬스터가 반사 2를 얻습니다. 대신 내 방어 룬이 3 늘어납니다.' }
   ];
   CD.anomById = {};
   CD.NIGHT_ANOMS.forEach(function (a) { CD.anomById[a.id] = a; });
@@ -2626,6 +2635,227 @@ CD.PNG_ASSETS = [];
       '..#++++++#..',
       '...#++++#...',
       '....####....',
+      '............',
+      '............',
+      '............'] },
+    heart: { pal: { '#': '#ff6b7a' }, rows: [
+      '............',
+      '..##....##..',
+      '.####..####.',
+      '.##########.',
+      '..########..',
+      '..########..',
+      '...######...',
+      '....####....',
+      '.....##.....',
+      '............',
+      '............',
+      '............'] },
+    coin: { pal: { '+': '#ffd06a', '#': '#b8863a' }, rows: [
+      '............',
+      '...######...',
+      '..#++++++#..',
+      '.#++++++++#.',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '.#++++++++#.',
+      '..#++++++#..',
+      '...######...',
+      '............',
+      '............'] },
+    sword: { pal: { '#': '#dce6ff', '+': '#a9bde8' }, rows: [
+      '....####....',
+      '....####....',
+      '....####....',
+      '....####....',
+      '....####....',
+      '....####....',
+      '...######...',
+      '.....##.....',
+      '.....##.....',
+      '....####....',
+      '............',
+      '............'] },
+    swords: { pal: { '+': '#dce6ff', '#': '#93a4c8' }, rows: [
+      '...#....#...',
+      '..+#+..+#+..',
+      '..+##..+##..',
+      '..+##..+##..',
+      '..+##..+##..',
+      '.######.##..',
+      '..+##..+##..',
+      '...#....#...',
+      '...##...##..',
+      '............',
+      '............',
+      '............'] },
+    shield: { pal: { '#': '#9fb6e0', '+': '#5b78b8' }, rows: [
+      '............',
+      '.##########.',
+      '.#++++++++#.',
+      '.#++++++++#.',
+      '.##########.',
+      '..########..',
+      '..########..',
+      '...######...',
+      '....####....',
+      '.....##.....',
+      '............',
+      '............'] },
+    cross: { pal: { '#': '#8ff0bd' }, rows: [
+      '............',
+      '.....##.....',
+      '.....##.....',
+      '.....##.....',
+      '.##########.',
+      '.##########.',
+      '.....##.....',
+      '.....##.....',
+      '.....##.....',
+      '............',
+      '............',
+      '............'] },
+    drop: { pal: { '#': '#a6e05c' }, rows: [
+      '............',
+      '.....#......',
+      '....###.....',
+      '...#####....',
+      '..#######...',
+      '..########..',
+      '..########..',
+      '..########..',
+      '...######...',
+      '....####....',
+      '............',
+      '............'] },
+    up: { pal: { '#': '#ffd06a' }, rows: [
+      '............',
+      '.....##.....',
+      '....####....',
+      '...######...',
+      '..########..',
+      '.....##.....',
+      '.....##.....',
+      '.....##.....',
+      '.....##.....',
+      '............',
+      '............',
+      '............'] },
+    crack: { pal: { '#': '#ffcf8a' }, rows: [
+      '.....####...',
+      '....###.....',
+      '...###......',
+      '..###.......',
+      '...####.....',
+      '....###.....',
+      '...###......',
+      '..###.......',
+      '.###........',
+      '.###........',
+      '............',
+      '............'] },
+    flame: { pal: { '#': '#ff9d6c', '+': '#ffd06a' }, rows: [
+      '............',
+      '.....##.....',
+      '....####....',
+      '...######...',
+      '..##+###+...',
+      '..########..',
+      '..########..',
+      '...######...',
+      '....####....',
+      '............',
+      '............',
+      '............'] },
+    snow: { pal: { '#': '#93c5fd' }, rows: [
+      '............',
+      '.....##.....',
+      '..#..##..#..',
+      '...#.##.#...',
+      '....####....',
+      '.##########.',
+      '.##########.',
+      '....####....',
+      '...#.##.#...',
+      '..#..##..#..',
+      '.....##.....',
+      '............'] },
+    reroll: { pal: { '#': '#cdd8f0' }, rows: [
+      '...#####....',
+      '..#.....#...',
+      '.#.....#.#..',
+      '.#......###.',
+      '.#.......#..',
+      '.#..........',
+      '.#..........',
+      '.#.......#..',
+      '..#.....#...',
+      '...#####....',
+      '............',
+      '............'] },
+    hand: { pal: { '#': '#e6c9a8' }, rows: [
+      '............',
+      '..#..#..#...',
+      '..#..#..#...',
+      '..#..#..#...',
+      '.#########..',
+      '.#########..',
+      '..#######...',
+      '...#####....',
+      '............',
+      '............',
+      '............',
+      '............'] },
+    mirror: { pal: { '#': '#a5b4fc' }, rows: [
+      '.....##.....',
+      '....####....',
+      '...######...',
+      '.....##.....',
+      '.....##.....',
+      '.....##.....',
+      '...######...',
+      '....####....',
+      '.....##.....',
+      '............',
+      '............',
+      '............'] },
+    spike: { pal: { '#': '#f87171' }, rows: [
+      '............',
+      '............',
+      '..#....#....',
+      '.###..###...',
+      '.###..###.#.',
+      '.####.####.#',
+      '.##########.',
+      '..########..',
+      '...######...',
+      '............',
+      '............',
+      '............'] },
+    moon: { pal: { '#': '#b08cf0' }, rows: [
+      '............',
+      '...####.....',
+      '..####......',
+      '.####.......',
+      '.###........',
+      '.###........',
+      '.###........',
+      '.####.......',
+      '..####......',
+      '...####.....',
+      '............',
+      '............'] },
+    die: { pal: { '#': '#dce6ff' }, rows: [
+      '............',
+      '.##########.',
+      '.#........#.',
+      '.#..#..#..#.',
+      '.#........#.',
+      '.#........#.',
+      '.#..#..#..#.',
+      '.#........#.',
+      '.##########.',
       '............',
       '............',
       '............'] },
@@ -3153,18 +3383,18 @@ CD.PNG_ASSETS = [];
     var out = [], g = (b && b.gim) || {};
     if (b && b.variant) {
       var vinfo = CD.variantById && CD.variantById[b.variant];
-      out.push({ ic: '✧', t: '변종 · ' + (vinfo ? vinfo.name : '심연'), cls: 'var', tip: '심연의 변종 — 기믹이 하나 더 붙은 개체입니다. 승리 시 골드 +2' });
+      out.push({ ic: '✧', pix: 'star', t: '변종 · ' + (vinfo ? vinfo.name : '심연'), cls: 'var', tip: '심연의 변종 — 기믹이 하나 더 붙은 개체입니다. 승리 시 골드 +2' });
     }
-    if (g.armor) out.push({ ic: '⛨', t: '피해 -' + g.armor, cls: 'def', tip: '받는 피해 -' + g.armor });
-    if (g.regen) out.push({ ic: '✚', t: '재생 ' + g.regen, cls: 'heal', tip: '몬스터 턴 시작 회복 ' + g.regen });
-    if (g.tax) out.push({ ic: '✋', t: '강탈 ' + g.tax, cls: 'gold', tip: '내 턴 시작 금화 -' + g.tax });
-    if (g.thorns) out.push({ ic: '✖', t: '반사 ' + g.thorns, cls: 'bad', tip: '피해를 줄 때마다 반사 ' + g.thorns });
-    if (g.sealedFace) out.push({ ic: '❄', t: g.sealedFace + ' 봉인', cls: 'seal', tip: g.sealedFace + '의 눈이 봉인됨 (1로 변조)' });
-    if (g.sealTurn) out.push({ ic: '⏳', t: '리롤 -' + g.sealTurn, cls: 'seal', tip: '내 턴마다 리롤 -' + g.sealTurn });
-    if (g.stealHold) out.push({ ic: '✋', t: '홀드 강탈', cls: 'bad', tip: '내 턴마다 홀드한 주사위 하나를 다시 굴립니다' });
-    if (g.reflect) out.push({ ic: '✖', t: '되돌림 ' + Math.round(g.reflect * 100) + '%', cls: 'bad', tip: '내가 준 피해의 ' + Math.round(g.reflect * 100) + '%를 되돌려받습니다' });
-    if (g.curse) out.push({ ic: '☾', t: '저주 ' + g.curse + '칸', cls: 'curse', tip: '룬석판 ' + g.curse + '칸이 저주로 잠김' });
-    if (g.rage) out.push({ ic: '✦', t: g.rage.text + ' ' + Math.round(g.rage.at * 100) + '%', cls: 'rage', tip: g.rage.desc || '' });
+    if (g.armor) out.push({ ic: '⛨', pix: 'shield', t: '피해 -' + g.armor, cls: 'def', tip: '받는 피해 -' + g.armor });
+    if (g.regen) out.push({ ic: '✚', pix: 'cross', t: '재생 ' + g.regen, cls: 'heal', tip: '몬스터 턴 시작 회복 ' + g.regen });
+    if (g.tax) out.push({ ic: '✋', pix: 'coin', t: '강탈 ' + g.tax, cls: 'gold', tip: '내 턴 시작 금화 -' + g.tax });
+    if (g.thorns) out.push({ ic: '✖', pix: 'spike', t: '반사 ' + g.thorns, cls: 'bad', tip: '피해를 줄 때마다 반사 ' + g.thorns });
+    if (g.sealedFace) out.push({ ic: '❄', pix: 'snow', t: g.sealedFace + ' 봉인', cls: 'seal', tip: g.sealedFace + '의 눈이 봉인됨 (1로 변조)' });
+    if (g.sealTurn) out.push({ ic: '⏳', pix: 'reroll', t: '리롤 -' + g.sealTurn, cls: 'seal', tip: '내 턴마다 리롤 -' + g.sealTurn });
+    if (g.stealHold) out.push({ ic: '✋', pix: 'hand', t: '홀드 강탈', cls: 'bad', tip: '내 턴마다 홀드한 주사위 하나를 다시 굴립니다' });
+    if (g.reflect) out.push({ ic: '✖', pix: 'mirror', t: '되돌림 ' + Math.round(g.reflect * 100) + '%', cls: 'bad', tip: '내가 준 피해의 ' + Math.round(g.reflect * 100) + '%를 되돌려받습니다' });
+    if (g.curse) out.push({ ic: '☾', pix: 'moon', t: '저주 ' + g.curse + '칸', cls: 'curse', tip: '룬석판 ' + g.curse + '칸이 저주로 잠김' });
+    if (g.rage) out.push({ ic: '✦', pix: 'flame', t: g.rage.text + ' ' + Math.round(g.rage.at * 100) + '%', cls: 'rage', tip: g.rage.desc || '' });
     return out;
   };
   E.enterRage = function (b) {
@@ -4540,9 +4770,9 @@ CD.PNG_ASSETS = [];
     $('eHpTxt').textContent = Math.max(0, e.hp) + ' / ' + e.maxHp;
     var it = e.intent;
     var iTxt = E.intentText(it, b);
-    var iIc = !it ? '' : it.k === 'atk' || it.k === 'multi' || it.k === 'atkvuln' ? '⚔ '
-      : it.k === 'blk' ? '⛨ ' : it.k === 'heal' ? '✚ ' : it.k === 'poison' ? '☣ ' : it.k === 'buff' ? '✦ '
-        : it.k === 'break' ? '⛧ ' : it.k === 'curse' ? '☾ ' : '✧ ';
+    var IK = { atk: 'sword', multi: 'swords', atkvuln: 'swords', blk: 'shield', heal: 'cross', poison: 'drop', buff: 'up', break: 'crack', curse: 'moon', seal: 'snow', gold: 'coin', debuff: 'drop', scramble: 'reroll' };
+    var ik = !it ? 'star' : it.k === 'debuff' ? (it.d === 'burn' ? 'flame' : 'drop') : (IK[it.k] || 'star');
+    var iIc = !it ? '' : '<span class="int-ic">' + CD.pixIcon(ik) + '</span>';
     var effTxt = '';
     if (it && (it.k === 'atk' || it.k === 'multi' || it.k === 'atkvuln')) {
       var raw = (it.v + e.dmgAdd + e.str) * (it.hits || 1);
@@ -4557,7 +4787,7 @@ CD.PNG_ASSETS = [];
     if (gr) {
       gr.innerHTML = '';
       E.gimChips(b).forEach(function (g) {
-        var ch = ce('button', 'gim ' + g.cls, '<i>' + g.ic + '</i>' + g.t);
+        var ch = ce('button', 'gim ' + g.cls, '<i class="gim-ic">' + (g.pix ? CD.pixIcon(g.pix) : g.ic) + '</i>' + g.t);
         ch.title = g.tip;
         ch.onclick = function () { A.play('tap'); showGuest(b.enemy.id); };
         gr.appendChild(ch);
@@ -4571,7 +4801,7 @@ CD.PNG_ASSETS = [];
       (b.anoms || []).forEach(function (aid) {
         var an = CD.anomById[aid];
         if (!an) return;
-        var ach = ce('button', 'gim anom', '<i style="color:' + an.tone + '">' + an.ic + '</i>이변 · ' + an.name);
+        var ach = ce('button', 'gim anom', '<i class="gim-ic">' + (an.pix ? CD.pixIcon(an.pix) : an.ic) + '</i>이변 · ' + an.name);
         ach.title = an.desc;
         ach.onclick = function () { A.play('tap'); showAnom(); };
         gr0.appendChild(ach);
@@ -4646,7 +4876,7 @@ CD.PNG_ASSETS = [];
     var html = b.anoms.map(function (aid) {
       var an = CD.anomById[aid];
       if (!an) return '';
-      return '<div class="anom-card" style="--ac:' + an.tone + ';margin-bottom:.4rem"><div class="anom-ic">' + an.ic + '</div><div><p class="anom-name">' + an.name + '</p><p class="anom-desc">' + an.desc + '</p></div></div>';
+      return '<div class="anom-card" style="--ac:' + an.tone + ';margin-bottom:.4rem"><div class="anom-ic">' + (an.pix ? CD.pixIcon(an.pix) : an.ic) + '</div><div><p class="anom-name">' + an.name + '</p><p class="anom-desc">' + an.desc + '</p></div></div>';
     }).join('');
     html += '<p class="modal-note">' + (E.state.run.endless ? cyc + '번째 심연' : '변칙의 탑') + '의 규칙입니다. 8층마다 이변이 바뀌고, 세 번째 심연부터는 두 가지가 겹칩니다.</p>';
     openModal('심연의 변칙', html);
@@ -5925,6 +6155,8 @@ CD.PNG_ASSETS = [];
     /* 상단·모달 버튼의 글리프를 픽셀 아이콘으로 통일 */
     if ($('btn-settings')) $('btn-settings').innerHTML = CD.pixIcon('sliders');
     if ($('btn-menu')) $('btn-menu').innerHTML = CD.pixIcon('menu');
+    var hpi = document.querySelector('.hpIcon'); if (hpi) hpi.innerHTML = CD.pixIcon('heart');
+    var cn = document.querySelector('.goldBox .coin'); if (cn) cn.innerHTML = CD.pixIcon('coin');
     if ($('modalClose')) $('modalClose').innerHTML = CD.pixIcon('close');
     if ($('shClose')) $('shClose').innerHTML = CD.pixIcon('close');
     ST.hoverCap = false;   // 호버로 패널이 튀어나오면 오히려 조작을 방해한다 — 클릭으로만 연다
