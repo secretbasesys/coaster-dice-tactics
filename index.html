@@ -1199,6 +1199,10 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
   .eintro .ei-g { display: none; }
   .eintro .ei-n { margin: 0; }
 }
+.rw-tags { display: flex; justify-content: center; }
+.rw-tags .dk-tags { margin: 0 0 .1rem; }
+.dk-tag.tone { display: inline-flex; align-items: center; gap: .1rem; }
+.dk-tag.tone i { width: .42rem; height: .42rem; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px currentColor; }
 
 </style>
 </head>
@@ -1354,6 +1358,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
     </header>
     <div class="journey" id="journey"></div>
     <div class="rw-status" id="rwStatus"></div>
+    <div class="rw-tags" id="rwTags"></div>
     <p class="rw-sec" id="rwSec">보상 하나를 고르세요</p>
     <div class="rw-list" id="rwList"></div>
     <p class="rw-sec shop" id="rwShopSec" hidden>보스의 술장</p>
@@ -1414,7 +1419,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '3.2.0';
+CD.VERSION = '3.3.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -1875,6 +1880,11 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       id: 'anomaly', name: '이변의 밤', ic: '☾',
       desc: '모든 층에 밤의 이변이 걸립니다. 이변이 바뀌는 층마다 규칙이 달라집니다.',
       rule: '밤의 이변', rules: { anomalyAll: true, offers2: true }
+    },
+    {
+      id: 'bingo', name: '빙고의 밤', ic: '✦',
+      desc: '코스터 피해가 절반이 됩니다. 대신 빙고 폭발 피해가 2배가 됩니다.',
+      rule: '빙고 2배', rules: { dmgMul: 0.5, bingoMul: 2 }
     },
     {
       id: 'curator', name: '수집가의 밤', ic: '❖', unlockedBy: 'codex',
@@ -2570,6 +2580,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       var ev2 = 0; for (var q2 = 0; q2 < b.dice.length; q2++) if (!(b.dice[q2] % 2)) ev2++;
       v += ev2 * 3;
     }
+    var dm = E.chalRule('dmgMul');
+    if (dm) v *= dm;
     v += b.strBonus;
     if (b.weak > 0) v = Math.round(v * 0.75);
     if (b.enemy.vuln > 0) v = Math.round(v * 1.5);
@@ -2700,6 +2712,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     });
     var extra = 12 + b.burstBonus + b.bingoCount * 6 + (E.hasRelic('ember_charm') ? 10 : 0) + (E.setOn('legend', 2) ? 10 : 0);
     if (b.anom === 'bingo') extra = Math.round(extra * 1.5);
+    var bm = E.chalRule('bingoMul');
+    if (bm) extra = Math.round(extra * bm);
     E.hurtEnemy(extra, '빙고');
     total += extra;
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
@@ -2993,6 +3007,11 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
   E.loseBattle = function () {
     var r = E.state.run;
     r.over = true; r.won = false;
+    if (r.daily) {
+      var drec = E.state.meta.daily[r.daily] || { best: 0 };
+      drec.best = Math.max(drec.best || 0, r.floor - 1);
+      E.state.meta.daily[r.daily] = drec;
+    }
     E.state.meta.bestFloor = Math.max(E.state.meta.bestFloor, r.floor - 1);
     if (r.endless) E.state.meta.endlessBest = Math.max(E.state.meta.endlessBest || 12, r.floor - 1);
     if (r.challenge) {
@@ -3033,6 +3052,12 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     r.over = true; r.won = true;
     r.cleared = true;
     m.wins++;
+    if (r.daily) {
+      var drec2 = m.daily[r.daily] || { best: 0 };
+      drec2.best = Math.max(drec2.best || 0, 12);
+      drec2.wins = (drec2.wins || 0) + 1;
+      m.daily[r.daily] = drec2;
+    }
     if (r.endless) m.endlessBest = Math.max(m.endlessBest || 12, r.floor);
     m.ascMax = Math.max(m.ascMax, Math.min(8, r.asc + 1));
     m.unlocked.ruby = m.unlocked.emerald = m.unlocked.sapphire = true;
@@ -3587,6 +3612,11 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     var desc = CD.ASCENSIONS[ST.asc];
     $('btn-new').textContent = ST.asc > 0 ? '새 여정 · 승천 ' + ST.asc : '새 여정';
     $('btn-new').title = desc ? desc.name + ' — ' + desc.desc : '';
+    var db = $('btn-daily');
+    if (db) {
+      var drec = m.daily && m.daily[E.todaySeed()];
+      db.textContent = drec && drec.best ? '오늘의 시드 · 최고 ' + drec.best + '층' : '오늘의 시드';
+    }
     if ($('ascDesc')) $('ascDesc').innerHTML = desc && ST.asc > 0
       ? '<b>승천 ' + ST.asc + ' · ' + desc.name + '</b> — ' + desc.desc
       : '<span class="dim">표준 난이도 · 모든 손님과 겨루는 12층 여정</span>';
@@ -4249,7 +4279,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     });
     ['green', 'blue', 'red', 'gold'].forEach(function (tn) {
       if (!tone[tn]) return;
-      html += '<span class="dk-tag tone" style="--tc:' + CD.TONES[tn].color + '">' + CD.TONES[tn].name.split('·')[0] + ' <b>' + tone[tn] + '</b></span>';
+      html += '<span class="dk-tag tone" title="' + CD.TONES[tn].name + ' ' + tone[tn] + '장"><i style="background:' + CD.TONES[tn].color + '"></i>' + tone[tn] + '</span>';
     });
     if (lv3) html += '<span class="dk-tag up">연마 3 <b>' + lv3 + '</b></span>';
     html += '</div>';
@@ -4348,6 +4378,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
         '<span class="st">덱 <b>' + r.deck.length + '</b>장</span>' +
         '<span class="st">유물 <b>' + r.relics.length + '</b></span>';
     }
+    if ($('rwTags')) $('rwTags').innerHTML = deckTags(r.deck);
     var list = $('rwList'); list.innerHTML = '';
     $('rwSec').textContent = r.reward.taken ? '선택 완료' : '보상 하나를 고르세요';
     r.reward.offers.forEach(function (o, idx) {
@@ -4410,9 +4441,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     if (dk) {
       var uniq = {}, order = [];
       r.deck.forEach(function (id) { if (!uniq[id]) { uniq[id] = 0; order.push(id); } uniq[id]++; });
-      var html = '<h5>내 코스터 ' + r.deck.length + '장</h5>';
-      html += deckTags(r.deck);
-      html += '<div class="dk">';
+      var html = '<h5>내 코스터 ' + r.deck.length + '장</h5><div class="dk">';
       order.forEach(function (id) {
         var c = CD.coasterById[id];
         html += '<span class="dkc" style="border-color:' + CD.TONES[c.tone].color + '55"><b style="color:' + CD.TONES[c.tone].color + '">' + c.name + '</b>' + (uniq[id] > 1 ? ' ×' + uniq[id] : '') + '</span>';
@@ -4756,7 +4785,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       '<h4>모드</h4><p>일반 여정 · 승천 0~8 · 매일 시드 · <b>도전 모드 6종</b> · 12층 격파 후 <b>끝없는 밤</b>.</p>' +
       '<h4>끝없는 밤</h4><p>12층을 격파하면 이어서 더 깊은 밤으로 갑니다. <b>8층마다 밤의 이변</b>이 걸려 규칙이 바뀌고, 주기의 마지막 층에는 <b>밤의 지배인</b>이 기다립니다. 이변은 보드 위 칩을 눌러 확인할 수 있습니다.</p>' +
       '<h4>도감과 칭호</h4><p>코스터·유물·손님을 만나면 도감에 기록됩니다. 수집률이 오르면 <b>칭호</b>를 얻고, 60%에서 도전 <b>수집가의 밤</b>이 열립니다.</p>' +
-      '<h4>도전 모드</h4><p>맨손의 밤(유물 없이) · 흔들리는 손(홀드 금지) · 한 잔만(발동 1회 고정) · 저주의 잔(저주 +1칸) · 이변의 밤(모든 층 이변) · 수집가의 밤(유물 2개 시작). 도전별 최고 기록이 남습니다.</p>';
+      '<h4>도전 모드</h4><p>맨손의 밤(유물 없이) · 흔들리는 손(홀드 금지) · 한 잔만(발동 1회 고정) · 저주의 잔(저주 +1칸) · 이변의 밤(모든 층 이변) · 빙고의 밤(코스터 피해 절반·빙고 2배) · 수집가의 밤(유물 2개 시작, 도감 60% 해금). 도전별 최고 기록이 남습니다.</p>';
     openModal('도움말', html);
   }
 
