@@ -381,17 +381,17 @@ b, strong { font-weight: 800; }
 .cell.tone-red { --tc: #e5604f; }
 .cell.tone-gold { --tc: #e9bd58; }
 .cell .c-cond {
-  font-size: clamp(7.2px, 10.2cqw, 12.5px); font-weight: 800; letter-spacing: .02em; color: var(--tc);
+  font-size: clamp(7.2px, 10.2cqw, 17px); font-weight: 800; letter-spacing: .02em; color: var(--tc);
   opacity: .95; white-space: nowrap;
 }
 .cell .c-name {
-  font-size: clamp(8px, 13.2cqw, 16px); font-weight: 800; line-height: 1.1; text-align: center;
+  font-size: clamp(8px, 13.2cqw, 26px); font-weight: 800; line-height: 1.1; text-align: center;
   color: #f0dcbe; text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
   word-break: keep-all; padding: 0 .06rem;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .cell .c-pow {
-  font-size: clamp(7px, 11.8cqw, 14.5px); font-weight: 800; color: #ffd587; letter-spacing: .01em;
+  font-size: clamp(7px, 11.8cqw, 22px); font-weight: 800; color: #ffd587; letter-spacing: .01em;
   display: flex; align-items: center; gap: .12rem; white-space: nowrap;
 }
 .cell .c-pow .ic { font-size: .8em; opacity: .75; font-weight: 700; }
@@ -402,14 +402,14 @@ b, strong { font-weight: 800; }
 }
 .cell .c-bingo {
   position: absolute; top: .12rem; left: .16rem; z-index: 3;
-  font-size: clamp(6.4px, 9.4cqw, 11px); font-weight: 900; line-height: 1;
+  font-size: clamp(6.4px, 9.4cqw, 15px); font-weight: 900; line-height: 1;
   color: #2a1a06; background: linear-gradient(180deg, #ffe6a8, #d9a94a);
   border-radius: 999px; padding: .1rem .26rem;
   box-shadow: 0 0 10px rgba(233, 189, 88, .55);
 }
 .cell .c-stamp {
   position: absolute; top: .12rem; right: .14rem; z-index: 3;
-  width: clamp(12px, 17cqw, 20px); height: clamp(12px, 17cqw, 20px);
+  width: clamp(12px, 17cqw, 30px); height: clamp(12px, 17cqw, 30px);
   border-radius: 50%; display: grid; place-items: center;
   border: 1.5px solid var(--tc, #48cf95);
   background: rgba(12, 8, 5, .72);
@@ -417,7 +417,7 @@ b, strong { font-weight: 800; }
   transform: rotate(-10deg);
 }
 .cell .c-stamp span {
-  font-size: clamp(8px, 11cqw, 13px); font-weight: 900; color: var(--tc, #48cf95);
+  font-size: clamp(8px, 11cqw, 20px); font-weight: 900; color: var(--tc, #48cf95);
   line-height: 1; text-shadow: 0 0 6px rgba(0, 0, 0, .8);
 }
 .cell.line3 {
@@ -462,7 +462,7 @@ b, strong { font-weight: 800; }
 .cell.empty { opacity: .22; }
 .cell .c-token {
   position: absolute; right: .12rem; bottom: .1rem;
-  width: .62rem; height: .62rem; border-radius: 50%;
+  width: clamp(.62rem, 4.4cqw, 1.1rem); height: clamp(.62rem, 4.4cqw, 1.1rem); border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff2c8, #d9a94a 55%, #8a6526);
   border: 1px solid #ffe9b6; box-shadow: 0 1px 3px rgba(0, 0, 0, .7);
 }
@@ -856,8 +856,8 @@ b, strong { font-weight: 800; }
   background: radial-gradient(circle at 50% 45%, rgba(74, 32, 100, .82), rgba(16, 7, 22, .94));
   color: #e2bcff; pointer-events: none;
 }
-.cell .c-curse b { font-size: clamp(11px, 16cqw, 20px); line-height: 1; text-shadow: 0 0 10px rgba(168, 111, 208, .8); }
-.cell .c-curse span { font-size: clamp(6px, 8.6cqw, 10px); letter-spacing: .12em; font-weight: 800; opacity: .85; }
+.cell .c-curse b { font-size: clamp(11px, 16cqw, 34px); line-height: 1; text-shadow: 0 0 10px rgba(168, 111, 208, .8); }
+.cell .c-curse span { font-size: clamp(6px, 8.6cqw, 15px); letter-spacing: .12em; font-weight: 800; opacity: .85; }
 .cell.cursed .c-cond, .cell.cursed .c-name, .cell.cursed .c-pow { opacity: .12; }
 
 .die.hexed { filter: grayscale(.5) brightness(.86); }
@@ -886,6 +886,151 @@ table.mv { width: 100%; border-collapse: collapse; margin: .15rem 0 .35rem; }
 table.mv td { font-size: .7rem; color: var(--ink2); padding: .18rem .1rem; border-bottom: 1px solid rgba(74, 49, 35, .4); }
 table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; white-space: nowrap; }
 .modal-note { font-size: .62rem !important; color: var(--muted) !important; margin-top: .7rem !important; line-height: 1.5 !important; }
+
+/* ---------------- 유물 세트 · 승천 (v2.5) ---------------- */
+.t-asc-desc { font-size: .64rem; color: #c9ab84; margin: .1rem 0 0; line-height: 1.4; max-width: 22rem; }
+.t-asc-desc b { color: #ffd98a; }
+.t-asc-desc .dim { color: #8d7a66; }
+.set-list { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .4rem; }
+.set-row { position: relative; padding: .45rem .55rem .55rem; border-radius: 9px; border: 1px solid var(--line); background: rgba(32, 20, 13, .8); }
+.set-row.on2 { border-color: #7a6830; }
+.set-row.on3 { border-color: var(--brass); box-shadow: inset 0 0 18px rgba(233, 189, 88, .1); }
+.set-name { font-size: .76rem; font-weight: 800; color: #ffeccd; margin: 0 0 .2rem; }
+.set-name b { color: var(--brass2); font-size: .7rem; margin-left: .2rem; }
+.set-b { font-size: .64rem; color: #8d7a66; margin: .06rem 0; line-height: 1.35; display: flex; gap: .3rem; }
+.set-b i { font-style: normal; font-weight: 800; color: #6b563f; flex: 0 0 auto; }
+.set-b.on { color: #e6d3ae; }
+.set-b.on i { color: var(--brass2); }
+.set-bar { height: 3px; border-radius: 999px; background: #2a1c12; margin-top: .35rem; overflow: hidden; }
+.set-bar i { display: block; height: 100%; border-radius: 999px; transition: width .3s; }
+.rw-syn { font-size: .62rem; color: #ffd08a; margin: .18rem 0 0; line-height: 1.35; word-break: keep-all; }
+.rw-syn b { color: #ffe6b0; }
+
+/* ---------------- 보상 카드 리디자인 (v2.6) ---------------- */
+.reward { justify-content: flex-start; gap: .45rem; }
+.rw-heal { margin-left: .45rem; color: #9fe8c4; }
+.rw-sec { font-size: .6rem; letter-spacing: .16em; color: var(--muted); margin: .1rem 0 .1rem; text-align: center; font-weight: 700; }
+.rw-sec[hidden] { display: none; }
+.rw-sec.shop { color: #ffd98a; margin-top: .35rem; }
+.rw-list { display: flex; flex-direction: column; gap: .42rem; flex: 0 0 auto; justify-content: flex-start; }
+.rw-wrap { cursor: pointer; }
+.rw-wrap.dis { opacity: .38; pointer-events: none; }
+.rw-card {
+  display: block; width: auto; text-align: left; justify-items: stretch; align-items: normal;
+  position: relative; overflow: hidden; border-radius: 12px; padding: .5rem .6rem .55rem .72rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, rgba(52, 33, 21, .95), rgba(26, 16, 11, .97));
+  transition: border-color .15s, transform .12s;
+}
+.rw-wrap:not(.dis) .rw-card:hover { border-color: var(--brass3); transform: translateY(-1px); }
+.rw-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tc, #d9a94a); opacity: .85; }
+.rw-card.tone-green { --tc: #48cf95; }
+.rw-card.tone-blue { --tc: #5aa0ff; }
+.rw-card.tone-red { --tc: #e5604f; }
+.rw-card.tone-gold { --tc: #e9bd58; }
+.rw-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: .28rem; }
+.rw-kind { font-size: .55rem; letter-spacing: .12em; color: var(--muted); font-weight: 800; }
+.rw-rar { font-size: .52rem; letter-spacing: .02em; color: #7d6845; }
+.rw-body { display: flex; gap: .55rem; align-items: flex-start; }
+.rw-ic {
+  width: 2.45rem; height: 2.45rem; flex: 0 0 auto; border-radius: 10px;
+  display: grid; place-items: center; font-size: 1.05rem; color: var(--tc, #ffd98a);
+  background: radial-gradient(circle at 40% 32%, rgba(255, 240, 200, .16), rgba(0, 0, 0, .35));
+  border: 1px solid var(--line2);
+}
+.rw-txt { flex: 1; min-width: 0; }
+.rw-name { font-family: var(--serif); font-size: .96rem; color: #ffeccd; margin: 0 0 .16rem; line-height: 1.2; }
+.rw-cond {
+  display: inline-flex; align-items: center; font-size: .54rem; font-weight: 800;
+  color: var(--tc); border: 1px solid var(--tc); border-radius: 999px;
+  padding: .02rem .34rem; margin-bottom: .2rem; opacity: .95;
+}
+.rw-cond.set { color: var(--tc); }
+.rw-eff { font-size: .66rem; color: var(--ink2); margin: 0; line-height: 1.4; word-break: keep-all; }
+.rw-eff em { font-style: normal; color: #8fb6e0; }
+.rw-syn { font-size: .6rem; color: #ffd08a; margin: .22rem 0 0; line-height: 1.35; word-break: keep-all; }
+.rw-syn b { color: #ffe6b0; }
+.rw-card.dis { opacity: .4; }
+
+/* 다음 손님 예고 */
+.rw-sum { display: none; }
+.rw-next { margin: .1rem 0; }
+.nx-card {
+  display: flex; gap: .55rem; align-items: center; padding: .45rem .55rem;
+  border-radius: 12px; border: 1px dashed var(--line2);
+  background: linear-gradient(120deg, rgba(38, 24, 16, .7), rgba(22, 14, 9, .8));
+}
+.nx-card.boss { border-color: #7a3a2c; background: linear-gradient(120deg, rgba(60, 26, 20, .7), rgba(26, 12, 10, .85)); }
+.nx-card.last { justify-content: center; text-align: center; flex-direction: column; gap: .1rem; }
+.nx-img { width: 2.6rem; height: 2.6rem; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .8)); }
+.nx-txt { min-width: 0; flex: 1; }
+.nx-k { font-size: .54rem; letter-spacing: .12em; color: var(--muted); margin: 0; font-weight: 800; }
+.nx-n { font-family: var(--serif); font-size: .86rem; color: #ffe6c2; margin: .02rem 0 .18rem; }
+.nx-gim { display: flex; gap: .2rem; flex-wrap: wrap; }
+.nx-chip { display: inline-flex; align-items: center; gap: .16rem; font-size: .52rem; font-weight: 700;
+  padding: .02rem .3rem; border-radius: 999px; border: 1px solid var(--line2); color: var(--ink2); background: rgba(20, 12, 8, .7); }
+.nx-chip i { font-style: normal; opacity: .9; }
+.nx-chip.seal { border-color: #4a5f96; color: #cdd8ff; }
+.nx-chip.curse { border-color: #6f4585; color: #e3c4ff; }
+.nx-chip.def { border-color: #46618a; color: #cfe3ff; }
+.nx-chip.heal { border-color: #3d7a5c; color: #9fe8c4; }
+.nx-chip.gold { border-color: #8a6a25; color: #ffdd9a; }
+.nx-chip.bad { border-color: #7a3a2c; color: #ffb49c; }
+.nx-chip.rage { border-color: #8a3a2c; color: #ffc9a8; }
+.nx-g { font-size: .62rem; color: var(--muted); margin: 0; }
+.rw-deck h5 { margin: .25rem 0 .25rem; }
+
+@media (min-width: 900px) {
+  .reward { max-width: 1180px; margin: 0 auto; width: 100%; gap: .55rem; }
+  .rw-list { flex-direction: row; align-items: stretch; }
+  .rw-wrap { flex: 1 1 0; min-width: 0; }
+  .rw-card { display: block; width: auto; height: 100%; text-align: left; justify-items: stretch; }
+  .rw-next .nx-card { max-width: none; }
+  .rw-foot { margin-top: .6rem; }
+  .rw-side { margin-top: .2rem; }
+  .rw-sum { display: grid; grid-template-columns: 16rem 1fr; gap: .8rem; width: 100%; }
+  .sum-b { padding: .45rem .6rem; border-radius: 10px; border: 1px solid rgba(74, 49, 35, .7); background: rgba(28, 17, 11, .55); }
+  .sum-b h6 { font-size: .58rem; letter-spacing: .14em; color: var(--muted); margin: 0 0 .25rem; font-weight: 800; }
+  .sum-b p { font-size: .74rem; color: var(--ink2); margin: 0; }
+  .sum-b p b { color: var(--brass2); font-size: .86rem; }
+  .sm-relics { display: flex; flex-wrap: wrap; gap: .22rem; }
+  .sm-rel { font-size: .6rem; padding: .1rem .36rem; border-radius: 6px; border: 1px solid var(--line2); color: #e6d3ae; background: rgba(30, 19, 13, .8); white-space: nowrap; }
+  .rw-deck .dk { gap: .28rem; }
+}
+@media (min-width: 1600px) {
+  .reward { max-width: 1520px; padding: 1.6rem 2rem 1.4rem; gap: .7rem; justify-content: space-between; }
+  .rw-hdr h2 { font-size: 2rem; }
+  .rw-wrap { flex: 1 1 0; }
+  .rw-card { padding: .85rem 1rem .9rem 1.15rem; }
+  .rw-name { font-size: 1.12rem; }
+  .rw-eff { font-size: .74rem; }
+  .rw-ic { width: 3.2rem; height: 3.2rem; font-size: 1.3rem; }
+  .nx-card { padding: .7rem .85rem; }
+  .nx-img { width: 3.6rem; height: 3.6rem; }
+  .nx-n { font-size: 1rem; }
+  .dkc { font-size: .68rem; padding: .2rem .5rem; }
+  .bt { max-width: 1520px; }
+}
+
+/* 짧은 화면의 보상 화면 압축 */
+@media (max-height: 700px) and (max-width: 899px) {
+  .rw-deck { display: none; }
+  .rw-hdr { margin-top: 0; }
+  .rw-kicker { font-size: .58rem; margin-bottom: .1rem; }
+  .rw-hdr h2 { font-size: 1.28rem; }
+  .rw-gold { font-size: .7rem; }
+  .journey { padding: 0; }
+  .jstep { width: .92rem; height: .92rem; font-size: .44rem; }
+  .rw-status { padding: .3rem .5rem; font-size: .62rem; }
+  .rw-sec { margin: 0; font-size: .55rem; }
+  .rw-card { padding: .4rem .5rem .44rem .6rem; }
+  .rw-ic { width: 2.1rem; height: 2.1rem; font-size: .92rem; }
+  .rw-name { font-size: .88rem; }
+  .rw-eff, .rw-syn { font-size: .62rem; }
+  .nx-card { padding: .35rem .5rem; }
+  .rw-side .btn { padding: .4rem .55rem; }
+  .rw-foot .btn { padding: .6rem; }
+}
 
 </style>
 </head>
@@ -922,6 +1067,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
         <span class="t-asc-l">승천</span>
         <div class="chips" id="ascChips"></div>
       </div>
+      <p class="t-asc-desc" id="ascDesc"></p>
       <div class="t-row">
         <button class="btn tiny" id="btn-daily">오늘의 도전</button>
         <button class="btn tiny" id="btn-codex">도감</button>
@@ -1036,8 +1182,13 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
     </header>
     <div class="journey" id="journey"></div>
     <div class="rw-status" id="rwStatus"></div>
+    <p class="rw-sec" id="rwSec">보상 하나를 고르세요</p>
     <div class="rw-list" id="rwList"></div>
+    <p class="rw-sec shop" id="rwShopSec" hidden>보스의 술장</p>
+    <div class="rw-list shop" id="rwShop"></div>
+    <div class="rw-next" id="rwNext"></div>
     <div class="rw-deck" id="rwDeck"></div>
+    <div class="rw-sum" id="rwSum"></div>
     <div class="rw-side">
       <button class="btn ghost small" id="btnRest">한 잔 쉬기 · 15 G <span id="restNote"></span></button>
       <button class="btn ghost small" id="btnReroll">보상 새로 고르기 · 8 G</button>
@@ -1090,7 +1241,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '2.4.0';
+CD.VERSION = '2.6.0';
 (function (CD) {
   'use strict';
 
@@ -1292,6 +1443,44 @@ CD.VERSION = '2.4.0';
   CD.relicById = {};
   CD.RELICS.forEach(function (r) { CD.relicById[r.id] = r; });
 
+  /* ---------- 유물 세트 ---------- */
+  /* 같은 세트 유물을 2개/3개 모으면 보너스가 발동한다 */
+  CD.SETS = [
+    {
+      id: 'brassworks', name: '황동 공방', tone: '#d9a94a',
+      relics: ['brass_jigger', 'brass_bellows', 'copper_abacus'],
+      b2: { name: '단단한 주둥이', desc: '턴이 시작될 때마다 방어 3을 얻습니다.', ic: '⛨' },
+      b3: { name: '황동의 심장', desc: '방어 스킬의 수치가 50% 증가합니다.', ic: '✛' }
+    },
+    {
+      id: 'midnight', name: '심야 주정', tone: '#8b9be0',
+      relics: ['night_cap', 'drunken_glass', 'absinthe_bottle'],
+      b2: { name: '짙은 취기', desc: '독 피해가 3 증가합니다.', ic: '☣' },
+      b3: { name: '새벽 전의 손', desc: '손님이 취약일 때 가하는 피해가 25% 증가합니다.', ic: '✦' }
+    },
+    {
+      id: 'candle', name: '촛불 의식', tone: '#e0a15c',
+      relics: ['candle_stub', 'wax_seal', 'wax_figure'],
+      b2: { name: '녹아내린 원', desc: '인접 보너스가 1 증가합니다.', ic: '◌' },
+      b3: { name: '꺼지지 않는 심지', desc: '턴이 시작될 때마다 방어 5를 얻습니다.', ic: '✧' }
+    },
+    {
+      id: 'legend', name: '전설의 잔', tone: '#e9bd58',
+      relics: ['trophy_cup', 'ember_charm', 'silver_bell'],
+      b2: { name: '불타는 건배', desc: '피냐 콜라다이스 폭발 피해가 10 증가합니다.', ic: '✦' },
+      b3: { name: '전설의 주문', desc: '빙고마다 다음 턴 발동이 1 늘어납니다.', ic: '♛' }
+    },
+    {
+      id: 'shelf', name: '수집가의 선반', tone: '#7fbf9a',
+      relics: ['guest_ledger', 'cracked_flask', 'silver_strainer'],
+      b2: { name: '두둑한 주머니', desc: '전투에서 승리할 때 금화 5를 더 받습니다.', ic: '❖' },
+      b3: { name: '비상금', desc: '전투에서 승리할 때 체력을 8 더 회복합니다.', ic: '✚' }
+    }
+  ];
+  CD.setById = {};
+  CD.SETS.forEach(function (s) { CD.setById[s.id] = s; });
+  CD.setsOfRelic = function (rid) { return CD.SETS.filter(function (s) { return s.relics.indexOf(rid) >= 0; }); };
+
   /* ---------- 손님(적) ---------- */
   /* moves: k=atk|blk|heal|buff|seal|poison|atkvuln|break|curse ... v=수치, debuff=플레이어 디버프
      passive: armor(받는 피해 감소) / regen(턴 회복) / tax(금화 강탈) / thorns(반사)
@@ -1395,7 +1584,10 @@ CD.VERSION = '2.4.0';
     { lv: 2, name: '값비싼 얼음', desc: '리롤 -1' },
     { lv: 3, name: '까다로운 손님', desc: '손님 피해 +15%' },
     { lv: 4, name: '마지막 주문', desc: '최대 체력 -10, 보상 2장' },
-    { lv: 5, name: '새벽의 시험', desc: '보스 체력 +25%' }
+    { lv: 5, name: '새벽의 시험', desc: '보스 체력 +25%' },
+    { lv: 6, name: '저주의 잔', desc: '모든 손님이 코스터 한 칸을 더 저주합니다' },
+    { lv: 7, name: '봉인의 밤', desc: '모든 손님이 눈 하나를 더 봉인합니다' },
+    { lv: 8, name: '최후의 주문', desc: '보스 격노 피해 +3, 승리 금화 -25%' }
   ];
 
   /* ---------- 업적 ---------- */
@@ -1662,7 +1854,7 @@ CD.VERSION = '2.4.0';
       name: p.name || '', icon: p.icon || '✦', desc: p.desc || ''
     };
     if (asc >= 6) g.curse += 1;                       // 승천 6 · 저주의 잔
-    if (asc >= 7) g.sealedFace = g.sealedFace || 1 + Math.floor(rng() * 6);
+    if (asc >= 7) g.sealedFace = g.sealedFace || (1 + (E.hashStr(base.id || 'x') % 6));
     return g;
   };
   E.rollCurses = function (b) {
@@ -1694,6 +1886,11 @@ CD.VERSION = '2.4.0';
     if (b.enemy.raged && base && base.moves2) return base.moves2;
     return base ? base.moves : [];
   };
+  E.gimPreview = function (base, asc) {
+    var g = E.gimOf(base || {}, asc || 0);
+    if (base && base.rage) g.rage = { at: base.rage.at, text: base.rage.text, desc: base.rage.desc };
+    return E.gimChips({ gim: g });
+  };
   E.gimChips = function (b) {
     var out = [], g = (b && b.gim) || {};
     if (g.armor) out.push({ ic: '⛨', t: '피해 -' + g.armor, cls: 'def', tip: '받는 피해 -' + g.armor });
@@ -1711,7 +1908,7 @@ CD.VERSION = '2.4.0';
     var R = base.rage;
     b.enemy.raged = true;
     b.enemy.phase2 = true;
-    b.enemy.str += R.dmg || 0;
+    b.enemy.str += (R.dmg || 0) + (b.floor && E.state.run.asc >= 8 ? 3 : 0);
     b.enemy.dmgAdd += R.dmgAdd || 0;
     b.pendingRage = { text: R.text, desc: R.desc };
     E.log(b.enemy.name + ' 격노 — ' + R.text + ' (공격 +' + ((R.dmg || 0) + (R.dmgAdd || 0)) + ')', 'rage');
@@ -1727,6 +1924,21 @@ CD.VERSION = '2.4.0';
   };
 
   E.hasRelic = function (id) { var r = E.state.run; return !!r && r.relics.indexOf(id) >= 0; };
+  /* ---------- 유물 세트 ---------- */
+  E.setCount = function (id) {
+    var r = E.state.run, st = CD.setById[id];
+    if (!r || !st) return 0;
+    var n = 0;
+    st.relics.forEach(function (x) { if (r.relics.indexOf(x) >= 0) n++; });
+    return n;
+  };
+  E.setOn = function (id, lvl) { return E.setCount(id) >= lvl; };
+  E.setLevels = function () {
+    return CD.SETS.map(function (st) {
+      var n = E.setCount(st.id);
+      return { set: st, n: n, b2: n >= 2, b3: n >= 3 };
+    });
+  };
   E.classId = function () { return E.state.run ? E.state.run.cls : 'brass'; };
   E.log = function (txt, kind) {
     var r = E.state.run; if (!r) return;
@@ -1808,6 +2020,7 @@ CD.VERSION = '2.4.0';
     if (key === 'dmg' || key === 'blk' || key === 'heal') {
       var adjv = f.adj || 0;
       if (E.classId() === 'emerald') adjv *= 2;
+      if (E.setOn('candle', 2)) adjv += 1;
       if (key !== 'heal' && E.hasRelic('wax_seal') && key === 'blk') adjv += 1;
       v += adj * adjv;
     }
@@ -1852,11 +2065,13 @@ CD.VERSION = '2.4.0';
     v += b.strBonus;
     if (b.weak > 0) v = Math.round(v * 0.75);
     if (b.enemy.vuln > 0) v = Math.round(v * 1.5);
+    if (E.setOn('midnight', 3) && b.enemy.vuln > 0) v = Math.round(v * 1.25);
     return Math.max(1, Math.round(v * (mult || 1)));
   };
   E.blkOf = function (c, adj) {
     var v = E.fxValue(c, 'blk', adj);
     if (E.hasRelic('brass_bellows')) v += 3;
+    if (E.setOn('brassworks', 3)) v *= 1.5;
     return Math.max(0, Math.round(v));
   };
   E.healOf = function (c, adj) {
@@ -1869,6 +2084,7 @@ CD.VERSION = '2.4.0';
   E.poisonOf = function (c) {
     var v = c.fx.poison.v;
     if (E.hasRelic('absinthe_bottle')) v += 3;
+    if (E.setOn('midnight', 2)) v += 3;
     return v;
   };
 
@@ -1952,11 +2168,12 @@ CD.VERSION = '2.4.0';
       if (heal) r.hp = Math.min(r.maxHp, r.hp + heal);
       hits.push({ cell: j, dmg: dmg, blk: blk, heal: heal, name: c.name });
     });
-    var extra = 9 + b.burstBonus + b.bingoCount * 5 + (E.hasRelic('ember_charm') ? 10 : 0);
+    var extra = 9 + b.burstBonus + b.bingoCount * 5 + (E.hasRelic('ember_charm') ? 10 : 0) + (E.setOn('legend', 2) ? 10 : 0);
     E.hurtEnemy(extra, '빙고');
     total += extra;
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
     if (E.hasRelic('trophy_cup')) { b.strBonus += 3; }
+    if (E.setOn('legend', 3)) { b.actsExtra += 1; b.pendingActBonus = true; }
     E.unlockAch('bingo');
     if (b.bingoCount >= 3) E.unlockAch('bingo3');
     E.log('피냐 콜라다이스! ' + (done.length > 1 ? '동시 ' + done.length + '줄 · ' : '') + '폭발 피해 ' + total, 'bingo');
@@ -2126,6 +2343,8 @@ CD.VERSION = '2.4.0';
       if (b.enemy.hp <= 0) { E.winBattle(); return; }
     }
     if (E.hasRelic('crystal_ice')) b.block += 3;
+    if (E.setOn('brassworks', 2)) b.block += 3;
+    if (E.setOn('candle', 3)) b.block += 5;
     if (E.hasRelic('velvet_glove')) b.block += b.hold.filter(Boolean).length * 2;
     if (b.turn === 1 && E.hasRelic('star_chart')) b.block += 6;
     // 손님 기믹 · 강탈
@@ -2164,8 +2383,11 @@ CD.VERSION = '2.4.0';
     if (b.over) return;
     b.over = true; b.phase = 'win';
     var gold = 6 + Math.floor(r.floor * 1.5) + (b.boss ? 12 : 0) + (E.hasRelic('guest_ledger') ? 4 : 0);
+    if (E.setOn('shelf', 2)) gold += 5;
+    if (r.asc >= 8) gold = Math.max(1, Math.round(gold * 0.75));
     r.gold += gold;
     var heal = b.boss ? Math.round(r.maxHp * 0.2) : Math.round(r.maxHp * 0.12);
+    if (E.setOn('shelf', 3)) heal += 8;
     r.hp = Math.min(r.maxHp, r.hp + heal);
     b.healOnWin = heal;
     if (!b.damagedThisBattle) E.unlockAch('flawless');
@@ -2187,7 +2409,7 @@ CD.VERSION = '2.4.0';
     if (r.floor >= 4) m.unlocked.ruby = true;
     if (r.floor >= 6) m.unlocked.emerald = true;
     if (r.floor >= 9) m.unlocked.sapphire = true;
-    m.ascMax = Math.max(m.ascMax, Math.min(5, r.floor >= 12 ? 5 : r.floor >= 9 ? 4 : r.floor >= 6 ? 3 : r.floor >= 4 ? 2 : 1));
+    m.ascMax = Math.max(m.ascMax, Math.min(6, r.floor >= 12 ? 5 : r.floor >= 9 ? 4 : r.floor >= 6 ? 3 : r.floor >= 4 ? 2 : 1));
     E.saveMeta();
     E.clearRun();
   };
@@ -2205,7 +2427,7 @@ CD.VERSION = '2.4.0';
     r.over = true; r.won = true;
     r.cleared = true;
     m.wins++;
-    m.ascMax = Math.max(m.ascMax, Math.min(5, r.asc + 1));
+    m.ascMax = Math.max(m.ascMax, Math.min(8, r.asc + 1));
     m.unlocked.ruby = m.unlocked.emerald = m.unlocked.sapphire = true;
     if (r.asc >= 1) E.unlockAch('asc1');
     E.unlockAch('clear');
@@ -2733,6 +2955,9 @@ CD.VERSION = '2.4.0';
     var desc = CD.ASCENSIONS[ST.asc];
     $('btn-new').textContent = ST.asc > 0 ? '새 여정 · 승천 ' + ST.asc : '새 여정';
     $('btn-new').title = desc ? desc.name + ' — ' + desc.desc : '';
+    if ($('ascDesc')) $('ascDesc').innerHTML = desc && ST.asc > 0
+      ? '<b>승천 ' + ST.asc + ' · ' + desc.name + '</b> — ' + desc.desc
+      : '<span class="dim">표준 난이도 · 모든 손님과 겨루는 12층 여정</span>';
   }
 
   /* ---------------- 클래스 선택 ---------------- */
@@ -2965,18 +3190,32 @@ CD.VERSION = '2.4.0';
     if (window.innerWidth >= 900) {
       var host = $('board').children[idx];
       var hr = host ? host.getBoundingClientRect() : null;
-      var w = Math.min(420, window.innerWidth * 0.36);
+      var bd = $('board').getBoundingClientRect();
+      var diceR = $('btnRoll') ? $('btnRoll').getBoundingClientRect() : null;
+      var w = Math.min(420, window.innerWidth * 0.34);
       sh.style.width = w + 'px';
       sh.style.transform = 'none';
       if (hr) {
         var left = hr.right + 12;
-        if (left + w > window.innerWidth - 16) left = hr.left - w - 12;
-        if (left < 16) left = Math.max(16, Math.min(window.innerWidth - w - 16, hr.left + 20));
-        var top = Math.min(window.innerHeight - 230, Math.max(16, hr.top - 10));
+        if (left + w > bd.right - 8) left = hr.left - w - 12;
+        var top = hr.top - 10;
         sh.style.left = left + 'px';
         sh.style.top = top + 'px';
         sh.style.right = 'auto';
         sh.style.bottom = 'auto';
+        // 패널이 보드/주사위를 넘지 않도록 보정
+        var shW = sh.offsetWidth, shH = sh.offsetHeight;
+        var minL = Math.min(bd.left + 8, window.innerWidth - shW - 8);
+        var maxL = bd.right - shW - 8;
+        if (maxL < minL) maxL = window.innerWidth - shW - 8;
+        left = Math.max(8, Math.min(Math.max(left, minL), maxL));
+        var limitBottom = diceR ? Math.min(window.innerHeight - 8, diceR.top - 10) : window.innerHeight - 8;
+        var maxT = limitBottom - shH;
+        if (maxT < 8) maxT = window.innerHeight - shH - 8;
+        var minT = Math.min(bd.top + 8, window.innerHeight - shH - 8);
+        top = Math.max(8, Math.min(Math.max(top, minT), maxT));
+        sh.style.left = left + 'px';
+        sh.style.top = top + 'px';
       }
     } else {
       sh.style.width = ''; sh.style.left = ''; sh.style.top = ''; sh.style.right = ''; sh.style.bottom = '';
@@ -3238,10 +3477,89 @@ CD.VERSION = '2.4.0';
     if (c.fx.gold) a.push('금화 ' + c.fx.gold.v);
     return a.join(' · ');
   }
+  function rarityOf(o) {
+    if (o.type === 'relic') return CD.relicById[o.id].rar;
+    if (o.type === 'coaster') return CD.coasterById[o.id].rar;
+    if (o.type === 'upgrade') return 2;
+    return 1;
+  }
+  function toneOf(o) {
+    if (o.type === 'coaster' || o.type === 'upgrade') return CD.coasterById[o.id].tone;
+    if (o.type === 'relic') return 'gold';
+    return 'gold';
+  }
+  function stars(n) {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += i < n ? '★' : '☆';
+    return s;
+  }
+  function effRows(c) {
+    var out = [];
+    ['dmg', 'blk', 'heal'].forEach(function (k) {
+      if (!c.fx[k]) return;
+      var nm = k === 'dmg' ? '피해' : k === 'blk' ? '방어' : '회복';
+      out.push(nm + ' ' + c.fx[k].v + (c.fx[k].adj ? ' <em>+인접 ' + c.fx[k].adj + '</em>' : ''));
+    });
+    if (c.fx.poison) out.push('독 ' + c.fx.poison.v);
+    if (c.fx.vuln) out.push('취약 ' + c.fx.vuln.v + '턴');
+    if (c.fx.gold) out.push('금화 ' + c.fx.gold.v);
+    if (c.fx.reroll) out.push('리롤 +' + c.fx.reroll.v);
+    if (c.fx.str) out.push('전투 피해 +' + c.fx.str.v);
+    if (c.fx.act) out.push('발동 +' + c.fx.act.v);
+    if (c.fx.burst) out.push('폭발 +' + c.fx.burst.v);
+    if (c.fx.thorn) out.push('가시 +' + c.fx.thorn.v);
+    return out;
+  }
+  function upDelta(c) {
+    var lvl = E.lvlOf(c.id);
+    var out = [];
+    ['dmg', 'blk', 'heal'].forEach(function (k) {
+      if (!c.fx[k]) return;
+      var up = c.fx[k].up || (k === 'heal' ? 1 : 2);
+      out.push((k === 'dmg' ? '피해' : k === 'blk' ? '방어' : '회복') + ' +' + up);
+    });
+    return out.length ? out.slice(0, 2).join(' · ') : '효과 증가';
+  }
+  function cardHtml(o, priced) {
+    var tone = toneOf(o), k = kickerOf(o), rar = rarityOf(o);
+    var name, cond = '', eff = '', extra = '';
+    if (o.type === 'coaster') {
+      var c = CD.coasterById[o.id];
+      name = c.name;
+      cond = '<span class="rw-cond" style="--tc:' + CD.TONES[c.tone].color + '">' + CD.CONDS[c.cond].short + '</span>';
+      eff = effRows(c).join(' · ');
+    } else if (o.type === 'upgrade') {
+      var c2 = CD.coasterById[o.id];
+      name = c2.name + ' 연마';
+      cond = '<span class="rw-cond" style="--tc:' + CD.TONES[c2.tone].color + '">Lv.' + E.lvlOf(o.id) + ' → Lv.' + Math.min(3, E.lvlOf(o.id) + 1) + '</span>';
+      eff = upDelta(c2);
+    } else if (o.type === 'relic') {
+      var rl = CD.relicById[o.id];
+      name = rl.name;
+      var st = CD.setsOfRelic(o.id)[0];
+      cond = st ? '<span class="rw-cond set" style="--tc:' + st.tone + '">' + st.name + ' ' + E.setCount(st.id) + '/3</span>' : '';
+      eff = rl.desc;
+    } else if (o.type === 'heal') {
+      name = '회복 ' + o.v;
+      eff = '체력을 ' + o.v + ' 회복합니다';
+    } else {
+      name = o.v + ' 금화';
+      eff = '다음 손님을 맞을 준비를 합니다';
+    }
+    var syn = priced ? '' : synOf(o);
+    return '<div class="rw-card tone-' + tone + '">' +
+      '<div class="rw-top"><span class="rw-kind">' + k.ic + ' ' + k.k + '</span><span class="rw-rar">' + stars(rar) + '</span></div>' +
+      '<div class="rw-body"><div class="rw-ic">' + k.ic + '</div><div class="rw-txt">' +
+      '<p class="rw-name">' + name + '</p>' + cond +
+      '<p class="rw-eff">' + eff + '</p>' +
+      (syn ? '<p class="rw-syn">' + syn + '</p>' : '') +
+      '</div></div></div>';
+  }
   function renderReward() {
     var r = E.state.run;
     if (!r || !r.reward) return;
-    $('rwGold').textContent = '+' + (r.lastWin ? r.lastWin.gold : 0) + ' 금화' + (r.lastWin && r.lastWin.heal ? '  ·  체력 +' + r.lastWin.heal : '');
+    $('rwGold').innerHTML = '+' + (r.lastWin ? r.lastWin.gold : 0) + ' 금화' +
+      (r.lastWin && r.lastWin.heal ? '<span class="rw-heal">체력 +' + r.lastWin.heal + '</span>' : '');
     // journey
     var j = $('journey'); j.innerHTML = '';
     var upto = Math.max(12, Math.min(r.floor, 12));
@@ -3255,22 +3573,18 @@ CD.VERSION = '2.4.0';
       inf.title = '끝없는 밤 ' + r.floor + '층';
       j.appendChild(inf);
     }
-    var st = $('rwStatus');
-    if (st) {
-      st.innerHTML = '<span class="st"><span class="hpBar"><i style="width:' + Math.max(0, r.hp / r.maxHp * 100) + '%"></i><span>' + Math.max(0, r.hp) + ' / ' + r.maxHp + '</span></span></span>' +
+    var stt = $('rwStatus');
+    if (stt) {
+      stt.innerHTML = '<span class="st"><span class="hpBar"><i style="width:' + Math.max(0, r.hp / r.maxHp * 100) + '%"></i><span>' + Math.max(0, r.hp) + ' / ' + r.maxHp + '</span></span></span>' +
         '<span class="st coins">❖ ' + r.gold + ' G</span>' +
         '<span class="st">덱 <b>' + r.deck.length + '</b>장</span>' +
         '<span class="st">유물 <b>' + r.relics.length + '</b></span>';
     }
     var list = $('rwList'); list.innerHTML = '';
-    var scored = 0;
+    $('rwSec').textContent = r.reward.taken ? '선택 완료' : '보상 하나를 고르세요';
     r.reward.offers.forEach(function (o, idx) {
-      var k = kickerOf(o);
-      var nm = o.type === 'coaster' ? CD.coasterById[o.id].name : o.type === 'upgrade' ? CD.coasterById[o.id].name + ' 연마'
-        : o.type === 'relic' ? CD.relicById[o.id].name : o.v + ' 금화';
-      var card = ce('div', 'rw-card' + (r.reward.taken ? ' dis' : ''));
-      card.innerHTML = '<div class="rw-ic">' + k.ic + '</div><div><p class="rw-kind">' + k.k + '</p>' +
-        '<p class="rw-name">' + nm + '</p><p class="rw-desc">' + descOf(o) + '</p></div><div></div>';
+      var card = ce('div', 'rw-wrap' + (r.reward.taken ? ' dis' : ''));
+      card.innerHTML = cardHtml(o);
       card.onclick = function () {
         if (r.reward.taken) return;
         A.play('coin');
@@ -3282,24 +3596,42 @@ CD.VERSION = '2.4.0';
       list.appendChild(card);
     });
     // 상점
+    var shopEl = $('rwShop');
+    var shopSec = $('rwShopSec');
+    if (shopEl) shopEl.innerHTML = '';
+    if (shopSec) shopSec.hidden = !(r.shop && r.shop.items.length);
+    if (shopSec) shopSec.textContent = '보스의 술장 · ' + r.gold + ' G';
     if (r.shop && r.shop.items.length) {
-      var h = ce('p', 'rw-tip', '— 보스의 술장 · ' + r.gold + ' G —');
-      list.appendChild(h);
       r.shop.items.forEach(function (it, i) {
         var p = E.shopPrice(it);
-        var nm2 = it.type === 'relic' ? CD.relicById[it.id].name : it.type === 'coaster' ? CD.coasterById[it.id].name
-          : it.type === 'upgrade' ? CD.coasterById[it.id].name + ' 연마' : '회복 ' + it.v;
-        var card2 = ce('div', 'rw-card' + (r.gold < p ? ' dis' : ''));
-        card2.innerHTML = '<div class="rw-ic">◉</div><div><p class="rw-kind">' + p + ' G</p><p class="rw-name">' + nm2 + '</p>' +
-          '<p class="rw-desc">' + (it.type === 'relic' ? CD.relicById[it.id].desc : it.type === 'coaster' ? CD.CONDS[CD.coasterById[it.id].cond].need + ' → ' + fxSummary(CD.coasterById[it.id]) : it.type === 'heal' ? '체력 ' + it.v + ' 회복' : '코스터 레벨 +1') + '</p></div><div></div>';
+        var card2 = ce('div', 'rw-wrap shop' + (r.gold < p ? ' dis' : ''));
+        card2.innerHTML = cardHtml(it, true).replace('rw-kind">', 'rw-kind">' + p + ' G · ');
         card2.onclick = function () {
           if (!E.buy(i)) { UI.toast('금화가 부족합니다'); return; }
           A.play('coin');
           renderReward();
         };
-        list.appendChild(card2);
+        shopEl.appendChild(card2);
       });
     }
+    // 다음 손님 예고
+    var nx = $('rwNext');
+    if (nx) {
+      if (r.floor >= 12 && !r.endless) {
+        nx.innerHTML = '<div class="nx-card last"><p class="nx-k">마지막 잔</p><p class="nx-n">새벽의 조주사</p><p class="nx-g">모든 잔을 비우면 여정이 끝납니다</p></div>';
+      } else {
+        var node = E.journeyAt(r.floor + 1);
+        var base = CD.enemyById[node.enemy];
+        var chips = E.gimPreview(base, r.asc);
+        nx.innerHTML = '<div class="nx-card' + (node.boss ? ' boss' : '') + '">' +
+          '<img class="nx-img" src="' + asset(base.sprite) + '" alt="">' +
+          '<div class="nx-txt"><p class="nx-k">' + (r.floor + 1) + '층' + (node.boss ? ' · 보스' : '') + '</p>' +
+          '<p class="nx-n">' + base.name + '</p>' +
+          '<div class="nx-gim">' + (chips.length ? chips.map(function (c) { return '<span class="nx-chip ' + c.cls + '"><i>' + c.ic + '</i>' + c.t + '</span>'; }).join('') : '<span class="nx-chip"><i>—</i>기믹 없음</span>') + '</div>' +
+          '</div></div>';
+      }
+    }
+    // 덱 + 세트
     var dk = $('rwDeck');
     if (dk) {
       var uniq = {}, order = [];
@@ -3309,7 +3641,28 @@ CD.VERSION = '2.4.0';
         var c = CD.coasterById[id];
         html += '<span class="dkc" style="border-color:' + CD.TONES[c.tone].color + '55"><b style="color:' + CD.TONES[c.tone].color + '">' + c.name + '</b>' + (uniq[id] > 1 ? ' ×' + uniq[id] : '') + '</span>';
       });
-      dk.innerHTML = html + '</div>';
+      html += '</div>';
+      var sets = E.setLevels().filter(function (x) { return x.n > 0; });
+      if (sets.length) {
+        html += '<h5>유물 세트</h5><div class="dk">';
+        sets.forEach(function (x) {
+          html += '<span class="dkc set" style="border-color:' + x.set.tone + '66"><b style="color:' + x.set.tone + '">' + x.set.name + '</b> ' + x.n + '/3' + (x.b3 ? ' ✦' : '') + '</span>';
+        });
+        html += '</div>';
+      }
+      dk.innerHTML = html;
+    }
+    var sum = $('rwSum');
+    if (sum) {
+      var relChips = r.relics.map(function (id) {
+        var rel = CD.relicById[id];
+        var st = CD.setsOfRelic(id)[0];
+        return '<span class="sm-rel" title="' + (rel ? rel.desc : id) + '"' + (st ? ' style="border-color:' + st.tone + '66"' : '') + '>' +
+          (RELIC_GLYPH[id] || '✦') + ' ' + (rel ? rel.name : id) + '</span>';
+      }).join('');
+      sum.innerHTML =
+        '<div class="sum-b"><h6>여정 기록</h6><p><b>' + r.bingoTotal + '</b>회 빙고 · <b>' + r.battles + '</b>전 · 최고 <b>' + (E.state.meta.bestFloor || r.floor) + '</b>층</p></div>' +
+        '<div class="sum-b wide"><h6>유물 ' + r.relics.length + '개</h6><div class="sm-relics">' + relChips + '</div></div>';
     }
     var rest = $('btnRest');
     rest.disabled = !E.canRest();
@@ -3359,13 +3712,53 @@ CD.VERSION = '2.4.0';
   function showRelics() {
     var r = E.state.run;
     if (!r) return;
-    var html = '<div class="codex-grid">';
+    var html = '';
+    var sets = E.setLevels().filter(function (s) { return s.n > 0; });
+    if (sets.length) {
+      html += '<h4>유물 세트</h4><div class="set-list">';
+      sets.forEach(function (s) {
+        html += '<div class="set-row' + (s.b3 ? ' on3' : s.b2 ? ' on2' : '') + '">' +
+          '<p class="set-name">' + s.set.name + ' <b>' + s.n + '/3</b></p>' +
+          '<p class="set-b' + (s.b2 ? ' on' : '') + '"><i>2</i>' + s.set.b2.desc + '</p>' +
+          '<p class="set-b' + (s.b3 ? ' on' : '') + '"><i>3</i>' + s.set.b3.desc + '</p>' +
+          '<div class="set-bar"><i style="width:' + (s.n / 3 * 100) + '%;background:' + s.set.tone + '"></i></div></div>';
+      });
+      html += '</div><h4>보유 유물</h4>';
+    }
+    html += '<div class="codex-grid">';
     r.relics.forEach(function (id) {
       var rel = CD.relicById[id];
-      html += '<div class="cx"><p class="cx-name">' + (RELIC_GLYPH[id] || '✦') + ' ' + rel.name + '</p><p class="cx-desc">' + rel.desc + '</p></div>';
+      var st = CD.setsOfRelic(id)[0];
+      html += '<div class="cx"><p class="cx-name">' + (RELIC_GLYPH[id] || '✦') + ' ' + rel.name + '</p>' +
+        (st ? '<p class="cx-sub" style="color:' + st.tone + '">' + st.name + '</p>' : '') +
+        '<p class="cx-desc">' + rel.desc + '</p></div>';
     });
     html += '</div>';
     openModal('유물 ' + r.relics.length + '개', html);
+  }
+
+  /* 보상 카드에 붙는 시너지 미리보기 */
+  function synOf(o) {
+    var r = E.state.run;
+    if (o.type === 'relic') {
+      var sets = CD.setsOfRelic(o.id);
+      if (!sets.length) return '';
+      var st = sets[0], n = E.setCount(st.id);
+      if (n === 1) return '세트 <b>' + st.name + ' 2/3</b> — ' + st.b2.desc;
+      if (n === 2) return '세트 <b>' + st.name + ' 3/3 완성</b> — ' + st.b3.desc;
+      if (n === 0) return '세트 <b>' + st.name + ' 1/3</b> 시작';
+      return '세트 <b>' + st.name + '</b> ' + n + '/3';
+    }
+    if (o.type === 'coaster') {
+      var c = CD.coasterById[o.id];
+      var owned = r.deck.filter(function (x) { return x === o.id; }).length;
+      return owned ? '이미 보유 ×' + owned + ' — 같은 코스터를 한 장 더' : '';
+    }
+    if (o.type === 'upgrade') {
+      var c2 = CD.coasterById[o.id];
+      return '현재 Lv.' + E.lvlOf(o.id) + ' · 덱에 ' + r.deck.filter(function (x) { return x === o.id; }).length + '장';
+    }
+    return '';
   }
 
   function showCodex(tab) {
