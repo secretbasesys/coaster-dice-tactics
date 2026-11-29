@@ -1203,6 +1203,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 .rw-tags .dk-tags { margin: 0 0 .1rem; }
 .dk-tag.tone { display: inline-flex; align-items: center; gap: .1rem; }
 .dk-tag.tone i { width: .42rem; height: .42rem; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px currentColor; }
+.intent .ieff { font-style: normal; font-size: .82em; color: #9fd8ff; opacity: .95; margin-left: .1rem; font-weight: 800; }
 
 </style>
 </head>
@@ -1419,7 +1420,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '3.3.0';
+CD.VERSION = '3.4.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -1656,7 +1657,9 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     { id: 'night_lantern', name: '밤의 등불', rar: 2, desc: '전투 시작 시 방어 8', flavor: '불꽃이 어둠을 밀어낸다.' },
     { id: 'seven_eyes', name: '일곱 눈의 성각', rar: 3, desc: '짝수 눈 1개당 피해 +2', flavor: '짝수는 언제나 짝을 찾는다.' },
     { id: 'moon_shard', name: '달조각', rar: 2, desc: '홀드한 주사위 1개당 피해 +2', flavor: '놓지 않은 것들이 빛을 모은다.' },
-    { id: 'coin_purse', name: '두툼한 주머니', rar: 1, desc: '전투 승리 시 금화 +3', flavor: '동전이 서로 부딪히는 소리.' }
+    { id: 'coin_purse', name: '두툼한 주머니', rar: 1, desc: '전투 승리 시 금화 +3', flavor: '동전이 서로 부딪히는 소리.' },
+    { id: 'frost_hand', name: '서릿발 손', rar: 3, desc: '전투 첫 턴에 발동 +1', flavor: '첫 잔은 두 손으로 든다.' },
+    { id: 'toast_goblet', name: '축배의 잔', rar: 2, desc: '빙고마다 다음 턴 리롤 +1', flavor: '한 번 터지면 손이 풀린다.' }
   ];
   CD.relicById = {};
   CD.RELICS.forEach(function (r) { CD.relicById[r.id] = r; });
@@ -2265,6 +2268,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     E.rollCurses(b);
     // 유물 효과
     b.actsMax += E.hasRelic('master_shaker') ? 1 : 0;
+    b.actsMax += E.hasRelic('frost_hand') ? 1 : 0;
     if (E.chalRule('actsFixed')) b.actsMax = E.chalRule('actsFixed');
     b.actsLeft = b.actsMax;
     b.rollsMax += E.hasRelic('brass_jigger') ? 1 : 0;
@@ -2718,6 +2722,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     total += extra;
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
     if (E.hasRelic('lucky_coin')) r.gold += 4;
+    if (E.hasRelic('toast_goblet')) b.rerollNext += 1;
     if (b.cursed && b.cursed.length) E.unlockAch('cursebingo');
     if (b.anom) E.unlockAch('anomaly');
     if (b.bingoCount >= 5) E.unlockAch('chain5');
@@ -3693,7 +3698,14 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     var iIc = !it ? '' : it.k === 'atk' || it.k === 'multi' || it.k === 'atkvuln' ? '⚔ '
       : it.k === 'blk' ? '⛨ ' : it.k === 'heal' ? '✚ ' : it.k === 'poison' ? '☣ ' : it.k === 'buff' ? '✦ '
         : it.k === 'break' ? '⛧ ' : it.k === 'curse' ? '☾ ' : '✧ ';
-    $('intentTxt').textContent = iIc + iTxt;
+    var effTxt = '';
+    if (it && (it.k === 'atk' || it.k === 'multi' || it.k === 'atkvuln')) {
+      var raw = (it.v + e.dmgAdd + e.str) * (it.hits || 1);
+      if (b.vuln > 0) raw = Math.round(raw * 1.5);
+      var eff = Math.max(0, raw - b.block);
+      if (b.block > 0 || b.vuln > 0) effTxt = ' <i class="ieff">→ ' + eff + '</i>';
+    }
+    $('intentTxt').innerHTML = iIc + iTxt + effTxt;
     $('intent').className = 'intent' + (it && (it.k === 'blk' || it.k === 'heal') ? ' block' : '') + (it && it.k === 'break' || it && it.k === 'curse' ? ' curse' : '');
     // 손님 기믹 칩
     var gr = $('gimRow');
