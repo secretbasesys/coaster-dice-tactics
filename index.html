@@ -2719,11 +2719,11 @@ window.CD = window.CD || {};
     if (c.fx.act) tag('other', '다음 턴 발동 +' + c.fx.act.v);
     if (c.fx.burst) tag('other', '빙고 폭발 +' + c.fx.burst.v);
     if (c.fx.str) tag('other', '전투 피해 +' + c.fx.str.v);
-    if (pv.adj) tag('adj', '인접 +' + pv.adj);
+    if (pv.adj) tag('adj', '인접 ' + pv.adj + '칸');
     // meta line
     var meta = [];
-    if (pv.prog) meta.push('빙고 <b>' + pv.prog.n + '/4</b>');
-    meta.push('이 줄을 채우면 연쇄 폭발');
+    if (pv.prog) meta.push('<b style="color:#ffd98a">빙고 ' + pv.prog.n + '/4</b>');
+    meta.push(pv.prog && pv.prog.n >= 3 ? '<span style="color:#ffe6a8">이 칸을 채우면 연쇄 폭발!</span>' : '이 줄을 채우면 연쇄 폭발');
     var m2 = $('shMeta');
     if (!pv.ok && pv.reason) m2.innerHTML = '<span class="why">발동 불가 · ' + pv.reason + '</span><br>' + meta.join(' · ');
     else m2.innerHTML = meta.join(' · ');
