@@ -1856,7 +1856,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.5.0';
+CD.VERSION = '5.6.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2199,7 +2199,7 @@ CD.PNG_ASSETS = [];
     {
       id: 'colossus', name: '돌의 거인 왕', sprite: 'boss_colossus', hp: 70, kind: 'boss', act: 1,
       intro: '이끼 낀 왕관이 반짝인다. 돌 주먹을 들어 올린다.',
-      passive: { name: '돌 갑주', icon: '⛨', desc: '받는 모든 피해가 1 감소합니다.', armor: 1 },
+      passive: { name: '돌 갑주', icon: '⛨', desc: '룬 피해가 1 감소합니다. 체인 폭발은 갑주를 무시합니다.', armor: 1 },
       rage: { at: 0.45, dmg: 3, dmgAdd: 1, text: '격돌', desc: '체력이 절반이 되면 격돌 — 공격 피해 +4, 연타가 3회로 늘어납니다.' },
       moves: [{ k: 'atk', v: 11, label: '돌 주먹' }, { k: 'blk', v: 14, label: '돌벽 세우기' }, { k: 'multi', v: 6, hits: 2, label: '연속 강타' }, { k: 'buff', v: 2, label: '격돌 예열' }],
       moves2: [{ k: 'multi', v: 7, hits: 3, label: '연쇄 강타' }, { k: 'atk', v: 18, label: '분쇄 일격' }, { k: 'break', v: 1, label: '돌가루 세례' }]
@@ -2301,9 +2301,9 @@ CD.PNG_ASSETS = [];
     { lv: 0, name: '평범한 모험', desc: '표준 난이도' },
     { lv: 1, name: '몰려드는 적', desc: '몬스터 체력 +15%' },
     { lv: 2, name: '메마른 주사위', desc: '리롤 -1' },
-    { lv: 3, name: '사나운 적', desc: '몬스터 피해 +15%' },
+    { lv: 3, name: '사나운 적', desc: '몬스터 공격 +2' },
     { lv: 4, name: '마지막 한 수', desc: '최대 체력 -4' },
-    { lv: 5, name: '새벽의 시련', desc: '보스 체력 +15%, 보상 2장' },
+    { lv: 5, name: '새벽의 시련', desc: '보스 체력 +8%' },
     { lv: 6, name: '저주받은 판', desc: '모든 몬스터가 룬석판 한 칸을 더 저주합니다' },
     { lv: 7, name: '봉인의 탑', desc: '모든 몬스터가 눈 하나를 더 봉인합니다' },
     { lv: 8, name: '최후의 문', desc: '보스 격노 피해 +3, 승리 골드 -25%' }
@@ -2965,7 +2965,7 @@ CD.PNG_ASSETS = [];
     var base = CD.enemyById[node.enemy];
     var asc = r.asc;
     var cyc = floor > 12 ? Math.floor((floor - 13) / 8) : 0;
-    var mul = 1 + 0.075 * (Math.max(0, floor - 4)) + (asc >= 1 ? 0.15 : 0) + (base.kind === 'boss' && asc >= 5 ? 0.15 : 0) + cyc * 0.12;
+    var mul = 1 + 0.075 * (Math.max(0, floor - 4)) + (asc >= 1 ? 0.15 : 0) + (base.kind === 'boss' && asc >= 5 ? 0.08 : 0) + cyc * 0.12;
     var hp = Math.round(base.hp * mul);
     var extras = [];
     var b = {
@@ -3027,12 +3027,15 @@ CD.PNG_ASSETS = [];
     if (E.hasRelic('night_lantern')) b.block += 8;
     r.tokens = r.board.map(function () { return 0; });
     r.battle = b;
-    // 보스 앞에서는 한 잔 — 체력 15% 회복
+    // 보스 앞 모닥불 — 최대 체력의 30% 회복, 체력이 너무 낮으면 45%까지 끌어올린다
     if (node.boss) {
-      var hh = Math.round(r.maxHp * 0.25);
       var bf = r.hp;
-      r.hp = Math.min(r.maxHp, r.hp + hh);
+      r.hp = Math.min(r.maxHp, r.hp + Math.round(r.maxHp * 0.3));
+      var floorHp = Math.round(r.maxHp * 0.45);
+      if (r.hp < floorHp) r.hp = Math.min(r.maxHp, floorHp);
       b.preHeal = r.hp - bf;
+      b.block += 8 + Math.min(8, asc);   // 모닥불에서 방어 태세 (시련이 높을수록 단단히)
+      b.preBlock = b.block;
     }
     b.cursed = b.cursed.filter(function (i) { return i < r.board.length; });
     r.battles++;
@@ -3440,9 +3443,9 @@ CD.PNG_ASSETS = [];
     return out;
   };
 
-  E.hurtEnemy = function (d, src) {
+  E.hurtEnemy = function (d, src, ignoreArmor) {
     var b = E.state.run.battle;
-    if (b.enemy.armor) d = Math.max(1, Math.round(d - b.enemy.armor));
+    if (b.enemy.armor && !ignoreArmor) d = Math.max(1, Math.round(d - b.enemy.armor));
     var eblk = b.enemy.blk;
     if (E.hasRelic('ice_pick')) eblk = Math.max(0, eblk - 2);
     var absorbed = Math.min(eblk, d);
@@ -3476,7 +3479,7 @@ CD.PNG_ASSETS = [];
       var dmg = c.fx.dmg ? E.dmgOf(c, adj, 1.7) : 0;
       var blk = c.fx.blk ? Math.round(E.blkOf(c, adj) * 1.5) : 0;
       var heal = c.fx.heal ? Math.round(E.healOf(c, adj) * 1.5) : 0;
-      if (dmg) { E.hurtEnemy(dmg, c.name); total += dmg; }
+      if (dmg) { E.hurtEnemy(dmg, c.name, true); total += dmg; }
       if (blk) b.block += blk;
       if (heal) r.hp = Math.min(r.maxHp, r.hp + heal);
       hits.push({ cell: j, dmg: dmg, blk: blk, heal: heal, name: c.name });
@@ -3485,7 +3488,7 @@ CD.PNG_ASSETS = [];
     if (E.hasAnom(b, 'bingo')) extra = Math.round(extra * 1.5);
     var bm = E.chalRule('bingoMul');
     if (bm) extra = Math.round(extra * bm);
-    E.hurtEnemy(extra, '체인');
+    E.hurtEnemy(extra, '체인', true);
     total += extra;
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
     if (E.hasRelic('lucky_coin')) r.gold += 4;
@@ -3867,7 +3870,7 @@ CD.PNG_ASSETS = [];
   };
   E.prepareReward = function () {
     var r = E.state.run, b = r.battle;
-    var n = r.asc >= 5 ? 2 : 3;
+    var n = 3;
     if (E.hasAnom(b, 'greed')) n = 3;
     var offers = [];
     var used = [];
@@ -4448,7 +4451,12 @@ CD.PNG_ASSETS = [];
       ST.battleKey = bk;
       if (!ST.firstRender) enemyIntro(b);
       ST.firstRender = false;
-      if (b.preHeal) setTimeout(function () { UI.toast('보스 앞의 모닥불 · 체력 +' + b.preHeal); }, 900);
+      if (b.preHeal || b.preBlock) {
+        var parts = [];
+        if (b.preHeal) parts.push('체력 +' + b.preHeal);
+        if (b.preBlock) parts.push('방어 ' + b.preBlock);
+        setTimeout(function () { UI.toast('보스 앞의 모닥불 · ' + parts.join(' · ')); }, 2400);
+      }
       if (b.anoms && b.anoms.length) setTimeout(function () { anomBanner(b.anoms); }, 3200);
     }
     // relics
@@ -5674,7 +5682,7 @@ CD.PNG_ASSETS = [];
       '<p class="guest-intro">' + base.intro + '</p></div></div>';
     if (g.name) h += '<h4>' + (g.icon || '✦') + ' ' + g.name + '</h4><p>' + g.desc + '</p>';
     var rows = [];
-    if (g.armor) rows.push('받는 모든 피해 -' + g.armor);
+    if (g.armor) rows.push('룬 피해 -' + g.armor + ' (체인 폭발은 무시)');
     if (g.regen) rows.push('몬스터의 턴마다 ' + g.regen + ' 회복');
     if (g.tax) rows.push('내 턴마다 골드 ' + g.tax + ' 강탈');
     if (g.thorns) rows.push('피해를 줄 때마다 반사 ' + g.thorns);
