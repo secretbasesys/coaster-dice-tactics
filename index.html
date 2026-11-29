@@ -698,7 +698,7 @@ b, strong { font-weight: 800; }
 
 /* 배너 */
 .banner {
-  position: absolute; left: 0; right: 0; top: 34%; z-index: 76;
+  position: absolute; left: 0; right: 0; top: 26%; z-index: 76;
   display: flex; flex-direction: column; align-items: center; gap: .2rem;
   pointer-events: none; opacity: 0;
 }
@@ -708,7 +708,7 @@ b, strong { font-weight: 800; }
   text-shadow: 0 2px 0 rgba(70, 40, 10, .6), 0 0 26px rgba(255, 190, 90, .55), 0 6px 18px rgba(0, 0, 0, .8);
 }
 .banner .b-sub { font-size: .74rem; letter-spacing: .22em; color: #d9b877; opacity: .9; }
-.banner.big .b-main { font-size: 2.5rem; color: #fff3d0; }
+.banner.big .b-main { font-size: 2.3rem; color: #fff3d0; }
 @keyframes bannerIn {
   0% { opacity: 0; transform: scale(.86); }
   18% { opacity: 1; transform: scale(1.04); }
@@ -1102,6 +1102,13 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 .ei-g i { font-style: normal; margin-right: .2rem; color: var(--brass2); }
 .ei-g b { color: #ffd79a; }
 
+/* 결과 요약 (v2.9) */
+.res-sum { margin: 0 0 .9rem; }
+.res-meta { font-size: .62rem; color: var(--muted); letter-spacing: .06em; margin: 0 0 .35rem; }
+.res-rels { display: flex; flex-wrap: wrap; gap: .22rem; justify-content: center; margin-bottom: .3rem; }
+.res-rel { font-size: .56rem; padding: .1rem .34rem; border-radius: 6px; border: 1px solid var(--line2); color: #e6d3ae; background: rgba(30, 19, 13, .8); }
+.res-sets { font-size: .58rem; color: #ffd08a; margin: 0; }
+
 </style>
 </head>
 <body>
@@ -1276,6 +1283,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
       <h2 id="resTitle">새벽이 왔다</h2>
       <p class="res-desc" id="resDesc"></p>
       <div class="res-stats" id="resStats"></div>
+      <div class="res-sum" id="resSum"></div>
       <div class="res-btns">
         <button class="btn primary" id="btnAgain">다시</button>
         <button class="btn ghost" id="btnToTitle">타이틀</button>
@@ -1312,7 +1320,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '2.9.0';
+CD.VERSION = '2.10.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -1965,7 +1973,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     var node = E.journeyAt(floor);
     var base = CD.enemyById[node.enemy];
     var asc = r.asc;
-    var mul = 1 + 0.075 * (Math.max(0, floor - 4)) + (asc >= 1 ? 0.15 : 0) + (base.kind === 'boss' && asc >= 5 ? 0.25 : 0);
+    var cyc = floor > 12 ? Math.floor((floor - 13) / 8) : 0;
+    var mul = 1 + 0.075 * (Math.max(0, floor - 4)) + (asc >= 1 ? 0.15 : 0) + (base.kind === 'boss' && asc >= 5 ? 0.25 : 0) + cyc * 0.12;
     var hp = Math.round(base.hp * mul);
     var extras = [];
     var b = {
@@ -2033,6 +2042,10 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       name: p.name || '', icon: p.icon || '✦', desc: p.desc || ''
     };
     if (asc >= 6) g.curse += 1;                       // 승천 6 · 저주의 잔
+    if (E.state.run && E.state.run.endless) {
+      var cy = Math.floor((Math.max(13, E.state.run.floor) - 13) / 8);
+      if (cy >= 1) g.curse += 1;
+    }
     var cp = E.chalRule('cursePlus');
     if (cp) g.curse += cp;
     if (asc >= 7) g.sealedFace = g.sealedFace || (1 + (E.hashStr(base.id || 'x') % 6));
@@ -2649,6 +2662,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     var r = E.state.run;
     r.over = true; r.won = false;
     E.state.meta.bestFloor = Math.max(E.state.meta.bestFloor, r.floor - 1);
+    if (r.endless) E.state.meta.endlessBest = Math.max(E.state.meta.endlessBest || 12, r.floor - 1);
     if (r.challenge) {
       m2rec(r, r.floor - 1);
     }
@@ -2682,6 +2696,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     r.over = true; r.won = true;
     r.cleared = true;
     m.wins++;
+    if (r.endless) m.endlessBest = Math.max(m.endlessBest || 12, r.floor);
     m.ascMax = Math.max(m.ascMax, Math.min(8, r.asc + 1));
     m.unlocked.ruby = m.unlocked.emerald = m.unlocked.sapphire = true;
     if (r.asc >= 1) E.unlockAch('asc1');
@@ -3217,7 +3232,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
   /* ---------------- 타이틀 ---------------- */
   function renderTitle() {
     var m = E.state.meta;
-    $('titleRecord').textContent = '최고 ' + (m.bestFloor || 0) + '층' + (m.endlessBest ? ' · 끝없는 밤 ' + m.endlessBest + '층' : '') + ' · 승리 ' + (m.wins || 0) + '회 · 플레이 ' + (m.runs || 0) + '회';
+    $('titleRecord').textContent = '최고 ' + (m.bestFloor || 0) + '층' + (m.endlessBest ? ' · 끝없는 밤 ' + m.endlessBest + '층' : '') + ' · 클리어 ' + (m.wins || 0) + '회 · 도전 ' + (m.runs || 0) + '회';
     var hasRun = !!E.loadRun();
     $('btn-continue').hidden = !hasRun;
     ST.asc = Math.min(ST.asc, m.ascMax);
@@ -3271,7 +3286,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     $('hpTxt').textContent = Math.max(0, r.hp) + ' / ' + r.maxHp;
     $('goldTxt').textContent = r.gold;
     $('floorTxt').textContent = r.floor;
-    $('actTxt').textContent = r.floor <= 4 ? '1막' : r.floor <= 8 ? '2막' : '3막';
+    $('actTxt').textContent = r.endless && r.floor > 12 ? ('밤 ' + (Math.floor((r.floor - 13) / 8) + 1)) : r.floor <= 4 ? '1막' : r.floor <= 8 ? '2막' : '3막';
     var bk = r.floor + ':' + b.enemy.id + ':' + b.enemy.maxHp;
     if (ST.battleKey !== bk) {
       ST.battleKey = bk;
@@ -4008,6 +4023,20 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       ['도달 층', r.floor + '층' + (r.endless ? ' (끝없는 밤)' : '')], ['빙고', r.bingoTotal + '회'],
       ['전투', r.battles + '회'], ['금화', r.gold + ' G']
     ];
+    var sumEl = $('resSum');
+    if (sumEl) {
+      var cls = CD.CLASSES.filter(function (c) { return c.id === r.cls; })[0];
+      var cn2 = E.chalOf(r.challenge);
+      var rels = r.relics.map(function (id) {
+        var rel = CD.relicById[id];
+        return '<span class="res-rel">' + (RELIC_GLYPH[id] || '✦') + ' ' + (rel ? rel.name : id) + '</span>';
+      }).join('');
+      var sets2 = E.setLevels().filter(function (x) { return x.b3; }).map(function (x) { return x.set.name; });
+      sumEl.innerHTML =
+        '<p class="res-meta">' + (cls ? cls.name : '') + (r.asc > 0 ? ' · 승천 ' + r.asc : '') + (cn2 ? ' · 도전 ' + cn2.name : '') + '</p>' +
+        (rels ? '<div class="res-rels">' + rels + '</div>' : '') +
+        (sets2.length ? '<p class="res-sets">완성 세트 · ' + sets2.join(', ') + '</p>' : '');
+    }
     var eb = $('btnEndless');
     if (eb) {
       eb.hidden = !(ran && r.cleared && !r.endless);
@@ -4399,7 +4428,14 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       if (E.rerollReward()) { A.play('tap'); renderReward(); }
       else UI.toast('금화가 부족합니다');
     };
-    $('btnAgain').onclick = function () { goTitle(); };
+    $('btnAgain').onclick = function () {
+      var rr = E.state.run;
+      var cls = rr ? rr.cls : 'brass', asc = rr ? rr.asc : 0, chal = rr ? rr.challenge : null;
+      A.init(); A.play('tap');
+      ST.cls = cls; ST.asc = asc || 0; ST.chal = chal || null;
+      startRun(cls, asc || 0);
+      show('battle');
+    };
     $('btnToTitle').onclick = goTitle;
     $('modalClose').onclick = UI.closeModal;
     $('modal').onclick = function (ev) { if (ev.target === $('modal')) UI.closeModal(); };
