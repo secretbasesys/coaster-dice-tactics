@@ -1876,7 +1876,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.10.0';
+CD.VERSION = '5.11.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2930,6 +2930,15 @@ CD.PNG_ASSETS = [];
       '............'] }
   };
 
+  /* 한국어 조사 선택 — 받춤 유무로 을/를, 이/가, 은/는, 과/와 */
+  CD.josa = function (word, pair) {
+    var w = String(word || '');
+    var code = w.charCodeAt(w.length - 1);
+    var hasJong = code >= 0xac00 && code <= 0xd7a3 ? (code - 0xac00) % 28 !== 0 : false;
+    var parts = (pair || '을/를').split('/');
+    return w + (hasJong ? parts[0] : parts[1]);
+  };
+
   CD.gimPix = function (g) {
     if (!g) return 'star';
     if (g.armor) return 'shield';
@@ -3787,6 +3796,7 @@ CD.PNG_ASSETS = [];
     done.forEach(function (line) { line.forEach(function (j) { if (!cells[j]) { cells[j] = 1; all.push(j); } }); });
     b.bingoCount++;
     r.bingoTotal++;
+    r.maxChain = Math.max(r.maxChain || 0, b.bingoCount);
     var total = 0, hits = [];
     all.forEach(function (j) {
       var c = CD.coasterById[r.board[j]];
@@ -5762,12 +5772,13 @@ CD.PNG_ASSETS = [];
     A.play(won ? 'win' : 'lose');
     if ($('resIcon')) { $('resIcon').src = asset(won ? 'ic_chest' : 'ic_lose'); $('resIcon').hidden = false; }
     $('resKicker').textContent = won ? '모든 문을 열었다' : '모험의 끝';
-    $('resTitle').textContent = won ? '새벽의 용' : '주사위가 떨어졌다';
+    $('resTitle').textContent = won ? '새벽이 왔다' : '주사위가 떨어졌다';
     $('resDesc').textContent = won
-      ? '새벽의 용를 꺾었습니다. 당신은 이 던전의 전설이 되었습니다.'
+      ? CD.josa('새벽의 용', '을/를') + ' 꺾었습니다. 이 던전의 전설이 되었습니다.'
       : CD.enemyById[r.battle ? r.battle.enemy.id : 'merchant'].name + '에게 길을 내주었습니다. 다음 도전은 더 사나울 것입니다.';
     var stats = [
-      ['도달 층', r.floor + '층' + (r.endless ? ' (끝없는 심연)' : '')], ['체인', r.bingoTotal + '회'],
+      ['도달 층', r.floor + '층' + (r.endless ? ' (심연)' : '')],
+      ['체인', r.bingoTotal + '회' + (r.maxChain ? ' · 최대 ' + r.maxChain : '')],
       ['전투', r.battles + '회'], ['골드', r.gold + ' G']
     ];
     var sumEl = $('resSum');
@@ -5791,7 +5802,7 @@ CD.PNG_ASSETS = [];
         if (E.continueEndless()) {
           show('battle'); renderBattle(); A.play('turn');
           var an = r.battle && r.battle.anom ? CD.anomById[r.battle.anom] : null;
-          UI.banner('끝없는 심연', an ? '이변 · ' + an.name : '더 깊은 몬스터이 기다린다');
+          UI.banner('끝없는 심연', an ? '이변 · ' + an.name : '더 깊은 몬스터가 기다린다');
         }
       };
     }
