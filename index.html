@@ -3121,6 +3121,19 @@ window.CD = window.CD || {};
     openModal('업적 ' + got + ' / ' + CD.ACHIEVEMENTS.length, html);
   }
 
+  function showGlossary() {
+    var html = '<h4>상태 효과</h4><ul>' +
+      '<li><b>방어</b> — 받는 피해를 그만큼 먼저 흡수합니다. 턴이 시작되면 사라집니다(유물 제외).</li>' +
+      '<li><b>취약</b> — 받는 피해가 50% 증가합니다.</li>' +
+      '<li><b>약화</b> — 가하는 피해가 25% 감소합니다.</li>' +
+      '<li><b>화상</b> — 턴 시작 시 지속 피해를 받습니다.</li>' +
+      '<li><b>독</b> — 손님의 턴 시작 시 피해를 주고 1씩 줄어듭니다.</li>' +
+      '<li><b>기세</b> — 손님의 공격력이 영구히 증가합니다.</li>' +
+      '<li><b>봉인</b> — 다음 턴 리롤이 1 줄어듭니다.</li></ul>' +
+      '<p style="font-size:.7rem;color:#a08d75;margin-top:.6rem">손님의 의도는 다음 행동을 미리 알려줍니다. 의도를 누르면 이 안내가 열립니다.</p>';
+    openModal('상태 효과', html);
+  }
+
   function showHelp() {
     var html =
       '<h4>목표</h4><p>선술집의 손님들과 주사위로 겨룹니다. 12층의 마지막 손님 <b>여명의 조주사</b>를 꺾으면 승리입니다.</p>' +
@@ -3132,7 +3145,9 @@ window.CD = window.CD || {};
       '<h4>코스터 보드</h4><p>4×4 보드의 코스터마다 다른 주사위 조합이 적혀 있습니다. 발동하면 그 칸에 내 토큰이 놓이고, <b>가로·세로·대각선 8방향으로 인접한 내 토큰 1개당</b> 보너스가 붙습니다.</p>' +
       '<h4>피냐 콜라다이스</h4><p>한 줄(4칸)을 모두 내 토큰으로 채우면 <b>그 줄의 코스터들이 연쇄 폭발</b>하고 보드가 새 코스터로 바뀝니다. 빙고는 한 전투에서 여러 번 노릴 수 있습니다.</p>' +
       '<h4>색의 의미</h4><ul><li><b style="color:#48cf95">초록</b> — 페어 계열, 쉽고 빠름</li><li><b style="color:#5aa0ff">파랑</b> — 트리플·스트레이트·합계, 중간</li><li><b style="color:#e5604f">빨강</b> — 복합 조합, 강력</li><li><b style="color:#e9bd58">금색</b> — 전설, 매우 어려움</li></ul>' +
-      '<h4>보상</h4><p>전투마다 새 코스터·연마·유물·금화 중 하나를 고릅니다. 금화로 쉬어 체력을 회복하거나 보스 뒤 술장에서 물건을 살 수 있습니다.</p>';
+      '<h4>보상</h4><p>전투마다 새 코스터·연마·유물·금화 중 하나를 고릅니다. 금화로 쉬어 체력을 회복하거나 보상 목록을 새로 고르고, 보스 뒤 술장에서 물건을 살 수 있습니다.</p>' +
+      '<h4>상태 효과</h4><p>방어·취약·약화·화상·독·기세·봉인이 있습니다. 손님의 <b>의도</b>를 누르면 자세한 설명이 열립니다.</p>' +
+      '<h4>모드</h4><p>일반 여정 · 승천 0~5 · 매일 도전 · 12층 격파 후 <b>끝없는 밤</b>.</p>';
     openModal('도움말', html);
   }
 
@@ -3246,6 +3261,8 @@ window.CD = window.CD || {};
     $('btn-help').onclick = function () { A.init(); showHelp(); };
     $('btn-settings').onclick = function () { A.init(); showSettings(); };
     $('btn-menu').onclick = showPause;
+    $('intent').onclick = function () { showGlossary(); };
+    $('intent').style.cursor = 'pointer';
     $('btnRoll').onclick = doRoll;
     $('btnEnd').onclick = endTurn;
     $('shClose').onclick = closeSheet;
