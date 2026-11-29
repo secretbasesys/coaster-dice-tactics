@@ -1879,7 +1879,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.12.0';
+CD.VERSION = '5.13.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2058,6 +2058,9 @@ CD.PNG_ASSETS = [];
     { id: 'ironvow', name: '철의 서약 룬', tone: 'green', rar: 2, cond: 'twoPair', fx: { blk: { v: 12, adj: 2, up: 2 }, thorn: { v: 2 } }, flavor: '두 쌍의 서약이 철벽이 된다.' },
     { id: 'gravebell', name: '무덤 종 룬', tone: 'red', rar: 3, cond: 'quad', fx: { dmg: { v: 22, adj: 3 }, poison: { v: 6 } }, flavor: '네 번 울리면 땅이 갈라진다.' },
     { id: 'moonpath', name: '달길 룬', tone: 'blue', rar: 3, cond: 'smallStraight', fx: { dmg: { v: 16, adj: 2, up: 3 }, heal: { v: 5 } }, flavor: '네 걸음마다 달빛이 스민다.' },
+    { id: 'stormcall', name: '폭풍 부름 룬', tone: 'blue', rar: 3, cond: 'largeStraight', fx: { dmg: { v: 20, adj: 2, up: 3 }, reroll: { v: 1 } }, flavor: '다섯 걸음이 끝나면 폭풍이 온다.' },
+    { id: 'ironcrown', name: '무쇠 왕관 룬', tone: 'red', rar: 3, cond: 'fullHouse', fx: { dmg: { v: 14, adj: 2 }, blk: { v: 12, adj: 2, up: 2 } }, flavor: '가득 찬 판이 왕관이 된다.' },
+    { id: 'highsong', name: '높은 노래 룬', tone: 'gold', rar: 4, cond: 'sumGE26', fx: { dmg: { v: 26, adj: 3, up: 4 }, heal: { v: 6 } }, flavor: '가장 높은 합이 가장 오래 울린다.' },
     /* --- 모험가 전용 (시그니처) --- */
     { id: 'brassmark', name: '기사의 문장', tone: 'green', rar: 3, cond: 'twoPair', sig: 'brass', fx: { blk: { v: 10, adj: 3, up: 2 }, dmg: { v: 8, adj: 1 } }, flavor: '정확히 두 번, 방패를 세운다.' },
     { id: 'rubyheart', name: '마법사의 심장', tone: 'red', rar: 3, cond: 'triple', sig: 'ruby', fx: { dmg: { v: 16, adj: 2, up: 3 }, vuln: { v: 2 } }, flavor: '세 번 뛰면 불이 붙는다.' },
@@ -2137,6 +2140,8 @@ CD.PNG_ASSETS = [];
     { id: 'orbit_ring', name: '궤도 반지', rar: 2, desc: '전투 첫 턴 발동 +1', flavor: '한 바퀴 돌면 손이 한 번 더 움직인다.' },
     { id: 'iron_will', name: '철의 의지', rar: 2, desc: '체력이 절반 이하이면 방어 룬 +4', flavor: '몰릴수록 단단해진다.' },
     { id: 'wisp_lantern', name: '도깨비불 등불', rar: 2, desc: '체인마다 적에게 독 4', flavor: '줄이 맞으면 푸른 불이 옮는다.' },
+    { id: 'brew_pot', name: '양조 항아리', rar: 2, desc: '전투 승리 시 체력 5 추가 회복', flavor: '뚜껑을 열면 늘 따뜻하다.' },
+    { id: 'glass_cannon', name: '유리 대포', rar: 3, desc: '피해 +6, 최대 체력 -6', flavor: '한 방은 세지만, 깨지기 쉽다.' },
     /* --- v3.x --- */
     { id: 'night_lantern', name: '밤의 등불', rar: 2, desc: '전투 시작 시 방어 8', flavor: '불빛이 어둠을 밀어낸다.' },
     { id: 'seven_eyes', name: '일곱 눈의 성각', rar: 3, desc: '짝수 눈 1개당 피해 +2', flavor: '짝수는 언제나 짝을 찾는다.' },
@@ -2452,7 +2457,9 @@ CD.PNG_ASSETS = [];
     { id: 'oath', name: '별의 서약', desc: '별의 서약 세트를 완성한다' },
     { id: 'variant', name: '변종 사냥꾼', desc: '심연의 변종을 꺾는다' },
     { id: 'awakechain', name: '각성의 폭발', desc: '각성 룬의 폭발로 체인을 완성한다' },
-    { id: 'dicech', name: '주사위의 시련', desc: '연마 없이 12층을 클리어한다' }
+    { id: 'dicech', name: '주사위의 시련', desc: '연마 없이 12층을 클리어한다' },
+    { id: 'brewmaster', name: '양조의 달인', desc: '한 판에서 독을 40 부여한다' },
+    { id: 'glasswin', name: '유리 대포', desc: '유리 대포를 들고 12층을 클리어한다' }
   ];
 
   /* ---------- 심연의 변칙 (8층 주기) ---------- */
@@ -3178,6 +3185,7 @@ CD.PNG_ASSETS = [];
       daily: seedStr || null
     };
     if (run.relics.indexOf('wax_figure') >= 0) { run.maxHp += 12; run.hp += 12; }
+    if (run.relics.indexOf('glass_cannon') >= 0) { run.maxHp = Math.max(20, run.maxHp - 6); run.hp = Math.min(run.hp, run.maxHp); }
     var ch = E.chalOf(chalId);
     if (ch) {
       run.challenge = chalId;
@@ -3674,6 +3682,7 @@ CD.PNG_ASSETS = [];
       v += ev * 2;
     }
     if (E.hasRelic('moon_shard')) v += b.hold.filter(Boolean).length * 2;
+    if (E.hasRelic('glass_cannon')) v += 6;
     if (E.hasRelic('star_lens')) { var six = 0; for (var q6 = 0; q6 < b.dice.length; q6++) if (b.dice[q6] === 6) six++; v += six; }
     if (E.hasAnom(b, 'even')) {
       var ev2 = 0; for (var q2 = 0; q2 < b.dice.length; q2++) if (!(b.dice[q2] % 2)) ev2++;
@@ -3759,6 +3768,8 @@ CD.PNG_ASSETS = [];
     if (c.fx.heal) { var h = E.healOf(c, adj); var before = r.hp; r.hp = Math.min(r.maxHp, r.hp + h); out.heal = r.hp - before; }
     if (c.fx.poison) {
       var po = E.poisonOf(c); b.enemy.poison += po; out.poison = po;
+      r.poisonTotal = (r.poisonTotal || 0) + po;
+      if (r.poisonTotal >= 40) E.unlockAch('brewmaster');
       if (E.classId() === 'alchemist') { b.block += 4; out.blockPoison = 4; }
     }
     if (c.fx.vuln) { b.enemy.vuln = Math.max(b.enemy.vuln, c.fx.vuln.v + (E.hasRelic('smoke_ring') ? 1 : 0)); out.vuln = b.enemy.vuln; }
@@ -4091,6 +4102,7 @@ CD.PNG_ASSETS = [];
     if (gm) gold = Math.max(1, Math.round(gold * gm));
     r.gold += gold;
     var heal = b.boss ? Math.round(r.maxHp * 0.24) : Math.round(r.maxHp * 0.17);
+    if (E.hasRelic('brew_pot')) heal += 5;
     if (E.setOn('shelf', 3)) heal += 8;
     r.hp = Math.min(r.maxHp, r.hp + heal);
     b.healOnWin = heal;
@@ -4100,6 +4112,7 @@ CD.PNG_ASSETS = [];
     if (b.boss && r.floor === 4) E.unlockAch('boss1');
     if (b.boss && r.floor === 8) E.unlockAch('boss2');
     if (b.boss && r.floor === 12 && r.challenge === 'dice') E.unlockAch('dicech');
+    if (b.boss && r.floor === 12 && r.relics.indexOf('glass_cannon') >= 0) E.unlockAch('glasswin');
     if (b.variant) E.unlockAch('variant');
     if (b.enemy.id === 'thief' && (b.stolen || 0) >= 2) E.unlockAch('stealwin');
     if (b.enemy.id === 'reflection' && (b.reflected || 0) >= 20) E.unlockAch('mirrorwin');
