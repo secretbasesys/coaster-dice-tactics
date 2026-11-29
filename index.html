@@ -1472,6 +1472,12 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 /* 전투 중 토스트는 HUD 아래로 내려 상태 표시를 가리지 않게 */
 .battle .toasts { top: 3.1rem; }
 .res-icon { display: block; width: 4.4rem; height: 4.4rem; margin: 0 auto .2rem; image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.4)); }
+@media (max-width: 420px) {
+  .t-asc { flex-direction: row; align-items: center; gap: .3rem; }
+  .t-asc-l { display: none; }
+}
+.ach-row.locked .ach-ic { background: #22315a; color: #7f92c4; border: 2px solid #33456f; }
+.ach-row .ach-ic { border-radius: 6px; }
 
 </style>
 </head>
@@ -1696,7 +1702,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '4.6.0';
+CD.VERSION = '5.0.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2860,6 +2866,7 @@ CD.PNG_ASSETS = [];
       if (E.classId() === 'emerald') adjv *= 2;
       if (E.setOn('candle', 2)) adjv += 1;
       if (key !== 'heal' && E.hasRelic('wax_seal') && key === 'blk') adjv += 1;
+      if (lvl >= 3) { v += 2; adjv += 1; }   // 각성: Lv.3 룬은 +2, 인접 +1
       v += adj * adjv;
     }
     return v;
@@ -2940,7 +2947,7 @@ CD.PNG_ASSETS = [];
     var f = c.fx.pierce;
     if (!f) return 0;
     var lvl = E.lvlOf(c.id);
-    var v = f.v + (lvl - 1) * (f.up || 3) + (adj || 0) * (f.adj || 2);
+    var v = f.v + (lvl - 1) * (f.up || 3) + (adj || 0) * (f.adj || 2) + (lvl >= 3 ? 3 : 0);
     var b = E.state.run.battle;
     if (b.weak > 0) v = Math.round(v * 0.75);
     v += b.strBonus;
@@ -4313,7 +4320,8 @@ CD.PNG_ASSETS = [];
     chip.textContent = c.tone === 'green' ? '페어' : c.tone === 'blue' ? '트리플' : c.tone === 'red' ? '복합' : '전설';
     chip.style.setProperty('--tc', tone.color); chip.style.background = tone.color;
     $('shName').textContent = c.name;
-    $('shLvl').textContent = 'Lv.' + E.lvlOf(c.id);
+    var lvNow = E.lvlOf(c.id);
+    $('shLvl').textContent = 'Lv.' + lvNow + (lvNow >= 3 ? ' · 각성' : '');
     var cond = CD.CONDS[c.cond];
     var prog = cond.prog(b.dice);
     $('shCond').innerHTML = '조건 · <b>' + cond.need + '</b> <span class="' + (pv.condOk ? '' : 'bad') + '">(지금 ' + prog + ')</span>';
@@ -4338,6 +4346,7 @@ CD.PNG_ASSETS = [];
     if (c.fx.burst) tag('other', '체인 폭발 +' + c.fx.burst.v);
     if (c.fx.str) tag('other', '전투 피해 +' + c.fx.str.v);
     if (pv.adj) tag('adj', '인접 ' + pv.adj + '칸' + (E.adjGain(c, pv.adj) ? ' · +' + E.adjGain(c, pv.adj) : ''));
+    if (E.lvlOf(c.id) >= 3) tag('other', '각성 · 효과 +2, 인접 +1');
     // meta line
     var meta = [];
     if (pv.prog) meta.push('<b style="color:#ffd98a">체인 ' + pv.prog.n + '/4</b>');
@@ -4709,7 +4718,7 @@ CD.PNG_ASSETS = [];
     } else if (o.type === 'upgrade') {
       var c2 = CD.coasterById[o.id];
       name = c2.name + ' 연마';
-      cond = '<span class="rw-cond" style="--tc:' + CD.TONES[c2.tone].color + '">Lv.' + E.lvlOf(o.id) + ' → Lv.' + Math.min(3, E.lvlOf(o.id) + 1) + '</span>';
+      cond = '<span class="rw-cond" style="--tc:' + CD.TONES[c2.tone].color + '">Lv.' + E.lvlOf(o.id) + ' → Lv.' + Math.min(3, E.lvlOf(o.id) + 1) + (Math.min(3, E.lvlOf(o.id) + 1) >= 3 ? ' · 각성' : '') + '</span>';
       eff = upDelta(c2);
     } else if (o.type === 'relic') {
       var rl = CD.relicById[o.id];
@@ -5214,7 +5223,7 @@ CD.PNG_ASSETS = [];
       html += '<div class="cx" style="border-color:' + tone.color + '55">' +
         '<p class="cx-name" style="color:' + tone.color + '">' + c.name +
         (uniq[id] > 1 ? ' <span class="cx-tag">×' + uniq[id] + '</span>' : '') + '</p>' +
-        '<p class="cx-sub">' + CD.CONDS[c.cond].short + ' · Lv.' + lv + (c.sig ? ' · 시그니처' : '') + '</p>' +
+        '<p class="cx-sub">' + CD.CONDS[c.cond].short + ' · Lv.' + lv + (lv >= 3 ? ' · 각성' : '') + (c.sig ? ' · 시그니처' : '') + '</p>' +
         '<p class="cx-desc">' + fxSummary(c) + '</p></div>';
     });
     html += '</div>';
