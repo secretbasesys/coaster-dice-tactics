@@ -1494,6 +1494,120 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 .jstep.done { background: #2c3f6c; }
 #app.in-battle .toasts { top: 3.1rem; }
 
+/* ============ v5.4 — 연출 강화: 체인 라인 · 보스 슬램 · 각성 ============ */
+/* 체인 버스트: 완성된 줄을 따라 지나가는 픽셀 빔 */
+.linebeam {
+  position: absolute; z-index: 9; pointer-events: none;
+  transform-origin: 0 50%;
+}
+.linebeam i {
+  display: block; width: 100%; height: 100%; transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, #fff8de 0 5px, #ffd777 5px 9px, #ff9d3f 9px 13px);
+  box-shadow: 0 0 14px rgba(255, 200, 110, .85), 0 0 3px rgba(255, 245, 210, .9);
+  animation: beamRun .5s steps(8) both;
+  opacity: .95;
+}
+@keyframes beamRun {
+  0% { transform: scaleX(0); opacity: 0; }
+  10% { opacity: 1; }
+  72% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.pixpop { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.pixpop i {
+  position: absolute; display: block; opacity: 0;
+  background: linear-gradient(180deg, #fffbe8, #ffd171 62%, #ff9c3e);
+  box-shadow: 0 0 8px rgba(255, 205, 120, .8);
+  animation: pixBlk .42s steps(4) both;
+}
+@keyframes pixBlk {
+  0% { opacity: 0; transform: scale(.35); }
+  30% { opacity: 1; transform: scale(1.08); }
+  70% { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.28); }
+}
+
+/* 보스 등장: 무대를 덮는 암전 위로 카드가 찍히는 슬램 */
+.eintro.boss {
+  top: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: .5rem;
+  background: rgba(8, 6, 14, .9);
+  backdrop-filter: blur(2px);
+  border-top: 0;
+  animation: bossVeil .3s ease-out both;
+}
+@keyframes bossVeil { from { opacity: 0; } to { opacity: 1; } }
+.ei-card {
+  position: relative; width: min(30rem, 96%);
+  padding: .62rem .85rem .7rem; text-align: center;
+  border: 2px solid #d8566e; border-radius: 8px;
+  background:
+    radial-gradient(110% 80% at 50% 30%, rgba(136, 44, 68, .62), rgba(10, 7, 16, 1) 70%),
+    #0a0710;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .62), inset 0 0 0 1px rgba(255, 170, 150, .14);
+  animation: bossSlam .62s cubic-bezier(.16, 1.2, .3, 1) both;
+}
+.ei-card::before, .ei-card::after {
+  content: ''; position: absolute; left: 6%; right: 6%; height: 3px;
+  background: repeating-linear-gradient(90deg, #ffcf8a 0 8px, rgba(255, 150, 90, .16) 8px 16px);
+  opacity: .85;
+}
+.ei-card::before { top: .26rem; }
+.ei-card::after { bottom: .26rem; }
+@keyframes bossSlam {
+  0% { opacity: 0; transform: translateY(-90%) scale(1.06); }
+  48% { opacity: 1; transform: translateY(0) scale(1.01); }
+  60% { transform: translateY(-4px) scale(1); }
+  74% { transform: translateY(2px); }
+  100% { opacity: 1; transform: none; }
+}
+.eintro.boss .ei-k { letter-spacing: .34em; font-size: .56rem; margin: 0 0 .28rem; }
+.eintro.boss .ei-n { font-size: clamp(1.24rem, 5.6vw, 1.9rem); margin: 0 0 .3rem; }
+.eintro.boss .ei-g { display: block; font-size: .64rem; max-width: 32rem; margin: 0 auto; color: #f0dcc4; }
+.eintro.boss .ei-g i { color: #ffb08a; }
+/* Lv.3 각성: 금빛 왕관과 섬광 */
+.cell.awake {
+  animation: awakePulse .9s ease-out both;
+  z-index: 4;
+}
+@keyframes awakePulse {
+  0% { box-shadow: inset 0 0 0 2px #ffe08a, 0 0 0 rgba(255, 220, 140, 0); }
+  22% { box-shadow: inset 0 0 0 3px #fff1c2, 0 0 26px rgba(255, 214, 130, .85); }
+  100% { box-shadow: inset 0 0 0 1px rgba(255, 224, 138, .28), 0 0 0 rgba(255, 220, 140, 0); }
+}
+.awakecrown {
+  position: absolute; left: 50%; top: -6%; transform: translateX(-50%);
+  width: 62%; height: 26%; z-index: 7; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.awakecrown i {
+  width: 18%; background: linear-gradient(180deg, #fff6cf, #ffcf63);
+  box-shadow: 0 0 8px rgba(255, 210, 120, .9);
+  animation: crownUp .9s steps(3) both;
+  opacity: 0;
+}
+.awakecrown i:nth-child(1) { height: 44%; animation-delay: 0ms; }
+.awakecrown i:nth-child(2) { height: 76%; animation-delay: 40ms; }
+.awakecrown i:nth-child(3) { height: 100%; animation-delay: 80ms; }
+.awakecrown i:nth-child(4) { height: 76%; animation-delay: 120ms; }
+.awakecrown i:nth-child(5) { height: 44%; animation-delay: 160ms; }
+@keyframes crownUp {
+  0% { opacity: 0; transform: translateY(40%); }
+  35% { opacity: 1; transform: none; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-22%); }
+}
+.eintro.boss.out { animation: eiOut .55s ease-in forwards; }
+.enemyImg.enter { animation: bossIn .8s cubic-bezier(.16, 1.1, .3, 1) both; }
+@keyframes bossIn {
+  0% { opacity: 0; transform: translateY(-26px) scale(.82); filter: brightness(2.2) saturate(.4); }
+  38% { opacity: 1; }
+  62% { transform: translateY(3px) scale(1.02); }
+  100% { opacity: 1; transform: none; filter: drop-shadow(0 0 14px rgba(255, 140, 60, .45)) brightness(1.1) contrast(1.05); }
+}
+
+
 </style>
 </head>
 <body>
@@ -1717,7 +1831,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.3.1';
+CD.VERSION = '5.4.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -3100,7 +3214,7 @@ CD.PNG_ASSETS = [];
     consumed.forEach(function (id) { r.pool.push(id); });
     r.pool = shuffle(r.pool);
     all.forEach(function (j) { r.board[j] = r.pool.shift(); r.tokens[j] = 0; });
-    var res = { lines: done.length, cells: all, hits: hits, extra: extra, total: total, wiped: consumed.length };
+    var res = { lines: done.length, cells: all, hits: hits, extra: extra, total: total, wiped: consumed.length, lineCells: done.slice() };
     b.pendingBingo = res;
     if (b.enemy.hp <= 0) E.winBattle();
     return res;
@@ -3690,7 +3804,13 @@ CD.PNG_ASSETS = [];
     },
     seal: function () { tone(300, 0.22, 'sine', 0.12); slide(300, 120, 0.3, 'sine', 0.1, 0.05); },
     curse: function () { slide(140, 90, 0.5, 'triangle', 0.1); noise(0.3, 0.08, 700); },
-    turn: function () { tone(330, 0.16, 'sine', 0.09); tone(440, 0.22, 'sine', 0.07, 0.08); }
+    turn: function () { tone(330, 0.16, 'sine', 0.09); tone(440, 0.22, 'sine', 0.07, 0.08); },
+    boss: function () {
+      slide(160, 46, 0.5, 'sawtooth', 0.2);
+      noise(0.42, 0.26, 240);
+      tone(58, 0.6, 'sine', 0.24, 0.02);
+      [147, 110].forEach(function (f, i) { tone(f, 0.7, 'triangle', 0.1, 0.24 + i * 0.1); });
+    }
   };
   A.play = function (name, arg) {
     if (A.muted) return;
@@ -4186,17 +4306,36 @@ CD.PNG_ASSETS = [];
     var base = CD.enemyById[b.enemy.id] || {};
     var g = base.passive || {};
     var el = ce('div', 'eintro' + (b.boss ? ' boss' : ''));
-    el.innerHTML = '<p class="ei-k">' + (b.boss ? '보스 등장' : '새 몬스터') + '</p>' +
+    el.innerHTML = '<div class="ei-card">' +
+      '<p class="ei-k">' + (b.boss ? '보스 등장' : '새 몬스터') + '</p>' +
       '<p class="ei-n">' + b.enemy.name + '</p>' +
-      (g.name ? '<p class="ei-g"><i>' + (g.icon || '✦') + '</i><b>' + g.name + '</b> — ' + g.desc + '</p>' : '');
+      (g.name ? '<p class="ei-g"><i>' + (g.icon || '✦') + '</i><b>' + g.name + '</b> — ' + g.desc + '</p>' : '') +
+      '</div>';
     stage.appendChild(el);
+    if (b.boss) {
+      A.play('boss');
+      FX.flash('255,150,96', .4);
+      FX.shake(12);
+      el.classList.add('slam');
+      var im0 = $('enemyImg');
+      if (im0) {
+        im0.classList.remove('enter');
+        void im0.offsetWidth;
+        im0.classList.add('enter');
+        setTimeout(function () { im0.classList.remove('enter'); }, 900);
+      }
+      var en = FX.centerOf($('enemyImg'));
+      FX.burst(en.x, en.y - en.h * 0.18, { count: 26, color: '#ffb070', power: 1.55 });
+      FX.ring(en.x, en.y, '#ffb070', 150);
+      setTimeout(function () { FX.shake(7); FX.flash('255,190,130', .16); A.play('hit'); }, 240);
+    }
     var it = $('intro');
     if (it) it.style.visibility = 'hidden';
-    setTimeout(function () { el.classList.add('out'); }, 2300);
+    setTimeout(function () { el.classList.add('out'); }, 1900);
     setTimeout(function () {
       if (el.parentNode) el.remove();
       if (it) it.style.visibility = '';
-    }, 3000);
+    }, 2560);
   }
 
   function renderDice() {
@@ -4295,6 +4434,7 @@ CD.PNG_ASSETS = [];
       }
     }
     ST.prevBoard = r.board.slice();
+    paintAwake();
   }
 
   /* ---------------- 룬 시트 ---------------- */
@@ -4479,9 +4619,14 @@ CD.PNG_ASSETS = [];
     var en = FX.centerOf($('enemyImg'));
     A.play('act', c.tone);
     FX.ring(pos.x, pos.y, CD.TONES[c.tone].color, 90);
-    if (E.lvlOf(c.id) >= 3) {
-      FX.burst(pos.x, pos.y, { count: 14, color: '#ffe08a', power: 1.1 });
-      FX.text(pos.x, pos.y - 22, '각성!', { color: '#ffe08a', size: 15, life: .8 });
+    var awake = E.lvlOf(c.id) >= 3;
+    if (awake) {
+      A.play('levelup');
+      FX.flash('255,214,120', .2);
+      FX.ring(pos.x, pos.y, '#ffe08a', 132);
+      FX.burst(pos.x, pos.y, { count: 24, color: '#ffe08a', power: 1.4 });
+      FX.burst(pos.x, pos.y, { count: 10, color: '#fff6d6', power: .65 });
+      FX.text(pos.x, pos.y - pos.h * 0.46, '각성!', { color: '#ffe08a', size: 16, life: .9, vy: -34 });
     }
     FX.burst(pos.x, pos.y, { count: 16, color: CD.TONES[c.tone].color, power: 1 });
     if (out.dmg) {
@@ -4512,6 +4657,7 @@ CD.PNG_ASSETS = [];
       FX.text(bpg.x, bpg.y, '+' + out.gold + ' G', { color: '#ffd98a', size: 15, life: .95 });
     }
     renderBattle();
+    if (awake) awakeCell(idx);
     setTimeout(function () {
       if (out.bingo) playBingo(out.bingo, function () {
         ST.busy = false;
@@ -4564,6 +4710,72 @@ CD.PNG_ASSETS = [];
     return { x: x, y: en.y - en.h * 0.14 };
   }
 
+  /* 완성된 줄을 따라 픽셀 빔이 지나간다 */
+  function lineBeam(line) {
+    var board = $('board');
+    if (!board || !line || line.length < 2) return;
+    var a = FX.centerOf(board.children[line[0]]);
+    var z = FX.centerOf(board.children[line[line.length - 1]]);
+    var br = board.getBoundingClientRect();
+    var dx = z.x - a.x, dy = z.y - a.y;
+    var len = Math.sqrt(dx * dx + dy * dy) + a.w * 0.82;
+    var h = Math.max(9, Math.round(a.h * 0.3));
+    var el = ce('div', 'linebeam');
+    el.style.left = (a.x - br.left) + 'px';
+    el.style.top = (a.y - br.top - h / 2) + 'px';
+    el.style.width = len + 'px';
+    el.style.height = h + 'px';
+    el.style.transform = 'rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg)';
+    el.innerHTML = '<i></i>';
+    board.appendChild(el);
+    setTimeout(function () { el.remove(); }, 760);
+  }
+
+  /* Lv.3 각성: 발동한 칸에 금빛 왕관 (재렌더에도 유지) */
+  function awakeCell(idx) {
+    ST.awakeCell = { i: idx, until: Date.now() + 1100 };
+    paintAwake();
+    setTimeout(function () {
+      if (ST.awakeCell && ST.awakeCell.i === idx) ST.awakeCell = null;
+      paintAwake();
+    }, 1100);
+  }
+  function paintAwake() {
+    var board = $('board');
+    if (!board) return;
+    for (var i = 0; i < board.children.length; i++) {
+      var t = board.children[i];
+      var crown = t.querySelector('.awakecrown');
+      if (crown) crown.remove();
+      t.classList.remove('awake');
+    }
+    var ac = ST.awakeCell;
+    if (!ac || Date.now() >= ac.until) return;
+    var t2 = board.children[ac.i];
+    if (!t2) return;
+    t2.classList.add('awake');
+    var cr = ce('div', 'awakecrown');
+    cr.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+    t2.appendChild(cr);
+  }
+
+  /* 칸 위에 픽셀 블록이 톡톡 터지는 연출 */
+  function pixPop(board, cell) {
+    var t = board.children[cell];
+    if (!t) return;
+    var el = ce('div', 'pixpop');
+    var pos = [[6, 48, 30, 18], [52, 8, 22, 24], [26, 72, 26, 16], [70, 52, 22, 22], [40, 28, 34, 18], [14, 22, 18, 20]];
+    for (var i = 0; i < pos.length; i++) {
+      var b = ce('i');
+      b.style.left = pos[i][0] + '%'; b.style.top = pos[i][1] + '%';
+      b.style.width = pos[i][2] + '%'; b.style.height = pos[i][3] + '%';
+      b.style.animationDelay = (i * 16) + 'ms';
+      el.appendChild(b);
+    }
+    t.appendChild(el);
+    setTimeout(function () { el.remove(); }, 520);
+  }
+
   function playBingo(bg, done) {
     A.play('bingo');
     FX.flash('255,215,140', .55);
@@ -4571,26 +4783,46 @@ CD.PNG_ASSETS = [];
     UI.toast('풀 라인 버스트!');
     var board = $('board');
     var en = FX.centerOf($('enemyImg'));
-    bg.hits.forEach(function (h, i) {
-      setTimeout(function () {
-        var p = FX.centerOf(board.children[h.cell]);
-        FX.burst(p.x, p.y, { count: 20, color: '#ffe6a8', power: 1.4 });
-        FX.ring(p.x, p.y, '#ffe6a8', 80);
-        if (h.dmg) FX.text(p.x, p.y - 8, '-' + h.dmg, { color: '#ffe0b0', size: 20 });
-        if (h.blk) FX.text(p.x, p.y + 14, '방어 +' + h.blk, { color: '#9fd8ff', size: 14 });
-        A.play('hit');
-        FX.shake(4);
-      }, 70 * i);
+    var lines = (bg.lineCells && bg.lineCells.length) ? bg.lineCells : [bg.cells];
+    var hitOf = {};
+    (bg.hits || []).forEach(function (h) { hitOf[h.cell] = h; });
+    /* 줄마다 빔이 훑고, 지나간 칸이 차례로 터진다 */
+    var order = [], seen = {};
+    lines.forEach(function (line, li) {
+      line.forEach(function (cell, ci) {
+        if (seen[cell]) return;
+        seen[cell] = 1;
+        order.push({ cell: cell, at: 70 * li + 64 * ci });
+      });
+      setTimeout(function () { lineBeam(line); }, 40 + 70 * li);
     });
+    (order.length ? order : bg.cells.map(function (c, i) { return { cell: c, at: 64 * i }; })).forEach(function (o) {
+      setTimeout(function () {
+        var p = FX.centerOf(board.children[o.cell]);
+        pixPop(board, o.cell);
+        FX.burst(p.x, p.y, { count: 12, color: '#ffe6a8', power: 1.25 });
+        FX.ring(p.x, p.y, '#ffe6a8', 74);
+        var h = hitOf[o.cell];
+        if (h) {
+          if (h.dmg) FX.text(p.x + p.w * 0.22, p.y - p.h * 0.3, '-' + h.dmg, { color: '#ffe0b0', size: 15, life: .85, vy: -16 });
+          if (h.blk) FX.text(p.x, p.y + p.h * 0.3, '방어 +' + h.blk, { color: '#9fd8ff', size: 12, life: .85, vy: -12 });
+          if (h.heal) FX.text(p.x, p.y + p.h * 0.42, '+' + h.heal, { color: '#8ff0bd', size: 12, life: .85, vy: -12 });
+        }
+        A.play('hit');
+        FX.shake(3);
+      }, 80 + o.at);
+    });
+    var last = order.length ? order[order.length - 1].at : 0;
     setTimeout(function () {
       var bp = dmgSpot(en);
       FX.text(bp.x, bp.y, '폭발 ' + bg.total, { color: '#ffd070', size: 32, life: 1.5 });
       FX.burst(en.x, en.y, { count: 46, color: '#ffb347', power: 1.9 });
       FX.flash('255,190,120', .4);
+      FX.shake(8);
       A.play('bingo');
       renderBattle();
       setTimeout(function () { renderBoard(); done && done(); }, 520);
-    }, 90 * bg.hits.length + 160);
+    }, last + 300);
   }
 
   function endTurn() {
