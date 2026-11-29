@@ -1087,12 +1087,12 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 .eintro {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
   padding: .5rem .7rem .55rem;
-  background: linear-gradient(180deg, rgba(14, 8, 5, 0) 0%, rgba(14, 8, 5, .82) 38%, rgba(10, 6, 4, .96) 100%);
+  background: linear-gradient(180deg, rgba(14, 8, 5, .62) 0%, rgba(14, 8, 5, .93) 34%, rgba(10, 6, 4, .98) 100%);
   border-top: 1px solid rgba(122, 90, 52, .5);
   animation: eiIn .42s cubic-bezier(.2, .9, .3, 1) both;
   pointer-events: none;
 }
-.eintro.boss { border-top-color: #7a3a2c; background: linear-gradient(180deg, rgba(30, 8, 6, 0) 0%, rgba(34, 10, 7, .85) 38%, rgba(18, 5, 4, .97) 100%); }
+.eintro.boss { border-top-color: #7a3a2c; background: linear-gradient(180deg, rgba(30, 8, 6, .62) 0%, rgba(34, 10, 7, .93) 34%, rgba(18, 5, 4, .98) 100%); }
 .eintro.out { animation: eiOut .55s ease-in forwards; }
 @keyframes eiIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes eiOut { to { opacity: 0; transform: translateY(8px); } }
@@ -1190,6 +1190,15 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 .anom-name { font-size: .82rem; font-weight: 800; color: #ffe9c4; }
 .anom-desc { font-size: .66rem; color: #c9b79c; line-height: 1.5; margin-top: .12rem; }
 .chal-row.locked { opacity: .62; }
+.nx-anom { font-size: .58rem; font-weight: 800; margin: .2rem 0 0; display: flex; align-items: center; gap: .2rem; }
+.nx-anom i { font-style: normal; }
+
+/* 360~899: 손님 등장 카드는 이름만 (설명은 기믹 칩·시트에 있음) */
+@media (max-width: 899px) {
+  .eintro { padding: .4rem .7rem .45rem; }
+  .eintro .ei-g { display: none; }
+  .eintro .ei-n { margin: 0; }
+}
 
 </style>
 </head>
@@ -1405,7 +1414,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '3.0.0';
+CD.VERSION = '3.1.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -1896,7 +1905,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     { id: 'endless24', name: '밤의 상주객', desc: '끝없는 밤 24층에 도달한다' },
     { id: 'anomaly', name: '이변을 견디다', desc: '이변이 걸린 밤에서 빙고를 터뜨린다' },
     { id: 'title', name: '이름을 얻다', desc: '도감 칭호를 처음 얻는다' },
-    { id: 'codex50', name: '절반의 선반', desc: '도감을 50% 채운다' }
+    { id: 'codex50', name: '절반의 선반', desc: '도감을 50% 채운다' },
+    { id: 'allanom', name: '모든 밤을 견디다', desc: '밤의 이변 7종을 모두 겪는다' }
   ];
 
   /* ---------- 밤의 이변 (끝없는 밤 8층 주기) ---------- */
@@ -1961,7 +1971,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       runs: 0, wins: 0, bestFloor: 0, battles: 0,
       unlocked: { brass: true, ruby: false, emerald: false, sapphire: false },
       ascMax: 0, ascSel: 0,
-      ach: {}, codex: { coasters: [], relics: [], enemies: [] },
+      ach: {}, codex: { coasters: [], relics: [], enemies: [], anoms: [] }, anomSeen: [],
       daily: {}, lastCls: 'brass', seenHelp: false
     };
   };
@@ -2001,9 +2011,23 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 
   /* ---------- 코드x/업적 기록 ---------- */
   E.noteCodex = function (kind, id) {
-    var m = E.state.meta, arr = m.codex[kind];
+    var m = E.state.meta;
+    if (!m.codex[kind]) m.codex[kind] = [];
+    var arr = m.codex[kind];
     if (arr.indexOf(id) < 0) {
       arr.push(id); E.saveMeta(); E.checkCodex();
+    }
+  };
+  /* 밤의 이변 기록 — 도감 탭과 '모든 이변' 업적 */
+  E.noteAnom = function (id) {
+    if (!id) return;
+    var m = E.state.meta;
+    if (!m.anomSeen) m.anomSeen = [];
+    if (m.anomSeen.indexOf(id) < 0) {
+      m.anomSeen.push(id);
+      E.noteCodex('anoms', id);
+      E.saveMeta();
+      if (m.anomSeen.length >= CD.NIGHT_ANOMS.length) E.unlockAch('allanom');
     }
   };
   /* ---------- 도감 수집률 · 칭호 ---------- */
@@ -2213,6 +2237,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       if (anom.id === 'fog') b.gim.curse += 1;
       if (anom.id === 'seal') b.gim.sealedFace = 6;
       if (anom.id === 'thorn') b.gim.thorns += 2;
+      E.noteAnom(anom.id);
     }
     b.enemy.armor = b.gim.armor;
     b.enemy.regen = b.gim.regen;
@@ -2931,7 +2956,20 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     if (r.battles >= 100) E.unlockAch('hundred');
     if (b.boss && r.floor === 4) E.unlockAch('boss1');
     if (b.boss && r.floor === 8) E.unlockAch('boss2');
-    if (b.enemy.id === 'nightlord') E.unlockAch('nightlord');
+    if (b.enemy.id === 'nightlord') {
+      E.unlockAch('nightlord');
+      // 밤의 선물 — 주기를 넘길 때마다 유물 하나를 무료로 받는다
+      if (!E.chalRule('noRelicReward')) {
+        var giftPool = CD.RELICS.filter(function (x) { return r.relics.indexOf(x.id) < 0; });
+        if (giftPool.length) {
+          var gift = giftPool[Math.floor(Math.random() * giftPool.length)];
+          r.relics.push(gift.id);
+          b.nightGift = gift.id;
+          E.log('밤의 선물 — ' + gift.name + ' (' + gift.desc + ')', 'bingo');
+          E.noteCodex('relics', gift.id);
+        }
+      }
+    }
     if (r.endless && r.floor >= 24) E.unlockAch('endless24');
     if (b.enemy.raged) E.unlockAch('ragebreak');
     if (b.pierceKill) E.unlockAch('pierce');
@@ -3720,8 +3758,13 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       '<p class="ei-n">' + b.enemy.name + '</p>' +
       (g.name ? '<p class="ei-g"><i>' + (g.icon || '✦') + '</i><b>' + g.name + '</b> — ' + g.desc + '</p>' : '');
     stage.appendChild(el);
+    var it = $('intro');
+    if (it) it.style.visibility = 'hidden';
     setTimeout(function () { el.classList.add('out'); }, 2300);
-    setTimeout(function () { if (el.parentNode) el.remove(); }, 3000);
+    setTimeout(function () {
+      if (el.parentNode) el.remove();
+      if (it) it.style.visibility = '';
+    }, 3000);
   }
 
   function renderDice() {
@@ -4262,6 +4305,11 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
   function renderReward() {
     var r = E.state.run;
     if (!r || !r.reward) return;
+    if (r.battle && r.battle.nightGift) {
+      var g = CD.relicById[r.battle.nightGift];
+      r.battle.nightGift = null;
+      setTimeout(function () { A.play('setdone'); UI.toast('밤의 선물 · ' + (g ? g.name : '유물')); }, 500);
+    }
     $('rwGold').innerHTML = '+' + (r.lastWin ? r.lastWin.gold : 0) + ' 금화' +
       (r.lastWin && r.lastWin.heal ? '<span class="rw-heal">체력 +' + r.lastWin.heal + '</span>' : '');
     // journey
@@ -4330,11 +4378,14 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
         var node = E.journeyAt(r.floor + 1);
         var base = CD.enemyById[node.enemy];
         var chips = E.gimPreview(base, r.asc);
+        var nextAn = E.anomFor(r.floor + 1);
+        var anLine = nextAn ? '<p class="nx-anom" style="color:' + nextAn.tone + '"><i>' + nextAn.ic + '</i> 밤의 이변 · ' + nextAn.name + '</p>' : '';
         nx.innerHTML = '<div class="nx-card' + (node.boss ? ' boss' : '') + '">' +
           '<img class="nx-img" src="' + asset(base.sprite) + '" alt="">' +
           '<div class="nx-txt"><p class="nx-k">' + (r.floor + 1) + '층' + (node.boss ? ' · 보스' : '') + '</p>' +
           '<p class="nx-n">' + base.name + '</p>' +
           '<div class="nx-gim">' + (chips.length ? chips.map(function (c) { return '<span class="nx-chip ' + c.cls + '"><i>' + c.ic + '</i>' + c.t + '</span>'; }).join('') : '<span class="nx-chip"><i>—</i>기믹 없음</span>') + '</div>' +
+          anLine +
           '</div></div>';
       }
     }
@@ -4500,7 +4551,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       '<p class="cx-next">' + (next ? '다음 칭호 · <b>' + next.ic + ' ' + next.name + '</b> — ' + next.desc : '모든 칭호를 얻었습니다') + '</p>' +
       '<div class="cx-mini">코스터 ' + cnt.c + '/' + cnt.cAll + ' · 유물 ' + cnt.r + '/' + cnt.rAll + ' · 손님 ' + cnt.e + '/' + cnt.eAll + '</div>' +
       '</div>';
-    var TABS = [['coaster', '코스터'], ['relic', '유물'], ['set', '세트'], ['enemy', '손님']];
+    var TABS = [['coaster', '코스터'], ['relic', '유물'], ['set', '세트'], ['enemy', '손님'], ['anom', '밤의 이변']];
     html += '<div class="tabs">' + TABS.map(function (t) {
       return '<div class="tab' + (t[0] === tab ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>';
     }).join('') + '</div>';
@@ -4539,6 +4590,17 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
           '<p class="cx-desc"><b>2</b> ' + st.b2.desc + '</p><p class="cx-desc"><b>3</b> ' + st.b3.desc + '</p></div>';
       });
       html += '</div>';
+    } else if (tab === 'anom') {
+      html += '<div class="codex-grid one">';
+      var seenA = m.codex.anoms || [];
+      CD.NIGHT_ANOMS.forEach(function (an) {
+        var seen = seenA.indexOf(an.id) >= 0;
+        html += '<div class="cx' + (seen ? '' : ' locked') + '" style="' + (seen ? 'border-color:' + an.tone + '55' : '') + '">' +
+          '<p class="cx-name" style="color:' + (seen ? an.tone : '') + '">' + an.ic + ' ' + (seen ? an.name : '???') + '</p>' +
+          '<p class="cx-sub">' + (seen ? an.desc : '끝없는 밤에서 겪으면 기록됩니다') + '</p></div>';
+      });
+      html += '</div>';
+      html += '<p class="modal-note">밤의 이변은 끝없는 밤 8층마다 바뀝니다. 이변의 밤 도전에서는 매 층 바뀝니다.</p>';
     } else {
       html += '<div class="codex-grid one">';
       CD.ENEMIES.forEach(function (e) {
