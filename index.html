@@ -1492,6 +1492,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 .switch { background: #2a3a63; border-color: var(--line2); }
 .jstep { background: #1e2a4a; border-color: #3a4f86; }
 .jstep.done { background: #2c3f6c; }
+#app.in-battle .toasts { top: 3.1rem; }
 
 </style>
 </head>
@@ -1716,7 +1717,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.3.0';
+CD.VERSION = '5.3.1';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -3934,6 +3935,8 @@ CD.PNG_ASSETS = [];
       var s = $('scr-' + k); if (s) s.classList.toggle('active', k === name);
     });
     ST.cur = name;
+    var app = document.getElementById('app');
+    if (app) app.classList.toggle('in-battle', name === 'battle');
   }
   var toastQueue = [], toastLive = 0;
   function pumpToasts() {
