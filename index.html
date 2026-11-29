@@ -1455,6 +1455,15 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 /* 도입 문구는 그림 위에서도 읽히게 */
 .intro { background: rgba(13, 20, 38, .72); border-radius: 4px; padding: .06rem .34rem; display: inline-block; max-width: 100%; }
 @media (min-width: 900px) { .intro { max-width: 46%; } }
+.t-mark svg { width: 5.4rem; height: 2.7rem; opacity: .95; }
+@media (max-width: 899px) {
+  .enemyMeta { max-width: 64%; }
+  .enemyTop { flex-wrap: wrap; row-gap: .16rem; }
+}
+.res-stat { background: linear-gradient(180deg, #26365f, #1b2745); border: 2px solid #3a4f86; border-radius: 6px; }
+.res-card { padding: .6rem .4rem; }
+.res-meta, .res-sets { color: #b9c8ea; }
+.res-rel { background: #22315a; border: 2px solid #3a4f86; border-radius: 5px; color: #ffeec6; }
 
 </style>
 </head>
@@ -1471,13 +1480,19 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
     </div>
     <div class="t-inner">
       <div class="t-mark">
-        <svg viewBox="0 0 120 44" aria-hidden="true">
-          <path d="M4 40h112" stroke="currentColor" stroke-width="1" opacity=".45"/>
-          <circle cx="18" cy="26" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".9"/>
-          <circle cx="60" cy="26" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".9"/>
-          <circle cx="102" cy="26" r="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".9"/>
-          <circle cx="18" cy="26" r="1.6" fill="currentColor"/><circle cx="60" cy="26" r="1.6" fill="currentColor"/><circle cx="102" cy="26" r="1.6" fill="currentColor"/>
-          <path d="M27 26h24M69 26h24" stroke="currentColor" stroke-width="1" opacity=".4"/>
+        <svg viewBox="0 0 88 44" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="10" y="6" width="14" height="14" rx="2"/>
+            <rect x="28" y="6" width="14" height="14" rx="2"/>
+            <rect x="10" y="24" width="14" height="14" rx="2"/>
+            <rect x="46" y="6" width="14" height="14" rx="2"/>
+            <rect x="28" y="24" width="14" height="14" rx="2"/>
+          </g>
+          <g fill="currentColor">
+            <rect x="15" y="11" width="4" height="4"/><rect x="33" y="11" width="4" height="4"/>
+            <rect x="15" y="29" width="4" height="4"/><rect x="33" y="29" width="4" height="4"/>
+            <rect x="51" y="11" width="4" height="4"/>
+          </g>
         </svg>
       </div>
       <h1 class="t-title"><span>룬</span><span class="t-dice">다이스</span><span class="t-tac">그리드</span></h1>
@@ -1672,7 +1687,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '4.0.0';
+CD.VERSION = '4.1.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -4093,8 +4108,8 @@ CD.PNG_ASSETS = [];
     var list = (ids || []).map(function (id) { return CD.anomById[id]; }).filter(Boolean);
     if (!list.length) return;
     A.play('rage');
-    FX.flash('120,110,200', .32);
-    UI.banner('심연의 변칙', list.map(function (a) { return a.name; }).join(' + '), false, true);
+    FX.flash('120,110,200', .26);
+    UI.toast('심연의 변칙 · ' + list.map(function (a) { return a.name; }).join(' + '));
   }
   function showAnom() {
     var b = E.state.run && E.state.run.battle;
