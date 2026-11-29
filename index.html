@@ -1464,6 +1464,10 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 .res-card { padding: .6rem .4rem; }
 .res-meta, .res-sets { color: #b9c8ea; }
 .res-rel { background: #22315a; border: 2px solid #3a4f86; border-radius: 5px; color: #ffeec6; }
+/* 픽셀 디테일: 점·토큰·배지를 각지게 */
+.die .pip { border-radius: 1px; }
+.cell .c-token { border-radius: 3px; }
+.relicDot { border-radius: 4px; }
 
 </style>
 </head>
@@ -1687,7 +1691,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '4.1.0';
+CD.VERSION = '4.2.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -1853,6 +1857,10 @@ CD.PNG_ASSETS = [];
     { id: 'starfall', name: '별똥 룬', tone: 'blue', rar: 3, cond: 'sum1719', fx: { dmg: { v: 19, adj: 2, up: 3 }, reroll: { v: 1 } }, flavor: '여름의 합이 하늘을 가른다.' },
     { id: 'emberhigh', name: '화산 룬', tone: 'red', rar: 3, cond: 'sum1719', fx: { dmg: { v: 22, adj: 3, up: 3 }, str: { v: 1 } }, flavor: '불씨는 높은 눈에서 더 잘 탄다.' },
     { id: 'glassbell', name: '수정 종 룬', tone: 'gold', rar: 4, cond: 'allHigh', fx: { dmg: { v: 28, adj: 3, up: 4 }, burst: { v: 6 } }, flavor: '다섯 개가 모두 높으면 종이 울린다.' },
+    /* --- v4.2 --- */
+    { id: 'thunder', name: '천둥 룬', tone: 'blue', rar: 3, cond: 'sum1719', fx: { dmg: { v: 20, adj: 3, up: 3 }, vuln: { v: 1 } }, flavor: '하늘의 합이 맞으면 벼락이 떨어진다.' },
+    { id: 'holy', name: '성수 룬', tone: 'green', rar: 2, cond: 'twoPair', fx: { heal: { v: 7, up: 2 }, blk: { v: 6, adj: 1 } }, flavor: '두 쌍이 모이면 샘이 솟는다.' },
+    { id: 'magma', name: '용암 룬', tone: 'red', rar: 3, cond: 'allHigh', fx: { dmg: { v: 24, adj: 2, up: 3 }, poison: { v: 3 } }, flavor: '높은 눈이 땅을 녹인다.' },
     /* --- 모험가 전용 (시그니처) --- */
     { id: 'brassmark', name: '기사의 문장', tone: 'green', rar: 3, cond: 'twoPair', sig: 'brass', fx: { blk: { v: 10, adj: 3, up: 2 }, dmg: { v: 8, adj: 1 } }, flavor: '정확히 두 번, 방패를 세운다.' },
     { id: 'rubyheart', name: '마법사의 심장', tone: 'red', rar: 3, cond: 'triple', sig: 'ruby', fx: { dmg: { v: 16, adj: 2, up: 3 }, vuln: { v: 2 } }, flavor: '세 번 뛰면 불이 붙는다.' },
@@ -1926,7 +1934,9 @@ CD.PNG_ASSETS = [];
     { id: 'moon_shard', name: '달조각', rar: 2, desc: '홀드한 주사위 1개당 피해 +2', flavor: '놓지 않은 것들이 빛을 모은다.' },
     { id: 'coin_purse', name: '두툼한 주머니', rar: 1, desc: '전투 승리 시 골드 +3', flavor: '동전이 서로 부딪히는 소리.' },
     { id: 'frost_hand', name: '서릿발 손', rar: 3, desc: '전투 첫 턴에 발동 +1', flavor: '첫 수는 두 번 둔다.' },
-    { id: 'toast_goblet', name: '환호의 잔', rar: 2, desc: '체인마다 다음 턴 리롤 +1', flavor: '한 번 터지면 손이 풀린다.' }
+    { id: 'toast_goblet', name: '환호의 잔', rar: 2, desc: '체인마다 다음 턴 리롤 +1', flavor: '한 번 터지면 손이 풀린다.' },
+    { id: 'iron_shield', name: '철벽 방패', rar: 2, desc: '방어 룬 +3', flavor: '한 번 세우면 내려가지 않는다.' },
+    { id: 'rune_book', name: '룬 사전', rar: 2, desc: '룬을 연마할 때마다 골드 +5', flavor: '모르는 룬은 적어 두면 된다.' }
   ];
   CD.relicById = {};
   CD.RELICS.forEach(function (r) { CD.relicById[r.id] = r; });
@@ -2203,7 +2213,9 @@ CD.PNG_ASSETS = [];
     { id: 'allanom', name: '모든 변칙을 견디다', desc: '심연의 변칙 7종을 모두 겪는다' },
     { id: 'sig4', name: '네 가지 길', desc: '네 모험가로 각각 4층을 넘는다' },
     { id: 'stealwin', name: '빈손의 승리', desc: '주사위를 두 번 빼앗기고 주사위 도둑을 꺾는다' },
-    { id: 'mirrorwin', name: '유리 너머', desc: '되돌림 20 이상을 받고 유리 정령을 꺾는다' }
+    { id: 'mirrorwin', name: '유리 너머', desc: '되돌림 20 이상을 받고 유리 정령을 꺾는다' },
+    { id: 'firstabyss', name: '심연의 입구', desc: '끝없는 심연에 처음 들어선다' },
+    { id: 'deep10', name: '깊은 잠', desc: '심연 10층(22층)을 넘는다' }
   ];
 
   /* ---------- 심연의 변칙 (8층 주기) ---------- */
@@ -2474,6 +2486,7 @@ CD.PNG_ASSETS = [];
   E.upgrade = function (id) {
     var r = E.state.run;
     r.levels[id] = Math.min(3, E.lvlOf(id) + 1);
+    if (E.hasRelic('rune_book')) r.gold += 5;
     if (r.levels[id] >= 3) E.unlockAch('maxlevel');
     E.noteCodex('coasters', id);
     E.saveRun();
@@ -2904,6 +2917,7 @@ CD.PNG_ASSETS = [];
     var v = E.fxValue(c, 'blk', adj);
     if (E.hasRelic('brass_bellows')) v += 3;
     if (E.hasRelic('frost_goblet')) v += 2;
+    if (E.hasRelic('iron_shield')) v += 3;
     if (E.setOn('frost', 2)) v += 2;
     if (E.setOn('brassworks', 3)) v *= 1.5;
     var bb = E.state.run && E.state.run.battle;
@@ -3223,6 +3237,7 @@ CD.PNG_ASSETS = [];
     var r = E.state.run, b = r.battle;
     b.turn++;
     if (r.endless && r.floor >= 24) E.unlockAch('endless24');
+    if (r.endless && r.floor >= 22) E.unlockAch('deep10');
     // 턴 시작: 화상
     if (b.burn > 0) {
       var dmg = b.burn;
@@ -3316,6 +3331,7 @@ CD.PNG_ASSETS = [];
       }
     }
     if (r.endless && r.floor >= 24) E.unlockAch('endless24');
+    if (r.endless && r.floor >= 22) E.unlockAch('deep10');
     if (b.enemy.raged) E.unlockAch('ragebreak');
     if (b.pierceKill) E.unlockAch('pierce');
     var setDone = E.setLevels().filter(function (x) { return x.b3; }).length;
@@ -3356,6 +3372,7 @@ CD.PNG_ASSETS = [];
   E.continueEndless = function () {
     var r = E.state.run, m = E.state.meta;
     if (!r) return false;
+    E.unlockAch('firstabyss');
     r.over = false; r.won = false; r.endless = true;
     if (!m.endlessBestFloor) m.endlessBestFloor = 12;
     E.startBattle(Math.max(13, r.floor + 1));
