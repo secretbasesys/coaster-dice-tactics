@@ -777,7 +777,7 @@ b, strong { font-weight: 800; }
   .enemyBox { right: 0; bottom: -2%; top: 0; }
   .enemyImg { height: 100%; max-height: none; }
   .enemyMeta { max-width: 100%; justify-content: flex-start; gap: .34rem; padding-top: .2rem; }
-  .intro { font-size: .64rem; color: #c6ae91; opacity: .92; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; text-shadow: 0 1px 4px rgba(0,0,0,.9); max-width: 64%; }
+  .intro { font-size: .64rem; color: #c6ae91; opacity: .92; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; text-shadow: 0 1px 4px rgba(0,0,0,.9); max-width: 54%; }
   .enemyName { font-size: 1.15rem; }
   .eHpBar { height: 1rem; }
   .eHpBar span { font-size: .66rem; }
@@ -1214,6 +1214,21 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
   }
 }
 
+/* 체력 숫자는 어두운 알약 위에 — 붉은 바 위 흰 글씨가 묻히지 않게 */
+.hpBar b, .eHpBar b {
+  display: inline-block; padding: .02rem .34rem; border-radius: 999px;
+  background: rgba(10, 5, 3, .62); color: #fff6ec;
+  font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+.eHpBar b { padding: .04rem .5rem; font-size: .62rem; }
+/* 호버는 테두리만 살짝 밝힌다(패널은 클릭으로) */
+@media (hover: hover) and (min-width: 900px) {
+  .cell:hover { border-color: #7a5a34; box-shadow: inset 0 0 12px rgba(233, 189, 88, .12); }
+  .cell.ready:hover { border-color: #ffe6ac; }
+}
+
 </style>
 </head>
 <body>
@@ -1280,7 +1295,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
       <header class="hud">
         <div class="hpBox">
           <div class="hpIcon">♥</div>
-          <div class="hpBar"><i id="hpFill"></i><span id="hpTxt">62 / 62</span></div>
+          <div class="hpBar"><i id="hpFill"></i><span><b id="hpTxt">62 / 62</b></span></div>
         </div>
         <div class="floorBox"><b id="floorTxt">1</b><span id="actTxt">1막</span></div>
         <div class="goldBox"><span class="coin">◉</span><b id="goldTxt">0</b></div>
@@ -1298,7 +1313,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
             <span class="enemyName" id="enemyName">까칠한 상인</span>
             <span class="intent" id="intent"><span class="intent-k">의도</span><b id="intentTxt">공격 7</b></span>
           </div>
-          <div class="eHpBar"><i id="eHpFill"></i><span id="eHpTxt">46 / 46</span></div>
+          <div class="eHpBar"><i id="eHpFill"></i><span><b id="eHpTxt">46 / 46</b></span></div>
           <div class="buffRow"><div class="eBuffs" id="eBuffs"></div><div class="pBuffs" id="pBuffs"></div></div>
           <div class="gimRow" id="gimRow"></div>
           <div class="intro" id="intro"></div>
@@ -1429,7 +1444,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '3.8.0';
+CD.VERSION = '3.9.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -4162,28 +4177,34 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     var en = FX.centerOf($('enemyImg'));
     A.play('act', c.tone);
     FX.ring(pos.x, pos.y, CD.TONES[c.tone].color, 90);
-    FX.text(pos.x, pos.y - 30, c.name, { color: CD.TONES[c.tone].color, size: 15, life: .85 });
     FX.burst(pos.x, pos.y, { count: 16, color: CD.TONES[c.tone].color, power: 1 });
     if (out.dmg) {
       setTimeout(function () {
         A.play('hit');
         FX.shake(6 + Math.min(8, out.dmg / 4));
-        FX.text(en.x, en.y - en.h / 2 + 6, '-' + out.dmg, { color: '#ffd0a8', size: 26 });
+        var dp = dmgSpot(en);
+        FX.text(dp.x, dp.y, '-' + out.dmg, { color: '#ffd0a8', size: 26 });
         FX.burst(en.x, en.y, { count: 22, color: '#ff8a5c', power: 1.2 });
         var im = $('enemyImg'); im.classList.remove('hit'); void im.offsetWidth; im.classList.add('hit');
         $('#eHpFill') && renderBattle();
       }, 110);
     }
     if (out.blk) {
-      FX.text(pos.x, pos.y - 10, '+' + out.blk + ' 방어', { color: '#9fd8ff', size: 17 });
+      var bpv = barSpot($('hpFill'), 30);
+      FX.text(bpv.x, bpv.y, '+' + out.blk + ' 방어', { color: '#9fd8ff', size: 16, life: .95 });
       A.play('block');
     }
     if (out.heal) {
-      FX.text(pos.x, pos.y - 10, '+' + out.heal, { color: '#8ff0bd', size: 18 });
+      var bph = barSpot($('hpFill'), 30);
+      FX.text(bph.x, bph.y, '+' + out.heal, { color: '#8ff0bd', size: 17, life: .95 });
       A.play('heal');
     }
     if (out.poison) FX.text(pos.x, pos.y + 16, '독 ' + out.poison, { color: '#a6e05c', size: 14 });
-    if (out.gold) { A.play('coin'); FX.text(pos.x, pos.y - 26, '+' + out.gold + ' G', { color: '#ffd98a', size: 15 }); }
+    if (out.gold) {
+      A.play('coin');
+      var bpg = barSpot($('goldTxt'), 6);
+      FX.text(bpg.x, bpg.y, '+' + out.gold + ' G', { color: '#ffd98a', size: 15, life: .95 });
+    }
     renderBattle();
     setTimeout(function () {
       if (out.bingo) playBingo(out.bingo, function () {
@@ -4221,6 +4242,22 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     return true;
   }
 
+  /* 내 체력/금화 옆에 효과 숫자를 띄운다 */
+  function barSpot(el, dx) {
+    if (!el) return { x: innerWidth / 2, y: 70 };
+    var r = el.getBoundingClientRect();
+    return { x: r.right + (dx || 10), y: r.bottom + 16 };
+  }
+
+  /* 피해 숫자는 적 그림 위가 아니라 그림 왼쪽 빈 자리에 띄운다 */
+  function dmgSpot(en) {
+    var stage = document.querySelector('.stage');
+    var sr = stage ? stage.getBoundingClientRect() : null;
+    var x = en.x - en.w * 0.7;
+    if (sr) x = Math.max(sr.left + 44, x);
+    return { x: x, y: en.y - en.h * 0.14 };
+  }
+
   function playBingo(bg, done) {
     A.play('bingo');
     FX.flash('255,215,140', .55);
@@ -4240,7 +4277,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       }, 70 * i);
     });
     setTimeout(function () {
-      FX.text(en.x, en.y - en.h / 2, '폭발 ' + bg.total, { color: '#ffd070', size: 34, life: 1.5 });
+      var bp = dmgSpot(en);
+      FX.text(bp.x, bp.y, '폭발 ' + bg.total, { color: '#ffd070', size: 32, life: 1.5 });
       FX.burst(en.x, en.y, { count: 46, color: '#ffb347', power: 1.9 });
       FX.flash('255,190,120', .4);
       A.play('bingo');
@@ -4265,7 +4303,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
         FX.shake(9);
         FX.flash('180,40,30', .3);
         var hp = FX.centerOf($('hpFill'));
-        FX.text(hp.x, hp.y - 6, '-' + lost, { color: '#ff8a76', size: 22 });
+        FX.text(hp.x, hp.y + 34, '-' + lost, { color: '#ff8a76', size: 22 });
         $('enemyImg').classList.add('hit');
         setTimeout(function () { $('enemyImg').classList.remove('hit'); }, 300);
       }
@@ -4452,7 +4490,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     }
     var stt = $('rwStatus');
     if (stt) {
-      stt.innerHTML = '<span class="st"><span class="hpBar"><i style="width:' + Math.max(0, r.hp / r.maxHp * 100) + '%"></i><span>' + Math.max(0, r.hp) + ' / ' + r.maxHp + '</span></span></span>' +
+      stt.innerHTML = '<span class="st"><span class="hpBar"><i style="width:' + Math.max(0, r.hp / r.maxHp * 100) + '%"></i><span><b>' + Math.max(0, r.hp) + ' / ' + r.maxHp + '</b></span></span></span>' +
         '<span class="st coins">❖ ' + r.gold + ' G</span>' +
         '<span class="st">덱 <b>' + r.deck.length + '</b>장</span>' +
         '<span class="st">유물 <b>' + r.relics.length + '</b></span>';
@@ -4989,7 +5027,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     fitFont();
     window.addEventListener('resize', fitFont);
     FX.init($('fx'));
-    ST.hoverCap = window.matchMedia('(hover:hover) and (min-width:900px)').matches;
+    ST.hoverCap = false;   // 호버로 패널이 튀어나오면 오히려 조작을 방해한다 — 클릭으로만 연다
     renderTitle();
 
     $('btn-new').onclick = function () { A.init(); A.play('tap'); ST.chal = null; renderClasses(); show('class'); };
