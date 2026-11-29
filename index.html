@@ -1032,6 +1032,53 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
   .rw-foot .btn { padding: .6rem; }
 }
 
+/* ---------------- 도전 모드 (v2.7) ---------------- */
+.chal-list { display: flex; flex-direction: column; gap: .42rem; }
+.chal-row {
+  display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: 11px;
+  border: 1px solid var(--line); background: linear-gradient(120deg, rgba(48, 30, 20, .9), rgba(26, 16, 11, .95));
+  cursor: pointer; transition: border-color .15s, transform .12s;
+}
+.chal-row:hover { border-color: var(--brass3); transform: translateY(-1px); }
+.chal-ic {
+  width: 2.3rem; height: 2.3rem; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center;
+  font-size: 1rem; color: #2a1a08;
+  background: radial-gradient(circle at 36% 30%, #ffe7ae, #c9982f 62%, #7d5a19);
+  border: 1px solid #f3d896;
+}
+.chal-txt { min-width: 0; flex: 1; }
+.chal-name { font-family: var(--serif); font-size: .92rem; color: #ffeccd; margin: 0 0 .1rem; }
+.chal-rule { font-family: var(--sans); font-size: .54rem; font-weight: 800; letter-spacing: .04em; color: #2a1a08;
+  background: linear-gradient(180deg, #f4d489, #c99a3f); border-radius: 999px; padding: .04rem .34rem; margin-left: .35rem; vertical-align: middle; }
+.chal-desc { font-size: .66rem; color: var(--ink2); margin: 0; line-height: 1.4; word-break: keep-all; }
+.chal-rec { font-size: .58rem; color: var(--muted); margin: .12rem 0 0; }
+.chal-go { color: var(--brass); font-size: .7rem; opacity: .7; }
+.die.landed { animation: dieLand .26s cubic-bezier(.2, .9, .3, 1); }
+@keyframes dieLand {
+  0% { transform: translateY(-.35rem) scale(1.08); }
+  55% { transform: translateY(.06rem) scale(.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+.die.landed .pip.on { animation: pipPop .26s ease-out; }
+@keyframes pipPop { 0% { transform: scale(.2); opacity: .2; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+/* 턴 표시는 보드를 가리지 않는 슬림 배너로 */
+.banner.slim { top: 31%; }
+.banner.slim.show { animation: slimIn 1.15s cubic-bezier(.2, .9, .3, 1) forwards; }
+.banner.slim .b-main {
+  font-size: 1.12rem; letter-spacing: .14em; color: #ffe9c0;
+  background: rgba(14, 8, 5, .86); border: 1px solid var(--brass3);
+  border-radius: 999px; padding: .16rem .9rem;
+  text-shadow: 0 0 12px rgba(255, 190, 90, .55), 0 2px 4px rgba(0, 0, 0, .9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 225, 170, .15);
+}
+@keyframes slimIn {
+  0% { opacity: 0; transform: translateY(6px) scale(.94); }
+  22% { opacity: 1; transform: translateY(0) scale(1); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
 </style>
 </head>
 <body>
@@ -1069,7 +1116,8 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
       </div>
       <p class="t-asc-desc" id="ascDesc"></p>
       <div class="t-row">
-        <button class="btn tiny" id="btn-daily">오늘의 도전</button>
+        <button class="btn tiny" id="btn-daily">오늘의 시드</button>
+        <button class="btn tiny" id="btn-chal">도전 모드</button>
         <button class="btn tiny" id="btn-codex">도감</button>
         <button class="btn tiny" id="btn-ach">업적</button>
         <button class="btn tiny" id="btn-help">도움말</button>
@@ -1241,7 +1289,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '2.6.0';
+CD.VERSION = '2.7.0';
 (function (CD) {
   'use strict';
 
@@ -1382,7 +1430,15 @@ CD.VERSION = '2.6.0';
     { id: 'icepeak', name: '아이스 피크', tone: 'blue', rar: 2, cond: 'smallStraight', fx: { blk: { v: 10, adj: 2, up: 2 }, thorn: { v: 3 } }, flavor: '봉우리에 닿으면 손이 찢긴다.' },
     { id: 'cascade', name: '골든 캐스케이드', tone: 'gold', rar: 3, cond: 'sum1214', fx: { gold: { v: 6 }, heal: { v: 4, up: 1 } }, flavor: '황금빛이 잔을 타고 흐른다.' },
     { id: 'blackrussian', name: '블랙 러시안', tone: 'red', rar: 3, cond: 'allDiff', fx: { dmg: { v: 15, adj: 2, up: 2 }, vuln: { v: 2 } }, flavor: '다섯 가지 어둠이 겹친다.' },
-    { id: 'cherrysoda', name: '체리 소다', tone: 'green', rar: 1, cond: 'pairOf2', fx: { blk: { v: 6, adj: 1 }, heal: { v: 4 } }, flavor: '두 알이면 충분한 위로.' }
+    { id: 'cherrysoda', name: '체리 소다', tone: 'green', rar: 1, cond: 'pairOf2', fx: { blk: { v: 6, adj: 1 }, heal: { v: 4 } }, flavor: '두 알이면 충분한 위로.' },
+    { id: 'frostbite', name: '서리 한입', tone: 'blue', rar: 2, cond: 'allEven', fx: { dmg: { v: 12, adj: 2, up: 3 }, vuln: { v: 1 } }, flavor: '이가 시린 뒤에 아린다.' },
+    { id: 'brassbell', name: '황동 종', tone: 'gold', rar: 3, cond: 'twoPair', fx: { blk: { v: 11, adj: 2, up: 3 }, heal: { v: 5, up: 1 } }, flavor: '두 번 울리면 모두가 잔을 든다.' },
+    { id: 'nightcap', name: '밤의 잔', tone: 'red', rar: 3, cond: 'fullHouse', fx: { dmg: { v: 22, adj: 3, up: 3 }, str: { v: 2 } }, flavor: '잠들기 전의 마지막 독설.' },
+    { id: 'saltline', name: '소금 테두리', tone: 'green', rar: 1, cond: 'pair', fx: { blk: { v: 6, adj: 2 }, thorn: { v: 2 } }, flavor: '테두리를 핥으면 손이 아리다.' },
+    { id: 'emberwine', name: '잉걸불 와인', tone: 'red', rar: 3, cond: 'quad', fx: { dmg: { v: 26, adj: 3, up: 4 }, burst: { v: 6 } }, flavor: '네 알이 타오르면 줄이 붉어진다.' },
+    { id: 'mirage', name: '신기루', tone: 'blue', rar: 2, cond: 'allDiff', fx: { dmg: { v: 14, adj: 2, up: 2 }, reroll: { v: 1 } }, flavor: '다섯 가지 환영이 손을 잡는다.' },
+    { id: 'piercer', name: '송곳니 피크', tone: 'red', rar: 3, cond: 'smallStraight', fx: { pierce: { v: 14, adj: 2, up: 3 } }, flavor: '얼음도 황동도 뚫는다.' },
+    { id: 'lastcall', name: '라스트 콜', tone: 'gold', rar: 4, cond: 'five', fx: { dmg: { v: 30, adj: 4, up: 5 }, pierce: { v: 16, adj: 2, up: 3 } }, flavor: '마지막 주문은 언제나 통한다.' }
   ];
 
   CD.coasterById = {};
@@ -1438,7 +1494,13 @@ CD.VERSION = '2.6.0';
     { id: 'copper_abacus', name: '구리 주판', rar: 1, desc: '상점 가격 30% 할인', flavor: '알을 튕길 때마다 값이 줄어든다.' },
     { id: 'drunken_glass', name: '주정뱅이의 잔', rar: 2, desc: '체력이 절반 이하일 때 피해 +5', flavor: '취할수록 손이 매서워진다.' },
     { id: 'silver_candlestick', name: '은 촛대', rar: 2, desc: '턴 시작 시 적에게 3 피해', flavor: '촛농이 떨어질 때마다 지진다.' },
-    { id: 'wax_figure', name: '밀랍 인형', rar: 3, desc: '최대 체력 +12, 치유 효과 -2', flavor: '나를 닮은 인형이 대신 녹는다.' }
+    { id: 'wax_figure', name: '밀랍 인형', rar: 3, desc: '최대 체력 +12, 치유 효과 -2', flavor: '나를 닮은 인형이 대신 녹는다.' },
+    { id: 'frost_goblet', name: '서리 고블릿', rar: 2, desc: '방어 스킬 +2', flavor: '입술이 붙을 때까지 차갑다.' },
+    { id: 'ice_pick', name: '얼음 송곳', rar: 2, desc: '손님의 방어를 2 무시', flavor: '얼음 벽에도 길이 있다.' },
+    { id: 'glacier_stone', name: '빙하석', rar: 2, desc: '턴 시작 시 방어 4', flavor: '만 년의 추위가 한 조각에.' },
+    { id: 'loaded_dice', name: '로드된 주사위', rar: 2, desc: '리롤 +1', flavor: '무게가 한쪽으로 쏠려 있다.' },
+    { id: 'marked_deck', name: '표시된 덱', rar: 2, desc: '상점 가격 20% 할인', flavor: '모서리에 손톱 자국.' },
+    { id: 'lucky_coin', name: '행운의 동전', rar: 3, desc: '빙고마다 금화 +4', flavor: '앞면만 나오는 동전.' }
   ];
   CD.relicById = {};
   CD.RELICS.forEach(function (r) { CD.relicById[r.id] = r; });
@@ -1469,6 +1531,18 @@ CD.VERSION = '2.6.0';
       relics: ['trophy_cup', 'ember_charm', 'silver_bell'],
       b2: { name: '불타는 건배', desc: '피냐 콜라다이스 폭발 피해가 10 증가합니다.', ic: '✦' },
       b3: { name: '전설의 주문', desc: '빙고마다 다음 턴 발동이 1 늘어납니다.', ic: '♛' }
+    },
+    {
+      id: 'frost', name: '서리 창고', tone: '#8fc6e8',
+      relics: ['frost_goblet', 'ice_pick', 'glacier_stone'],
+      b2: { name: '서릿발', desc: '방어 스킬이 2 증가합니다.', ic: '❄' },
+      b3: { name: '빙결', desc: '손님이 방어를 얻지 못합니다.', ic: '⛨' }
+    },
+    {
+      id: 'gambler', name: '노름꾼의 손', tone: '#d8a2e0',
+      relics: ['loaded_dice', 'marked_deck', 'lucky_coin'],
+      b2: { name: '한 번 더', desc: '리롤이 1 늘어납니다.', ic: '⟳' },
+      b3: { name: '주사위의 총애', desc: '6이 나온 주사위 1개당 방어 2를 얻습니다.', ic: '✦' }
     },
     {
       id: 'shelf', name: '수집가의 선반', tone: '#7fbf9a',
@@ -1590,6 +1664,30 @@ CD.VERSION = '2.6.0';
     { lv: 8, name: '최후의 주문', desc: '보스 격노 피해 +3, 승리 금화 -25%' }
   ];
 
+  /* ---------- 도전 모드 ---------- */
+  CD.CHALLENGES = [
+    {
+      id: 'bare', name: '맨손의 밤', ic: '✋',
+      desc: '시작 유물이 없고, 보상과 상점에 유물이 나오지 않습니다.',
+      rule: '유물 없이 12층', rules: { noStartRelic: true, noRelicReward: true }
+    },
+    {
+      id: 'nohold', name: '흔들리는 손', ic: '⟳',
+      desc: '주사위를 홀드할 수 없습니다. 매 굴림이 전부 새로 나옵니다.',
+      rule: '홀드 금지', rules: { noHold: true }
+    },
+    {
+      id: 'oneact', name: '한 잔만', ic: '◍',
+      desc: '발동은 항상 1회. 대신 코스터 레벨이 2로 시작합니다.',
+      rule: '발동 1회 고정', rules: { actsFixed: 1, startLevel: 2 }
+    },
+    {
+      id: 'curse', name: '저주의 잔', ic: '☾',
+      desc: '모든 손님이 코스터 한 칸을 더 저주하고, 승리 금화가 25% 줄어듭니다.',
+      rule: '저주 +1칸', rules: { cursePlus: 1, goldMul: 0.75 }
+    }
+  ];
+
   /* ---------- 업적 ---------- */
   CD.ACHIEVEMENTS = [
     { id: 'first', name: '첫 잔', desc: '첫 전투에서 승리한다' },
@@ -1603,7 +1701,15 @@ CD.VERSION = '2.6.0';
     { id: 'maxlevel', name: '연금의 달인', desc: '코스터를 3레벨까지 연마한다' },
     { id: 'gambler', name: '주사위 도박꾼', desc: '한 턴에 리롤 3회를 쓴다' },
     { id: 'legend', name: '전설의 잔', desc: '파이어볼을 발동한다' },
-    { id: 'hundred', name: '백 명의 손님', desc: '누적 100전을 치른다' }
+    { id: 'hundred', name: '백 명의 손님', desc: '누적 100전을 치른다' },
+    { id: 'boss2', name: '촛농의 끝', desc: '2막 보스를 격파한다' },
+    { id: 'ragebreak', name: '격노를 꺾다', desc: '격노한 보스를 쓰러뜨린다' },
+    { id: 'cursebingo', name: '저주받은 잔', desc: '저주가 깔린 판에서 빙고를 터뜨린다' },
+    { id: 'setmaster', name: '세트 마스터', desc: '한 판에서 세트 3개를 완성한다' },
+    { id: 'asc6', name: '저주의 밤', desc: '승천 6에서 승리한다' },
+    { id: 'asc8', name: '최후의 잔', desc: '승천 8에서 승리한다' },
+    { id: 'pierce', name: '송곳니', desc: '관통 피해로 손님을 마무리한다' },
+    { id: 'chain5', name: '연쇄의 미학', desc: '한 전투에서 빙고 5회' }
   ];
 })(window.CD);
 
@@ -1721,8 +1827,19 @@ CD.VERSION = '2.6.0';
     return deck;
   }
 
+  /* ---------- 도전 모드 ---------- */
+  E.chalOf = function (id) {
+    if (!id) return null;
+    return CD.CHALLENGES.filter(function (c) { return c.id === id; })[0] || null;
+  };
+  E.chalRule = function (key) {
+    var r = E.state.run;
+    var c = r && E.chalOf(r.challenge);
+    return c && c.rules ? c.rules[key] : undefined;
+  };
+
   /* ---------- 런 시작 ---------- */
-  E.newRun = function (clsId, asc, seedStr) {
+  E.newRun = function (clsId, asc, seedStr, chalId) {
     var cls = CD.CLASSES.filter(function (c) { return c.id === clsId; })[0] || CD.CLASSES[0];
     var seed = seedStr || (Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36));
     var hp = cls.hp - (asc >= 4 ? 10 : 0);
@@ -1739,6 +1856,14 @@ CD.VERSION = '2.6.0';
       daily: seedStr || null
     };
     if (run.relics.indexOf('wax_figure') >= 0) { run.maxHp += 12; run.hp += 12; }
+    var ch = E.chalOf(chalId);
+    if (ch) {
+      run.challenge = chalId;
+      if (ch.rules.noStartRelic) run.relics = [];
+      if (ch.rules.startLevel) {
+        run.deck.forEach(function (id) { run.levels[id] = Math.max(run.levels[id] || 1, ch.rules.startLevel); });
+      }
+    }
     run._rngSeed = E.hashStr(seed);
     run._rng = mulberry32(run._rngSeed);
     E.state.run = run;
@@ -1825,9 +1950,12 @@ CD.VERSION = '2.6.0';
     E.rollCurses(b);
     // 유물 효과
     b.actsMax += E.hasRelic('master_shaker') ? 1 : 0;
+    if (E.chalRule('actsFixed')) b.actsMax = E.chalRule('actsFixed');
     b.actsLeft = b.actsMax;
     b.rollsMax += E.hasRelic('brass_jigger') ? 1 : 0;
     b.rollsMax += E.hasRelic('star_chart') ? 1 : 0;
+    b.rollsMax += E.hasRelic('loaded_dice') ? 1 : 0;
+    if (E.setOn('gambler', 2)) b.rollsMax += 1;
     if (E.classId() === 'sapphire') b.rollsMax += 1;
     if (asc >= 2) b.rollsMax = Math.max(1, b.rollsMax - 1);
     b.rollsLeft = b.rollsMax;
@@ -1854,6 +1982,8 @@ CD.VERSION = '2.6.0';
       name: p.name || '', icon: p.icon || '✦', desc: p.desc || ''
     };
     if (asc >= 6) g.curse += 1;                       // 승천 6 · 저주의 잔
+    var cp = E.chalRule('cursePlus');
+    if (cp) g.curse += cp;
     if (asc >= 7) g.sealedFace = g.sealedFace || (1 + (E.hashStr(base.id || 'x') % 6));
     return g;
   };
@@ -1958,6 +2088,10 @@ CD.VERSION = '2.6.0';
       if (!b.hold[i]) { b.dice[i] = 1 + ri(6); b.hexed[i] = false; }
       if (sf && b.dice[i] === sf) { b.dice[i] = 1; b.hexed[i] = true; }
     }
+    if (E.setOn('gambler', 3)) {
+      var sixN = b.dice.filter(function (v) { return v === 6; }).length;
+      if (sixN) b.block += sixN * 2;
+    }
     E.saveRun();
     return true;
   };
@@ -1967,8 +2101,10 @@ CD.VERSION = '2.6.0';
   };
   E.toggleHold = function (i) {
     var b = E.state.run.battle;
-    if (b.phase !== 'player') return;
+    if (b.phase !== 'player') return false;
+    if (E.chalRule('noHold')) return false;
     b.hold[i] = !b.hold[i];
+    return true;
   };
 
   /* ---------- 보드/조건 ---------- */
@@ -2047,6 +2183,7 @@ CD.VERSION = '2.6.0';
     res.dmg = E.dmgOf(c, res.adj, 1);
     res.blk = E.blkOf(c, res.adj);
     res.heal = E.healOf(c, res.adj);
+    if (c.fx.pierce) res.pierce = E.pierceOf(c, res.adj);
     if (c.fx.poison) res.poison = E.poisonOf(c);
     if (c.fx.vuln) res.vuln = c.fx.vuln.v;
     if (c.fx.gold) res.gold = c.fx.gold.v;
@@ -2071,6 +2208,8 @@ CD.VERSION = '2.6.0';
   E.blkOf = function (c, adj) {
     var v = E.fxValue(c, 'blk', adj);
     if (E.hasRelic('brass_bellows')) v += 3;
+    if (E.hasRelic('frost_goblet')) v += 2;
+    if (E.setOn('frost', 2)) v += 2;
     if (E.setOn('brassworks', 3)) v *= 1.5;
     return Math.max(0, Math.round(v));
   };
@@ -2080,6 +2219,16 @@ CD.VERSION = '2.6.0';
     if (E.classId() === 'emerald') v += 2;
     if (E.hasRelic('wax_figure')) v -= 2;
     return Math.max(0, Math.round(v));
+  };
+  E.pierceOf = function (c, adj) {
+    var f = c.fx.pierce;
+    if (!f) return 0;
+    var lvl = E.lvlOf(c.id);
+    var v = f.v + (lvl - 1) * (f.up || 3) + (adj || 0) * (f.adj || 2);
+    var b = E.state.run.battle;
+    if (b.weak > 0) v = Math.round(v * 0.75);
+    v += b.strBonus;
+    return Math.max(1, Math.round(v));
   };
   E.poisonOf = function (c) {
     var v = c.fx.poison.v;
@@ -2101,6 +2250,12 @@ CD.VERSION = '2.6.0';
     var out = { ok: true, cell: idx, coaster: c, adj: adj, dmg: 0, blk: 0, heal: 0, poison: 0, gold: 0, notes: [] };
 
     if (c.fx.dmg) { var d = E.dmgOf(c, adj, 1); E.hurtEnemy(d, c.name); out.dmg = d; }
+    if (c.fx.pierce) {
+      var pi = E.pierceOf(c, adj);
+      b.enemy.hp -= pi; out.pierce = pi; out.dmg += pi;
+      E.checkRage(b);
+      if (b.enemy.hp <= 0) b.pierceKill = true;
+    }
     if (b.enemy.thorns > 0 && out.dmg > 0) {
       var th = b.enemy.thorns;
       r.hp -= th; out.thorns = th;
@@ -2132,8 +2287,10 @@ CD.VERSION = '2.6.0';
   E.hurtEnemy = function (d, src) {
     var b = E.state.run.battle;
     if (b.enemy.armor) d = Math.max(1, Math.round(d - b.enemy.armor));
-    var absorbed = Math.min(b.enemy.blk, d);
-    b.enemy.blk -= absorbed;
+    var eblk = b.enemy.blk;
+    if (E.hasRelic('ice_pick')) eblk = Math.max(0, eblk - 2);
+    var absorbed = Math.min(eblk, d);
+    b.enemy.blk = Math.max(0, b.enemy.blk - absorbed);
     b.enemy.hp -= (d - absorbed);
     E.checkRage(b);
     return d - absorbed;
@@ -2172,6 +2329,9 @@ CD.VERSION = '2.6.0';
     E.hurtEnemy(extra, '빙고');
     total += extra;
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
+    if (E.hasRelic('lucky_coin')) r.gold += 4;
+    if (b.cursed && b.cursed.length) E.unlockAch('cursebingo');
+    if (b.bingoCount >= 5) E.unlockAch('chain5');
     if (E.hasRelic('trophy_cup')) { b.strBonus += 3; }
     if (E.setOn('legend', 3)) { b.actsExtra += 1; b.pendingActBonus = true; }
     E.unlockAch('bingo');
@@ -2257,7 +2417,8 @@ CD.VERSION = '2.6.0';
       E.shiftCurse(b);
       E.log(e.name + ' 저주를 옮겼습니다', 'enemy');
     } else if (it.k === 'blk') {
-      e.blk += it.v + e.str;
+      if (!E.setOn('frost', 3)) e.blk += it.v + e.str;
+      else E.log('빙결 — 손님의 방어가 얼어붙었습니다', 'act');
     } else if (it.k === 'heal') {
       e.hp = Math.min(e.maxHp, e.hp + it.v);
       E.log(e.name + ' 회복 ' + it.v, 'enemy');
@@ -2343,6 +2504,7 @@ CD.VERSION = '2.6.0';
       if (b.enemy.hp <= 0) { E.winBattle(); return; }
     }
     if (E.hasRelic('crystal_ice')) b.block += 3;
+    if (E.hasRelic('glacier_stone')) b.block += 4;
     if (E.setOn('brassworks', 2)) b.block += 3;
     if (E.setOn('candle', 3)) b.block += 5;
     if (E.hasRelic('velvet_glove')) b.block += b.hold.filter(Boolean).length * 2;
@@ -2369,12 +2531,12 @@ CD.VERSION = '2.6.0';
     var rr = b.rerollNext; b.rerollNext = 0;
     b.actsExtra = Math.min(1, b.actsExtra);
     b.actsMax = 1 + (E.hasRelic('master_shaker') ? 1 : 0) + b.actsExtra;
+    if (E.chalRule('actsFixed')) b.actsMax = E.chalRule('actsFixed');
     b.actsLeft = b.actsMax;
     b.actsExtra = 0;
     b.rerollsUsedThisTurn = 0;
     b.phase = 'player';
     E.rollDice(true);
-    E.log('— ' + b.turn + '번째 턴 —');
   };
 
   /* ---------- 승패 ---------- */
@@ -2385,6 +2547,8 @@ CD.VERSION = '2.6.0';
     var gold = 6 + Math.floor(r.floor * 1.5) + (b.boss ? 12 : 0) + (E.hasRelic('guest_ledger') ? 4 : 0);
     if (E.setOn('shelf', 2)) gold += 5;
     if (r.asc >= 8) gold = Math.max(1, Math.round(gold * 0.75));
+    var gm = E.chalRule('goldMul');
+    if (gm) gold = Math.max(1, Math.round(gold * gm));
     r.gold += gold;
     var heal = b.boss ? Math.round(r.maxHp * 0.2) : Math.round(r.maxHp * 0.12);
     if (E.setOn('shelf', 3)) heal += 8;
@@ -2394,6 +2558,11 @@ CD.VERSION = '2.6.0';
     E.unlockAch('first');
     if (r.battles >= 100) E.unlockAch('hundred');
     if (b.boss && r.floor === 4) E.unlockAch('boss1');
+    if (b.boss && r.floor === 8) E.unlockAch('boss2');
+    if (b.enemy.raged) E.unlockAch('ragebreak');
+    if (b.pierceKill) E.unlockAch('pierce');
+    var setDone = E.setLevels().filter(function (x) { return x.b3; }).length;
+    if (setDone >= 3) E.unlockAch('setmaster');
     E.state.meta.bestFloor = Math.max(E.state.meta.bestFloor, r.floor);
     E.saveMeta();
     r.lastWin = { gold: gold, boss: b.boss, floor: r.floor, heal: heal };
@@ -2404,6 +2573,9 @@ CD.VERSION = '2.6.0';
     var r = E.state.run;
     r.over = true; r.won = false;
     E.state.meta.bestFloor = Math.max(E.state.meta.bestFloor, r.floor - 1);
+    if (r.challenge) {
+      m2rec(r, r.floor - 1);
+    }
     // 클래스 해금
     var m = E.state.meta;
     if (r.floor >= 4) m.unlocked.ruby = true;
@@ -2422,6 +2594,13 @@ CD.VERSION = '2.6.0';
     E.saveMeta();
     return true;
   };
+  function m2rec(r, floor) {
+    var m = E.state.meta;
+    if (!m.chal) m.chal = {};
+    var cur = m.chal[r.challenge] || { best: 0, wins: 0 };
+    cur.best = Math.max(cur.best, floor);
+    m.chal[r.challenge] = cur;
+  }
   E.victory = function () {
     var r = E.state.run, m = E.state.meta;
     r.over = true; r.won = true;
@@ -2430,6 +2609,9 @@ CD.VERSION = '2.6.0';
     m.ascMax = Math.max(m.ascMax, Math.min(8, r.asc + 1));
     m.unlocked.ruby = m.unlocked.emerald = m.unlocked.sapphire = true;
     if (r.asc >= 1) E.unlockAch('asc1');
+    if (r.asc >= 6) E.unlockAch('asc6');
+    if (r.asc >= 8) E.unlockAch('asc8');
+    if (r.challenge) { m2rec(r, 12); var cm = E.state.meta.chal[r.challenge]; cm.wins = (cm.wins || 0) + 1; }
     E.unlockAch('clear');
     E.saveMeta();
     E.clearRun();
@@ -2466,7 +2648,7 @@ CD.VERSION = '2.6.0';
     if (upId) offers.push({ type: 'upgrade', id: upId });
     // 3) 유물
     var relicsOwned = r.relics;
-    var rp = CD.RELICS.filter(function (x) { return relicsOwned.indexOf(x.id) < 0; });
+    var rp = E.chalRule('noRelicReward') ? [] : CD.RELICS.filter(function (x) { return relicsOwned.indexOf(x.id) < 0; });
     if (rp.length) offers.push({ type: 'relic', id: pick(rp).id });
     // 4) 금화
     offers.push({ type: 'gold', v: 8 + Math.floor(r.floor) });
@@ -2479,7 +2661,7 @@ CD.VERSION = '2.6.0';
     var r = E.state.run;
     var items = [];
     var relicsOwned = r.relics;
-    var rp = CD.RELICS.filter(function (x) { return relicsOwned.indexOf(x.id) < 0; });
+    var rp = E.chalRule('noRelicReward') ? [] : CD.RELICS.filter(function (x) { return relicsOwned.indexOf(x.id) < 0; });
     if (rp.length) items.push({ type: 'relic', id: pick(rp).id, price: 40 });
     items.push({ type: 'coaster', id: E.randomCoasterOffer(), price: 32 });
     items.push({ type: 'upgrade', id: pick(r.deck), price: 28 });
@@ -2489,6 +2671,7 @@ CD.VERSION = '2.6.0';
   E.shopPrice = function (it) {
     var p = it.price;
     if (E.hasRelic('copper_abacus')) p = Math.round(p * 0.7);
+    if (E.hasRelic('marked_deck')) p = Math.round(p * 0.8);
     return p;
   };
   E.buy = function (i) {
@@ -2587,20 +2770,24 @@ CD.VERSION = '2.6.0';
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-    sfxGain = ctx.createGain(); sfxGain.gain.value = 0.55; sfxGain.connect(master);
-    bgmGain = ctx.createGain(); bgmGain.gain.value = 0.16; bgmGain.connect(master);
+    master = ctx.createGain(); master.gain.value = 0.86;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 3.4;
+    comp.attack.value = 0.005; comp.release.value = 0.25;
+    master.connect(comp); comp.connect(ctx.destination);
+    sfxGain = ctx.createGain(); sfxGain.gain.value = 0.5; sfxGain.connect(master);
+    bgmGain = ctx.createGain(); bgmGain.gain.value = 0.125; bgmGain.connect(master);
     return ctx;
   }
   A.init = function () { if (ensure() && !started) { started = true; A.startBgm(); } };
   A.toggleMute = function () {
     A.muted = !A.muted;
-    if (master) master.gain.value = A.muted ? 0 : 0.9;
+    if (master) master.gain.value = A.muted ? 0 : 0.86;
     return A.muted;
   };
   A.setBgm = function (on) {
     A.bgmOn = on;
-    if (bgmGain) bgmGain.gain.value = on ? 0.16 : 0;
+    if (bgmGain) bgmGain.gain.value = on ? 0.125 : 0;
   };
 
   function tone(freq, dur, type, vol, when, dest) {
@@ -2641,7 +2828,12 @@ CD.VERSION = '2.6.0';
   }
 
   var SFX = {
-    tap: function () { tone(880, 0.05, 'triangle', 0.08); },
+    tap: function () { tone(860 + Math.random() * 60, 0.05, 'triangle', 0.06); },
+    hold: function () { tone(620, 0.05, 'square', 0.045); tone(940, 0.06, 'sine', 0.035, 0.02); },
+    deny: function () { tone(190, 0.1, 'square', 0.06); tone(150, 0.14, 'square', 0.05, 0.07); },
+    rel: function () { [784, 1046].forEach(function (f, i) { tone(f, 0.22, 'triangle', 0.09, i * 0.07); }); },
+    setdone: function () { [659, 880, 1174, 1568].forEach(function (f, i) { tone(f, 0.34, 'triangle', 0.09, i * 0.06); }); noise(0.3, 0.06, 3200); },
+    levelup: function () { slide(440, 880, 0.22, 'triangle', 0.09); },
     roll: function () { noise(0.22, 0.18, 900); for (var i = 0; i < 4; i++) noise(0.05, 0.12, 2600, 0.05 + i * 0.05); },
     land: function () { noise(0.07, 0.2, 700); tone(180, 0.09, 'sine', 0.12); },
     act: function (tone) {
@@ -2702,6 +2894,14 @@ CD.VERSION = '2.6.0';
     }
     step++;
   }
+  A.duck = function (ms) {
+    if (!bgmGain || !ctx) return;
+    var t0 = ctx.currentTime;
+    bgmGain.gain.cancelScheduledValues(t0);
+    bgmGain.gain.setValueAtTime(bgmGain.gain.value, t0);
+    bgmGain.gain.linearRampToValueAtTime(0.02, t0 + 0.12);
+    bgmGain.gain.linearRampToValueAtTime(A.bgmOn ? 0.125 : 0, t0 + (ms || 1400) / 1000);
+  };
   A.startBgm = function () {
     if (bgmTimer) return;
     bgmTimer = setInterval(bgmStep, 2400);
@@ -2919,10 +3119,10 @@ CD.VERSION = '2.6.0';
       })(t);
     }
   }
-  UI.banner = function (main, sub, big) {
+  UI.banner = function (main, sub, big, slim) {
     var b = $('banner');
     if (!b) return;
-    b.className = 'banner' + (big ? ' big' : '');
+    b.className = 'banner' + (big ? ' big' : '') + (slim ? ' slim' : '');
     b.innerHTML = '<span class="b-main">' + main + '</span>' + (sub ? '<span class="b-sub">' + sub + '</span>' : '');
     void b.offsetWidth;
     b.classList.add('show');
@@ -2963,7 +3163,8 @@ CD.VERSION = '2.6.0';
   /* ---------------- 클래스 선택 ---------------- */
   function renderClasses() {
     var m = E.state.meta;
-    $('classAscNote').textContent = ST.asc > 0 ? '승천 ' + ST.asc : '';
+    var cn = E.chalOf(ST.chal);
+    $('classAscNote').textContent = (ST.asc > 0 ? '승천 ' + ST.asc : '') + (cn ? (ST.asc > 0 ? ' · ' : '') + '도전 · ' + cn.name : '');
     var list = $('clsList'); list.innerHTML = '';
     CD.CLASSES.forEach(function (c) {
       var unlocked = !!m.unlocked[c.id];
@@ -3119,6 +3320,7 @@ CD.VERSION = '2.6.0';
     if (c.fx.dmg) { lab = '피해'; val = ready ? pv.dmg : E.fxValue(c, 'dmg', 0); }
     else if (c.fx.blk) { lab = '방어'; val = ready ? pv.blk : E.fxValue(c, 'blk', 0); }
     else if (c.fx.heal) { lab = '회복'; val = ready ? pv.heal : E.fxValue(c, 'heal', 0); }
+    else if (c.fx.pierce) { lab = '관통'; val = ready ? (pv.pierce || E.pierceOf(c, pv.adj)) : E.pierceOf(c, 0); }
     else if (c.fx.poison) { lab = '독'; val = c.fx.poison.v; }
     else if (c.fx.gold) { lab = '금화'; val = c.fx.gold.v; }
     if (lab) dmgTxt = '<span class="ic">' + lab + '</span>' + val;
@@ -3233,6 +3435,7 @@ CD.VERSION = '2.6.0';
     function tag(cls, txt) { fx.appendChild(ce('span', 'fxTag ' + cls, txt)); }
     if (c.fx.dmg) tag('', '피해 ' + E.fxValue(c, 'dmg', pv.adj) + (pv.adj ? ' <span style="opacity:.65">(기본 ' + E.fxValue(c, 'dmg', 0) + ' + 인접 ' + (E.fxValue(c, 'dmg', pv.adj) - E.fxValue(c, 'dmg', 0)) + ')</span>' : ''));
     if (c.fx.blk) tag('', '방어 ' + E.fxValue(c, 'blk', pv.adj));
+    if (c.fx.pierce) tag('bad', '관통 ' + E.pierceOf(c, pv.adj) + ' <span style="opacity:.65">(방어·갑주 무시)</span>');
     if (c.fx.heal) tag('', '회복 ' + E.fxValue(c, 'heal', pv.adj));
     if (c.fx.poison) tag('bad', '독 ' + E.poisonOf(c));
     if (c.fx.vuln) tag('bad', '취약 ' + c.fx.vuln.v + '턴');
@@ -3257,6 +3460,7 @@ CD.VERSION = '2.6.0';
     var parts = [];
     if (c.fx.dmg) parts.push('피해 ' + E.fxValue(c, 'dmg', adj || 0));
     if (c.fx.blk) parts.push('방어 ' + E.fxValue(c, 'blk', adj || 0));
+    if (c.fx.pierce) parts.push('관통 ' + E.pierceOf(c, adj || 0));
     if (c.fx.heal) parts.push('회복 ' + E.fxValue(c, 'heal', adj || 0));
     if (c.fx.poison) parts.push('독 ' + E.poisonOf(c));
     if (c.fx.gold) parts.push('금화 ' + c.fx.gold.v);
@@ -3277,8 +3481,8 @@ CD.VERSION = '2.6.0';
   function onDie(i) {
     var b = E.state.run.battle;
     if (!b || b.phase !== 'player' || ST.busy) return;
-    A.play('tap');
-    E.toggleHold(i);
+    if (!E.toggleHold(i)) { A.play('deny'); UI.toast('이번 여정에서는 홀드할 수 없습니다'); return; }
+    A.play(b.hold[i] ? 'hold' : 'tap');
     renderDice();
   }
   function onCell(idx, ev) {
@@ -3288,7 +3492,8 @@ CD.VERSION = '2.6.0';
     if (ST.sheetPin && ST.sheetCell === idx) {
       // 같은 코스터를 두 번째 탭 = 발동 시도
       var pv = E.preview(idx);
-      if (pv.ok) fire(idx); else openSheet(idx, true);
+      if (pv.ok) fire(idx);
+      else { A.play('deny'); UI.toast(pv.reason || '지금은 발동할 수 없습니다'); openSheet(idx, true); }
       return;
     }
     openSheet(idx, true);
@@ -3299,15 +3504,28 @@ CD.VERSION = '2.6.0';
     if (!b || b.phase !== 'player' || b.rollsLeft <= 0 || ST.busy) return;
     A.play('roll');
     var row = $('diceRow');
-    for (var i = 0; i < 5; i++) if (!b.hold[i]) row.children[i].classList.add('rolling');
+    var n = 0;
+    for (var i = 0; i < 5; i++) {
+      if (!b.hold[i]) {
+        row.children[i].style.animationDelay = (n * 55) + 'ms';
+        row.children[i].classList.add('rolling');
+        n++;
+      }
+    }
     ST.busy = true;
     setTimeout(function () {
       E.rollDice(false);
-      for (var i = 0; i < 5; i++) row.children[i].classList.remove('rolling');
+      for (var i2 = 0; i2 < 5; i2++) {
+        row.children[i2].classList.remove('rolling');
+        row.children[i2].style.animationDelay = '';
+        if (!b.hold[i2]) {
+          (function (el, d) { setTimeout(function () { el.classList.add('landed'); setTimeout(function () { el.classList.remove('landed'); }, 260); }, d); })(row.children[i2], i2 * 30);
+        }
+      }
       A.play('land');
       ST.busy = false;
       renderBattle();
-    }, 200);
+    }, 240 + n * 55);
   }
 
   function fire(idx) {
@@ -3434,7 +3652,7 @@ CD.VERSION = '2.6.0';
       ST.busy = false;
       if (r.over) { setTimeout(goResult, 700); return; }
       renderBattle();
-      UI.banner(b.turn + '번째 턴', '주사위를 굴리세요');
+      UI.banner(b.turn + '번째 턴', '', false, true);
     }, 300);
   }
 
@@ -3472,6 +3690,7 @@ CD.VERSION = '2.6.0';
     if (c.fx.dmg) a.push('피해 ' + c.fx.dmg.v + (c.fx.dmg.adj ? ' (+인접 ' + c.fx.dmg.adj + ')' : ''));
     if (c.fx.blk) a.push('방어 ' + c.fx.blk.v);
     if (c.fx.heal) a.push('회복 ' + c.fx.heal.v);
+    if (c.fx.pierce) a.push('관통 ' + c.fx.pierce.v);
     if (c.fx.poison) a.push('독 ' + c.fx.poison.v);
     if (c.fx.vuln) a.push('취약 ' + c.fx.vuln.v);
     if (c.fx.gold) a.push('금화 ' + c.fx.gold.v);
@@ -3500,6 +3719,7 @@ CD.VERSION = '2.6.0';
       var nm = k === 'dmg' ? '피해' : k === 'blk' ? '방어' : '회복';
       out.push(nm + ' ' + c.fx[k].v + (c.fx[k].adj ? ' <em>+인접 ' + c.fx[k].adj + '</em>' : ''));
     });
+    if (c.fx.pierce) out.push('관통 ' + c.fx.pierce.v + (c.fx.pierce.adj ? ' <em>+인접 ' + c.fx.pierce.adj + '</em>' : ''));
     if (c.fx.poison) out.push('독 ' + c.fx.poison.v);
     if (c.fx.vuln) out.push('취약 ' + c.fx.vuln.v + '턴');
     if (c.fx.gold) out.push('금화 ' + c.fx.gold.v);
@@ -3587,8 +3807,11 @@ CD.VERSION = '2.6.0';
       card.innerHTML = cardHtml(o);
       card.onclick = function () {
         if (r.reward.taken) return;
-        A.play('coin');
+        var beforeSets = E.setLevels().filter(function (x) { return x.b3; }).length;
         E.takeReward(idx);
+        var afterSets = E.setLevels().filter(function (x) { return x.b3; }).length;
+        if (afterSets > beforeSets) { A.play('setdone'); UI.toast('세트 완성! 유물 세트 보너스가 켜졌습니다'); }
+        else A.play(o.type === 'relic' ? 'rel' : 'coin');
         r.reward.taken = true;
         renderReward();
         $('btnNext').disabled = false;
@@ -3801,6 +4024,31 @@ CD.VERSION = '2.6.0';
     });
   }
 
+  function showChallenges() {
+    var m = E.state.meta;
+    var html = '<p class="modal-note" style="margin:0 0 .6rem">특별한 규칙으로 12층에 도전합니다. 도전별로 기록이 남습니다.</p><div class="chal-list">';
+    CD.CHALLENGES.forEach(function (c) {
+      var rec = (m.chal && m.chal[c.id]) || { best: 0, wins: 0 };
+      html += '<div class="chal-row" data-c="' + c.id + '">' +
+        '<div class="chal-ic">' + c.ic + '</div>' +
+        '<div class="chal-txt"><p class="chal-name">' + c.name + '<span class="chal-rule">' + c.rule + '</span></p>' +
+        '<p class="chal-desc">' + c.desc + '</p>' +
+        '<p class="chal-rec">' + (rec.best ? '최고 ' + rec.best + '층 · 클리어 ' + (rec.wins || 0) + '회' : '기록 없음') + '</p></div>' +
+        '<div class="chal-go">▶</div></div>';
+    });
+    html += '</div>';
+    openModal('도전 모드', html);
+    Array.prototype.forEach.call(document.querySelectorAll('.chal-row'), function (el) {
+      el.onclick = function () {
+        A.play('tap');
+        ST.chal = el.dataset.c;
+        UI.closeModal();
+        renderClasses();
+        show('class');
+      };
+    });
+  }
+
   function showAch() {
     var m = E.state.meta, got = 0;
     var html = '';
@@ -3911,7 +4159,9 @@ CD.VERSION = '2.6.0';
 
   function showPause() {
     var r = E.state.run;
-    var html = '<div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.2rem">' +
+    var cn = r && E.chalOf(r.challenge);
+    var html = (cn ? '<p class="modal-note" style="margin:0 0 .4rem">도전 · <b>' + cn.name + '</b> — ' + cn.desc + '</p>' : '') +
+      '<div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.2rem">' +
       '<button class="btn ghost" id="pmHelp">도움말</button>' +
       '<button class="btn ghost" id="pmRelic">유물 보기</button>' +
       '<button class="btn ghost" id="pmRetire">여정 포기</button>' +
@@ -3930,7 +4180,7 @@ CD.VERSION = '2.6.0';
   function startRun(cls, asc) {
     A.init();
     ST.cls = cls;
-    E.newRun(cls, asc || 0, null);
+    E.newRun(cls, asc || 0, null, ST.chal || null);
     show('battle');
     renderBattle();
     A.play('turn');
@@ -3962,7 +4212,7 @@ CD.VERSION = '2.6.0';
       if (coachIdx >= COACH.length) {
         $('coach').hidden = true;
         E.state.meta.seenHelp = true; E.saveMeta();
-        UI.banner('1번째 턴', '주사위를 굴리세요');
+        UI.banner('1번째 턴', '', false, true);
       } else renderCoach();
     };
   }
@@ -3983,7 +4233,9 @@ CD.VERSION = '2.6.0';
     ST.hoverCap = window.matchMedia('(hover:hover) and (min-width:900px)').matches;
     renderTitle();
 
-    $('btn-new').onclick = function () { A.init(); A.play('tap'); renderClasses(); show('class'); };
+    $('btn-new').onclick = function () { A.init(); A.play('tap'); ST.chal = null; renderClasses(); show('class'); };
+    var cb = $('btn-chal');
+    if (cb) cb.onclick = function () { A.init(); A.play('tap'); showChallenges(); };
     $('btn-continue').onclick = continueRun;
     $('btn-class-back').onclick = function () { show('title'); };
     $('clsHint').onclick = null;
