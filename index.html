@@ -160,7 +160,7 @@ b, strong { font-weight: 800; }
 }
 .sub-hdr h2 { font-family: var(--serif); font-size: 1.12rem; margin: 0; letter-spacing: .04em; color: var(--brass2); }
 .hdr-note { margin-left: auto; font-size: .68rem; color: var(--muted); }
-.cls-list { flex: 1; min-height: 0; overflow-y: auto; padding: .3rem .7rem 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.cls-list { flex: 1; min-height: 0; overflow-y: auto; padding: .3rem .7rem 1rem; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
 .cls-card {
   position: relative; display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .65rem; align-items: center;
   padding: .55rem .6rem; border-radius: 12px; cursor: pointer;
@@ -1109,6 +1109,12 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 .res-rel { font-size: .56rem; padding: .1rem .34rem; border-radius: 6px; border: 1px solid var(--line2); color: #e6d3ae; background: rgba(30, 19, 13, .8); }
 .res-sets { font-size: .58rem; color: #ffd08a; margin: 0; }
 
+@media (min-width: 900px) {
+  .cls-list { align-items: center; }
+  .cls-card { align-self: center; padding: 1rem .8rem; }
+  .cls-foot { max-width: 22rem; margin: 0 auto; width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1320,7 +1326,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '2.10.0';
+CD.VERSION = '2.10.1';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
