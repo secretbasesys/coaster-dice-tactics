@@ -1164,22 +1164,22 @@ window.CD = window.CD || {};
   /* ---------- 클래스 ---------- */
   CD.CLASSES = [
     {
-      id: 'brass', name: '황동 연금술사', sub: 'BRASS ALCHEMIST', portrait: 'class_brass', hp: 62,
+      id: 'brass', name: '황동 연금술사', sub: 'BRASS ALCHEMIST', portrait: 'class_brass', hp: 70,
       passive: '코스터를 발동할 때마다 방어 3을 얻습니다.',
       note: '균형형 · 초보자 추천', startRelic: 'brass_jigger', bias: { green: 4, blue: 3, red: 2 }
     },
     {
-      id: 'ruby', name: '루비 소서러', sub: 'RUBY SORCERER', portrait: 'class_ruby', hp: 54,
+      id: 'ruby', name: '루비 소서러', sub: 'RUBY SORCERER', portrait: 'class_ruby', hp: 62,
       passive: '가하는 모든 피해 +3, 대신 최대 체력이 낮습니다.',
       note: '공격형 · 화력 집중', startRelic: 'ruby_ring', bias: { green: 2, blue: 2, red: 4, gold: 1 }
     },
     {
-      id: 'emerald', name: '에메랄드 미스트리스', sub: 'EMERALD MISTRESS', portrait: 'class_emerald', hp: 68,
+      id: 'emerald', name: '에메랄드 미스트리스', sub: 'EMERALD MISTRESS', portrait: 'class_emerald', hp: 76,
       passive: '인접 보너스가 2배, 치유 효과 +2.',
       note: '시너지형 · 보드 장악', startRelic: 'herb_pouch', bias: { green: 5, blue: 2, red: 1 }
     },
     {
-      id: 'sapphire', name: '사파이어 점성술사', sub: 'SAPPHIRE ASTROLOGER', portrait: 'class_sapphire', hp: 58,
+      id: 'sapphire', name: '사파이어 점성술사', sub: 'SAPPHIRE ASTROLOGER', portrait: 'class_sapphire', hp: 66,
       passive: '리롤 +1, 스트레이트 계열 코스터 피해 +6.',
       note: '조작형 · 주사위 통제', startRelic: 'star_chart', bias: { green: 2, blue: 4, red: 2 }
     }
@@ -1220,7 +1220,7 @@ window.CD = window.CD || {};
   /* moves: k=atk|blk|heal|buff|seal|poison|atkvuln ... v=수치, debuff=플레이어 디버프 */
   CD.ENEMIES = [
     {
-      id: 'merchant', name: '까칠한 상인', sprite: 'enemy_merchant', hp: 46, kind: 'normal',
+      id: 'merchant', name: '까칠한 상인', sprite: 'enemy_merchant', hp: 42, kind: 'normal',
       intro: '값을 깎으려는 손님. 잔을 탁 내려놓는다.',
       moves: [{ k: 'atk', v: 7, label: '값 후려치기' }, { k: 'debuff', d: 'vuln', n: 1, v: 3, label: '험담' }, { k: 'atk', v: 9, label: '주판 강타' }]
     },
@@ -1245,19 +1245,19 @@ window.CD = window.CD || {};
       moves: [{ k: 'poison', v: 4, label: '초록 안개' }, { k: 'atk', v: 8, label: '차가운 손' }, { k: 'multi', v: 5, hits: 2, label: '이중 손길' }]
     },
     {
-      id: 'colossus', name: '황동의 거인', sprite: 'boss_colossus', hp: 106, kind: 'boss', act: 1,
+      id: 'colossus', name: '황동의 거인', sprite: 'boss_colossus', hp: 96, kind: 'boss', act: 1,
       intro: '뜨거운 증기를 내뿜으며 황동 거인이 일어선다.',
-      moves: [{ k: 'atk', v: 15, label: '증기 분출' }, { k: 'blk', v: 14, label: '황동 장갑' }, { k: 'multi', v: 8, hits: 2, label: '연타' }, { k: 'buff', v: 3, label: '과열' }]
+      moves: [{ k: 'atk', v: 12, label: '증기 분출' }, { k: 'blk', v: 14, label: '황동 장갑' }, { k: 'multi', v: 6, hits: 2, label: '연타' }, { k: 'buff', v: 3, label: '과열' }]
     },
     {
-      id: 'witch', name: '촛농 마녀', sprite: 'boss_witch', hp: 128, kind: 'boss', act: 2,
+      id: 'witch', name: '촛농 마녀', sprite: 'boss_witch', hp: 118, kind: 'boss', act: 2,
       intro: '몸에서 수십 개의 초가 타오르는 손님이 미소 짓는다.',
-      moves: [{ k: 'debuff', d: 'burn', n: 3, v: 4, label: '촛농 세례' }, { k: 'atk', v: 17, label: '국자 후려치기' }, { k: 'heal', v: 12, label: '밀랍 봉합' }, { k: 'multi', v: 7, hits: 3, label: '촛불 연쇄' }]
+      moves: [{ k: 'debuff', d: 'burn', n: 3, v: 4, label: '촛농 세례' }, { k: 'atk', v: 14, label: '국자 후려치기' }, { k: 'heal', v: 12, label: '밀랍 봉합' }, { k: 'multi', v: 7, hits: 3, label: '촛불 연쇄' }]
     },
     {
-      id: 'dawn', name: '여명의 조주사', sprite: 'boss_dawn', hp: 146, kind: 'boss', act: 3,
+      id: 'dawn', name: '여명의 조주사', sprite: 'boss_dawn', hp: 136, kind: 'boss', act: 3,
       intro: '황금빛 술병을 든 마지막 손님. 새벽이 온다.',
-      moves: [{ k: 'atk', v: 19, label: '여명의 일격' }, { k: 'buff', v: 4, label: '빛의 예열' }, { k: 'heal', v: 14, label: '황금 되돌림' }, { k: 'multi', v: 6, hits: 4, label: '빛의 연쇄' }]
+      moves: [{ k: 'atk', v: 16, label: '여명의 일격' }, { k: 'buff', v: 4, label: '빛의 예열' }, { k: 'heal', v: 14, label: '황금 되돌림' }, { k: 'multi', v: 6, hits: 4, label: '빛의 연쇄' }]
     },
     {
       id: 'merchant2', name: '큰손 상인', sprite: 'enemy_merchant', hp: 88, kind: 'normal',
@@ -1500,7 +1500,7 @@ window.CD = window.CD || {};
       enemy: {
         id: base.id, name: base.name, sprite: base.sprite, kind: base.kind, intro: base.intro,
         hp: hp, maxHp: hp, blk: 0, poison: 0, vuln: 0, weak: 0, str: 0, moveIdx: 0, intent: null,
-        dmgAdd: Math.round(floor * 0.45 + (asc >= 3 ? 2 : 0))
+        dmgAdd: Math.round(floor * 0.32 + (asc >= 3 ? 2 : 0))
       },
       dice: [1, 2, 3, 4, 5], hold: [false, false, false, false, false],
       rollsLeft: 0, rollsMax: 2,
@@ -1913,7 +1913,7 @@ window.CD = window.CD || {};
     b.over = true; b.phase = 'win';
     var gold = 6 + Math.floor(r.floor * 1.5) + (b.boss ? 12 : 0) + (E.hasRelic('guest_ledger') ? 4 : 0);
     r.gold += gold;
-    var heal = b.boss ? 0 : Math.round(r.maxHp * 0.12);
+    var heal = b.boss ? Math.round(r.maxHp * 0.2) : Math.round(r.maxHp * 0.12);
     r.hp = Math.min(r.maxHp, r.hp + heal);
     b.healOnWin = heal;
     if (!b.damagedThisBattle) E.unlockAch('flawless');
