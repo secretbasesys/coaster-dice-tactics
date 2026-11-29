@@ -1469,6 +1469,8 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 .cell .c-token { border-radius: 3px; }
 .relicDot { border-radius: 4px; }
 .rw-ic { width: 2.1rem; height: 2.1rem; image-rendering: pixelated; border-radius: 4px; background: rgba(255,255,255,.06); }
+/* 전투 중 토스트는 HUD 아래로 내려 상태 표시를 가리지 않게 */
+.battle .toasts { top: 3.1rem; }
 
 </style>
 </head>
@@ -1692,7 +1694,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '4.4.0';
+CD.VERSION = '4.5.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
