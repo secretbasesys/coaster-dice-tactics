@@ -1414,7 +1414,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '3.1.0';
+CD.VERSION = '3.2.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -1579,7 +1579,12 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     { id: 'nightowl', name: '밤올빼미', tone: 'blue', rar: 2, cond: 'allHigh', fx: { blk: { v: 12, adj: 2, up: 2 }, thorn: { v: 2 } }, flavor: '높이 뜬 눈만이 날개를 편다.' },
     { id: 'starfall', name: '별똥별', tone: 'blue', rar: 3, cond: 'sum1719', fx: { dmg: { v: 19, adj: 2, up: 3 }, reroll: { v: 1 } }, flavor: '한여름의 합이 하늘을 가른다.' },
     { id: 'emberhigh', name: '잉걸불 하이', tone: 'red', rar: 3, cond: 'sum1719', fx: { dmg: { v: 22, adj: 3, up: 3 }, str: { v: 1 } }, flavor: '불씨는 높은 눈에서 더 잘 탄다.' },
-    { id: 'glassbell', name: '유리 종', tone: 'gold', rar: 4, cond: 'allHigh', fx: { dmg: { v: 28, adj: 3, up: 4 }, burst: { v: 6 } }, flavor: '다섯 개가 모두 높으면 종이 울린다.' }
+    { id: 'glassbell', name: '유리 종', tone: 'gold', rar: 4, cond: 'allHigh', fx: { dmg: { v: 28, adj: 3, up: 4 }, burst: { v: 6 } }, flavor: '다섯 개가 모두 높으면 종이 울린다.' },
+    /* --- 클래스 시그니처 (해당 조주사로 시작할 때 덱에 포함) --- */
+    { id: 'brassmark', name: '황동 눈금', tone: 'green', rar: 3, cond: 'twoPair', sig: 'brass', fx: { blk: { v: 10, adj: 3, up: 2 }, dmg: { v: 8, adj: 1 } }, flavor: '정확히 두 번, 눈금을 맞춘다.' },
+    { id: 'rubyheart', name: '루비 심장', tone: 'red', rar: 3, cond: 'triple', sig: 'ruby', fx: { dmg: { v: 16, adj: 2, up: 3 }, vuln: { v: 2 } }, flavor: '세 번 뛰면 피가 끓는다.' },
+    { id: 'emeraldvine', name: '에메랄드 덩굴', tone: 'green', rar: 3, cond: 'pair', sig: 'emerald', fx: { heal: { v: 6, up: 1 }, poison: { v: 4 } }, flavor: '한 쌍이면 충분히 자라난다.' },
+    { id: 'sapphireorbit', name: '사파이어 궤도', tone: 'blue', rar: 3, cond: 'smallStraight', sig: 'sapphire', fx: { dmg: { v: 12, adj: 2 }, reroll: { v: 1 }, gold: { v: 3 } }, flavor: '네 걸음이면 한 바퀴를 돈다.' }
   ];
 
   CD.coasterById = {};
@@ -1906,7 +1911,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     { id: 'anomaly', name: '이변을 견디다', desc: '이변이 걸린 밤에서 빙고를 터뜨린다' },
     { id: 'title', name: '이름을 얻다', desc: '도감 칭호를 처음 얻는다' },
     { id: 'codex50', name: '절반의 선반', desc: '도감을 50% 채운다' },
-    { id: 'allanom', name: '모든 밤을 견디다', desc: '밤의 이변 7종을 모두 겪는다' }
+    { id: 'allanom', name: '모든 밤을 견디다', desc: '밤의 이변 7종을 모두 겪는다' },
+    { id: 'sig4', name: '네 가지 잔', desc: '네 조주사로 각각 4층을 넘는다' }
   ];
 
   /* ---------- 밤의 이변 (끝없는 밤 8층 주기) ---------- */
@@ -2073,7 +2079,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
   /* ---------- 덱 구성 ---------- */
   function buildDeck(cls) {
     var byTone = { green: [], blue: [], red: [], gold: [] };
-    CD.COASTERS.forEach(function (c) { byTone[c.tone].push(c); });
+    CD.COASTERS.forEach(function (c) { if (c.sig) return; byTone[c.tone].push(c); });
     var bias = cls.bias, tones = [];
     for (var t in bias) for (var i = 0; i < bias[t]; i++) tones.push(t);
     var deck = [], guard = 0;
@@ -2088,6 +2094,9 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     }
     var greens = deck.filter(function (id) { return CD.coasterById[id].tone === 'green'; }).length;
     if (greens < 4) deck[0] = deck[1] = deck[2] = deck[3] = 'lime';
+    // 클래스 시그니처 코스터 한 장
+    var sig = CD.COASTERS.filter(function (c) { return c.sig === cls.id; })[0];
+    if (sig) deck[deck.length - 1] = sig.id;
     return deck;
   }
 
@@ -2992,6 +3001,11 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     // 클래스 해금
     var m = E.state.meta;
     if (r.floor >= 4) m.unlocked.ruby = true;
+    if (r.floor >= 4) {
+      if (!m.clsFloor) m.clsFloor = {};
+      m.clsFloor[r.cls] = Math.max(m.clsFloor[r.cls] || 0, r.floor);
+      if (['brass', 'ruby', 'emerald', 'sapphire'].every(function (c) { return (m.clsFloor[c] || 0) >= 4; })) E.unlockAch('sig4');
+    }
     if (r.floor >= 6) m.unlocked.emerald = true;
     if (r.floor >= 9) m.unlocked.sapphire = true;
     m.ascMax = Math.max(m.ascMax, Math.min(6, r.floor >= 12 ? 5 : r.floor >= 9 ? 4 : r.floor >= 6 ? 3 : r.floor >= 4 ? 2 : 1));
@@ -3038,6 +3052,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     r.deck.forEach(function (id) { owned[id] = (owned[id] || 0) + 1; });
     var pool = CD.COASTERS.filter(function (c) {
       if (exclude && exclude.indexOf(c.id) >= 0) return false;
+      if (c.sig) return false;
       return true;
     });
     var weighted = [];
@@ -4038,6 +4053,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     var en = FX.centerOf($('enemyImg'));
     A.play('act', c.tone);
     FX.ring(pos.x, pos.y, CD.TONES[c.tone].color, 90);
+    FX.text(pos.x, pos.y - 30, c.name, { color: CD.TONES[c.tone].color, size: 15, life: .85 });
     FX.burst(pos.x, pos.y, { count: 16, color: CD.TONES[c.tone].color, power: 1 });
     if (out.dmg) {
       setTimeout(function () {
@@ -4764,6 +4780,29 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
     };
   }
 
+  function showDeck() {
+    var r = E.state.run;
+    if (!r) return;
+    var uniq = {}, order = [];
+    r.deck.forEach(function (id) { if (!uniq[id]) { uniq[id] = 0; order.push(id); } uniq[id]++; });
+    order.sort(function (a, b) {
+      var ta = ['green', 'blue', 'red', 'gold'].indexOf(CD.coasterById[a].tone);
+      var tb = ['green', 'blue', 'red', 'gold'].indexOf(CD.coasterById[b].tone);
+      return ta - tb || CD.coasterById[a].rar - CD.coasterById[b].rar;
+    });
+    var html = '<p class="modal-note" style="margin:0 0 .5rem">덱 ' + r.deck.length + '장 · 코스터 ' + order.length + '종. 조건을 채운 코스터만 발동할 수 있습니다.</p><div class="codex-grid">';
+    order.forEach(function (id) {
+      var c = CD.coasterById[id], lv = E.lvlOf(id), tone = CD.TONES[c.tone];
+      html += '<div class="cx" style="border-color:' + tone.color + '55">' +
+        '<p class="cx-name" style="color:' + tone.color + '">' + c.name +
+        (uniq[id] > 1 ? ' <span class="cx-tag">×' + uniq[id] + '</span>' : '') + '</p>' +
+        '<p class="cx-sub">' + CD.CONDS[c.cond].short + ' · Lv.' + lv + (c.sig ? ' · 시그니처' : '') + '</p>' +
+        '<p class="cx-desc">' + fxSummary(c) + '</p></div>';
+    });
+    html += '</div>';
+    openModal('내 덱', html);
+  }
+
   function showPause() {
     var r = E.state.run;
     var cn = r && E.chalOf(r.challenge);
@@ -4771,11 +4810,13 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
       '<div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.2rem">' +
       '<button class="btn ghost" id="pmHelp">도움말</button>' +
       '<button class="btn ghost" id="pmRelic">유물 보기</button>' +
+      '<button class="btn ghost" id="pmDeck">덱 보기</button>' +
       '<button class="btn ghost" id="pmRetire">여정 포기</button>' +
       '<button class="btn ghost" id="pmClose">돌아가기</button></div>';
     openModal('잠시 멈춤', html);
     $('pmHelp').onclick = showHelp;
     $('pmRelic').onclick = showRelics;
+    $('pmDeck').onclick = showDeck;
     $('pmClose').onclick = UI.closeModal;
     $('pmRetire').onclick = function () {
       if (!confirm('이번 여정을 포기하고 기록을 남길까요?')) return;
