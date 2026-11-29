@@ -1702,7 +1702,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.0.0';
+CD.VERSION = '5.1.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2226,7 +2226,9 @@ CD.PNG_ASSETS = [];
     { id: 'stealwin', name: '빈손의 승리', desc: '주사위를 두 번 빼앗기고 주사위 도둑을 꺾는다' },
     { id: 'mirrorwin', name: '유리 너머', desc: '되돌림 20 이상을 받고 유리 정령을 꺾는다' },
     { id: 'firstabyss', name: '심연의 입구', desc: '끝없는 심연에 처음 들어선다' },
-    { id: 'deep10', name: '깊은 잠', desc: '심연 10층(22층)을 넘는다' }
+    { id: 'deep10', name: '깊은 잠', desc: '심연 10층(22층)을 넘는다' },
+    { id: 'awaken1', name: '첫 각성', desc: '룬 하나를 각성시킨다' },
+    { id: 'awaken3', name: '각성의 방', desc: '한 판에서 각성 룬 3개를 만든다' }
   ];
 
   /* ---------- 심연의 변칙 (8층 주기) ---------- */
@@ -2498,7 +2500,13 @@ CD.PNG_ASSETS = [];
     var r = E.state.run;
     r.levels[id] = Math.min(3, E.lvlOf(id) + 1);
     if (E.hasRelic('rune_book')) r.gold += 5;
-    if (r.levels[id] >= 3) E.unlockAch('maxlevel');
+    if (r.levels[id] >= 3) {
+      E.unlockAch('maxlevel');
+      E.unlockAch('awaken1');
+      if (!r.awakened) r.awakened = [];
+      if (r.awakened.indexOf(id) < 0) r.awakened.push(id);
+      if (r.awakened.length >= 3) E.unlockAch('awaken3');
+    }
     E.noteCodex('coasters', id);
     E.saveRun();
   };
@@ -4454,6 +4462,10 @@ CD.PNG_ASSETS = [];
     var en = FX.centerOf($('enemyImg'));
     A.play('act', c.tone);
     FX.ring(pos.x, pos.y, CD.TONES[c.tone].color, 90);
+    if (E.lvlOf(c.id) >= 3) {
+      FX.burst(pos.x, pos.y, { count: 14, color: '#ffe08a', power: 1.1 });
+      FX.text(pos.x, pos.y - 22, '각성!', { color: '#ffe08a', size: 15, life: .8 });
+    }
     FX.burst(pos.x, pos.y, { count: 16, color: CD.TONES[c.tone].color, power: 1 });
     if (out.dmg) {
       setTimeout(function () {
