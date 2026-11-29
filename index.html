@@ -1205,6 +1205,15 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 .dk-tag.tone i { width: .42rem; height: .42rem; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px currentColor; }
 .intent .ieff { font-style: normal; font-size: .82em; color: #9fd8ff; opacity: .95; margin-left: .1rem; font-weight: 800; }
 
+/* 움직임 최소화 설정을 존중한다 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1420,7 +1429,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '3.7.0';
+CD.VERSION = '3.8.0';
 CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
 (function (CD) {
   'use strict';
@@ -3655,7 +3664,7 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
   function renderTitle() {
     var m = E.state.meta;
     var title = E.titleOf();
-    $('titleRecord').textContent = '최고 ' + (m.bestFloor || 0) + '층' + (m.endlessBest ? ' · 끝없는 밤 ' + m.endlessBest + '층' : '') + ' · 클리어 ' + (m.wins || 0) + '회 · 도전 ' + (m.runs || 0) + '회' +
+    $('titleRecord').textContent = '최고 ' + (m.bestFloor || 0) + '층' + (m.endlessBest ? ' · 끝없는 밤 ' + m.endlessBest + '층' : '') + ' · 클리어 ' + (m.wins || 0) + '회 · 여정 ' + (m.runs || 0) + '회' +
       (title ? ' · ' + title.ic + ' ' + title.name : '');
     var hasRun = !!E.loadRun();
     $('btn-continue').hidden = !hasRun;
@@ -4939,7 +4948,8 @@ CD.PNG_ASSETS = ['enemy_taxman', 'enemy_mirror', 'boss_hourglass'];
   var COACH = [
     { h: '주사위를 굴린다', p: '주사위 5개를 굴려 조합을 맞춥니다. 손가락으로 눌러 잠그면(홀드) 다음 굴림에서 바뀌지 않습니다. 리롤은 최대 3회.' },
     { h: '금빛 코스터를 터뜨린다', p: ' 현재 주사위로 조건을 채운 코스터가 금빛으로 빛납니다. 눌러서 예상 피해와 인접 보너스를 확인하고 발동하세요. 한 턴에 1개.' },
-    { h: '한 줄을 완성한다', p: '토큰 4개를 한 줄로 채우면 그 줄이 연쇄 폭발하며 새 코스터로 교체됩니다. 이게 피냐 콜라다이스!' }
+    { h: '한 줄을 완성한다', p: '토큰 4개를 한 줄로 채우면 그 줄이 연쇄 폭발하며 새 코스터로 교체됩니다. 이게 피냐 콜라다이스!' },
+    { h: '숫자 배지를 읽는다', p: '코스터 칸 아래 +숫자는 8방향으로 인접한 내 토큰 1개당 붙는 보너스입니다. 옆 칸에 먼저 놓아 두면 다음 발동이 강해집니다.' }
   ];
   var coachIdx = 0;
   function showCoach() {
