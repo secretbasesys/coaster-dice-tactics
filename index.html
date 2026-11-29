@@ -1485,6 +1485,13 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 }
 .cell.used .c-sig { opacity: .35; }
 .cell .c-sig { display: none; }
+/* 남은 갈색 표면을 남색으로 마감 */
+.gim { background: rgba(30, 40, 70, .92); border-color: var(--line2); }
+.buff { background: rgba(30, 40, 70, .92); border-color: var(--line2); }
+.intent { background: rgba(58, 22, 34, .95); border-color: #a83b52; }
+.switch { background: #2a3a63; border-color: var(--line2); }
+.jstep { background: #1e2a4a; border-color: #3a4f86; }
+.jstep.done { background: #2c3f6c; }
 
 </style>
 </head>
@@ -1709,7 +1716,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.2.1';
+CD.VERSION = '5.3.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
