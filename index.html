@@ -261,7 +261,7 @@ b, strong { font-weight: 800; }
   background: linear-gradient(90deg, rgba(28, 17, 11, .95) 0%, rgba(28, 17, 11, .80) 42%, rgba(28, 17, 11, .25) 68%, transparent 88%);
 }
 .enemyBox {
-  position: absolute; right: -1%; bottom: -3%; top: 6%;
+  position: absolute; right: -1%; bottom: 0; top: 9%;
   display: flex; align-items: flex-end; justify-content: flex-end;
   pointer-events: none; z-index: 1;
 }
@@ -723,7 +723,7 @@ b, strong { font-weight: 800; }
 }
 
 /* 토스트 */
-.toasts { position: absolute; left: 0; right: 0; top: 3.05rem; z-index: 100; display: flex; flex-direction: column; align-items: center; gap: .3rem; pointer-events: none; }
+.toasts { position: absolute; left: 0; right: 0; top: .4rem; z-index: 100; display: flex; flex-direction: column; align-items: center; gap: .3rem; pointer-events: none; }
 .toast {
   background: linear-gradient(180deg, rgba(60, 40, 22, .96), rgba(32, 20, 12, .96));
   border: 1px solid var(--brass3); border-radius: 999px; padding: .3rem .72rem;
@@ -739,6 +739,11 @@ b, strong { font-weight: 800; }
 @media (max-height: 700px) {
   .legend { display: none; }
   .tickbar { height: 1.15rem; font-size: .56rem; }
+  .intro { display: none; }
+  .gim { font-size: .49rem; padding: .02rem .28rem; }
+  .buffRow { min-height: .74rem; }
+  .stage { padding: .3rem .5rem; }
+  .bt { gap: .3rem; }
 }
 @media (max-height: 720px) {
   .stage { height: auto; }
@@ -794,6 +799,7 @@ b, strong { font-weight: 800; }
   .die { width: 3.1rem; height: 3.1rem; }
   .rollBtn { height: 3.4rem; width: 4.4rem; }
   .btn.end { font-size: .82rem; padding: .55rem 1.2rem; }
+  .sheet-grab { display: none; }
   .sheet { left: 0; top: 0; bottom: auto; right: auto; width: 26rem; border-radius: 14px; border: 1px solid var(--brass3); animation: fadeIn .16s ease-out; box-shadow: 0 18px 48px rgba(0, 0, 0, .7); }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal { align-items: center; }
@@ -813,6 +819,73 @@ b, strong { font-weight: 800; }
   .t-bg { background-position: 62% 50%; }
   .t-title { font-size: 4.4rem; }
 }
+
+/* ---------------- 손님 기믹 (v2.4) ---------------- */
+.gimRow { display: flex; gap: .18rem; flex-wrap: wrap; min-height: .82rem; overflow: hidden; }
+.gim {
+  -webkit-appearance: none; appearance: none;
+  font-family: var(--sans); font-size: .52rem; font-weight: 700; letter-spacing: .01em;
+  display: inline-flex; align-items: center; gap: .16rem;
+  padding: .04rem .32rem; border-radius: 999px; border: 1px solid var(--line2);
+  background: rgba(26, 16, 11, .9); color: var(--ink2); cursor: pointer; white-space: nowrap;
+}
+.gim i { font-style: normal; font-size: .58rem; opacity: .9; }
+.gim:hover { border-color: var(--brass3); color: #ffe6b8; }
+.gim.def { border-color: #46618a; color: #cfe3ff; }
+.gim.heal { border-color: #3d7a5c; color: #9fe8c4; }
+.gim.gold { border-color: #8a6a25; color: #ffdd9a; }
+.gim.bad { border-color: #7a3a2c; color: #ffb49c; }
+.gim.seal { border-color: #4a5f96; color: #cdd8ff; background: rgba(34, 44, 78, .55); }
+.gim.curse { border-color: #6f4585; color: #e3c4ff; background: rgba(52, 26, 62, .5); }
+.gim.rage { border-color: #8a3a2c; color: #ffc9a8; }
+.gim.rage.on { background: linear-gradient(180deg, #7a2a1c, #46150d); color: #ffdcc6; border-color: #e5604f; animation: ragePulse 1.2s ease-in-out infinite; }
+@keyframes ragePulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(229, 96, 79, 0); }
+  50% { box-shadow: 0 0 12px rgba(229, 96, 79, .8); }
+}
+.intent.curse { border-color: #6f4585; color: #e3c4ff; }
+.intent.curse .intent-k { color: #a97ac2; }
+.enemyImg.raged { filter: drop-shadow(0 0 20px rgba(255, 84, 40, .8)) brightness(1.16) saturate(1.18); }
+.logPanel .lrow.rage { color: #ff8a5c; font-weight: 800; }
+
+.cell.cursed { border-color: #5d3972; }
+.cell.cursed::before { border-color: #a86fd0; opacity: .5; }
+.cell .c-curse {
+  position: absolute; inset: 0; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .04rem;
+  background: radial-gradient(circle at 50% 45%, rgba(74, 32, 100, .82), rgba(16, 7, 22, .94));
+  color: #e2bcff; pointer-events: none;
+}
+.cell .c-curse b { font-size: clamp(11px, 16cqw, 20px); line-height: 1; text-shadow: 0 0 10px rgba(168, 111, 208, .8); }
+.cell .c-curse span { font-size: clamp(6px, 8.6cqw, 10px); letter-spacing: .12em; font-weight: 800; opacity: .85; }
+.cell.cursed .c-cond, .cell.cursed .c-name, .cell.cursed .c-pow { opacity: .12; }
+
+.die.hexed { filter: grayscale(.5) brightness(.86); }
+.die.hexed::before {
+  content: '❄'; position: absolute; right: -.1rem; top: -.42rem; z-index: 3;
+  font-size: .6rem; color: #cfe0ff; text-shadow: 0 0 8px #5a7fe0, 0 1px 2px #000;
+}
+.sealNote {
+  font-size: .58rem; color: #cdd8ff; border: 1px solid #3d4f80;
+  border-radius: 999px; padding: .02rem .32rem; background: rgba(30, 38, 66, .7);
+}
+.sealNote[hidden] { display: none; }
+
+.guest-card { display: flex; gap: .6rem; align-items: center; margin: .2rem 0 .5rem; }
+.guest-face {
+  width: 4.4rem; height: 4.4rem; object-fit: contain; flex: 0 0 auto;
+  background: radial-gradient(circle at 50% 40%, rgba(90, 60, 35, .5), rgba(0, 0, 0, .4));
+  border-radius: 10px; border: 1px solid var(--line2);
+}
+.guest-kind { font-size: .6rem; color: var(--muted); margin: 0 0 .15rem; letter-spacing: .08em; }
+.guest-intro { font-size: .74rem; color: var(--ink2); margin: 0; font-style: italic; line-height: 1.4; }
+ul.dash { list-style: none; padding: 0; margin: .2rem 0 .4rem; }
+ul.dash li { font-size: .74rem; color: #f0d9b6; padding-left: .7rem; position: relative; line-height: 1.55; }
+ul.dash li::before { content: '·'; position: absolute; left: .18rem; color: var(--brass); font-weight: 900; }
+table.mv { width: 100%; border-collapse: collapse; margin: .15rem 0 .35rem; }
+table.mv td { font-size: .7rem; color: var(--ink2); padding: .18rem .1rem; border-bottom: 1px solid rgba(74, 49, 35, .4); }
+table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; white-space: nowrap; }
+.modal-note { font-size: .62rem !important; color: var(--muted) !important; margin-top: .7rem !important; line-height: 1.5 !important; }
 
 </style>
 </head>
@@ -898,6 +971,7 @@ b, strong { font-weight: 800; }
           </div>
           <div class="eHpBar"><i id="eHpFill"></i><span id="eHpTxt">46 / 46</span></div>
           <div class="buffRow"><div class="eBuffs" id="eBuffs"></div><div class="pBuffs" id="pBuffs"></div></div>
+          <div class="gimRow" id="gimRow"></div>
           <div class="intro" id="intro"></div>
           <div class="logPanel" id="logPanel"></div>
         </div>
@@ -927,6 +1001,7 @@ b, strong { font-weight: 800; }
             <span>합계 <b id="sumTxt">15</b></span>
             <span class="dot">·</span>
             <span>발동 <b id="actTxt2">1/1</b></span>
+            <span class="sealNote" id="sealNote" hidden></span>
           </div>
           <button class="btn end" id="btnEnd">턴 종료</button>
         </div>
@@ -1015,6 +1090,7 @@ b, strong { font-weight: 800; }
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
+CD.VERSION = '2.4.0';
 (function (CD) {
   'use strict';
 
@@ -1217,66 +1293,87 @@ window.CD = window.CD || {};
   CD.RELICS.forEach(function (r) { CD.relicById[r.id] = r; });
 
   /* ---------- 손님(적) ---------- */
-  /* moves: k=atk|blk|heal|buff|seal|poison|atkvuln ... v=수치, debuff=플레이어 디버프 */
+  /* moves: k=atk|blk|heal|buff|seal|poison|atkvuln|break|curse ... v=수치, debuff=플레이어 디버프
+     passive: armor(받는 피해 감소) / regen(턴 회복) / tax(금화 강탈) / thorns(반사)
+              curse(저주 칸 수) / sealFace(봉인된 눈)
+     rage: at(체력 비율) 도달 시 격노 — dmg(공격력 증가) + moves2 로 패턴 전환 */
   CD.ENEMIES = [
     {
       id: 'merchant', name: '까칠한 상인', sprite: 'enemy_merchant', hp: 42, kind: 'normal',
       intro: '값을 깎으려는 손님. 잔을 탁 내려놓는다.',
+      passive: { name: '흥정', icon: '⚖', desc: '내 턴이 시작될 때마다 금화 1을 뜯어갑니다.', tax: 1 },
       moves: [{ k: 'atk', v: 7, label: '값 후려치기' }, { k: 'debuff', d: 'vuln', n: 1, v: 3, label: '험담' }, { k: 'atk', v: 9, label: '주판 강타' }]
     },
     {
       id: 'golem', name: '얼음 골렘', sprite: 'enemy_golem', hp: 62, kind: 'normal',
       intro: '얼음 조각이 모여 손님 자리에 앉는다.',
+      passive: { name: '빙결', icon: '❄', desc: '6의 눈이 봉인되어 굴릴 때마다 1로 변조됩니다.', sealFace: 6 },
       moves: [{ k: 'blk', v: 9, label: '얼음 벽' }, { k: 'atk', v: 13, label: '빙괴 강타' }, { k: 'atk', v: 6, label: '서리 숨결', d: 'seal', n: 1 }]
     },
     {
       id: 'imp', name: '밀주 도깨비', sprite: 'enemy_imp', hp: 52, kind: 'normal',
       intro: '구리 항아리에서 흠뻑 젖은 도깨비가 기어 나온다.',
+      passive: { name: '약탈', icon: '✋', desc: '내 턴마다 금화 2를 훔칩니다. 훔칠 금화가 없으면 3의 피해를 줍니다.', tax: 2 },
       moves: [{ k: 'atk', v: 6, label: '밀주 세례', d: 'weak', n: 2 }, { k: 'atk', v: 10, label: '훔친 잔' }, { k: 'gold', v: 3, label: '금화 훔치기' }]
     },
     {
       id: 'monk', name: '재의 수도승', sprite: 'enemy_monk', hp: 74, kind: 'normal',
       intro: '재를 뒤집어쓴 손님이 향로를 흔든다.',
+      passive: { name: '재의 기도', icon: '✚', desc: '손님의 턴이 시작될 때마다 체력을 3 회복합니다.', regen: 3 },
       moves: [{ k: 'heal', v: 9, label: '재의 기도' }, { k: 'atk', v: 11, label: '향로 휘두르기' }, { k: 'debuff', d: 'burn', n: 2, v: 3, label: '불씨 뿌리기' }]
     },
     {
       id: 'wraith', name: '압생트 망령', sprite: 'enemy_wraith', hp: 66, kind: 'normal',
       intro: '초록 안개가 잔을 넘어 자리를 잡는다.',
+      passive: { name: '초록 안개', icon: '☾', desc: '코스터 한 칸에 저주가 내려 발동할 수 없습니다. 손님의 턴마다 저주가 다른 칸으로 옮겨갑니다.', curse: 1 },
       moves: [{ k: 'poison', v: 4, label: '초록 안개' }, { k: 'atk', v: 8, label: '차가운 손' }, { k: 'multi', v: 5, hits: 2, label: '이중 손길' }]
     },
     {
       id: 'colossus', name: '황동의 거인', sprite: 'boss_colossus', hp: 96, kind: 'boss', act: 1,
       intro: '뜨거운 증기를 내뿜으며 황동 거인이 일어선다.',
-      moves: [{ k: 'atk', v: 12, label: '증기 분출' }, { k: 'blk', v: 14, label: '황동 장갑' }, { k: 'multi', v: 6, hits: 2, label: '연타' }, { k: 'buff', v: 3, label: '과열' }]
+      passive: { name: '황동 장갑판', icon: '⛨', desc: '받는 모든 피해가 3 감소합니다.', armor: 3 },
+      rage: { at: 0.5, dmg: 5, dmgAdd: 2, text: '과열', desc: '체력이 절반이 되면 과열 — 공격 피해 +5, 연타가 3회로 늘어납니다.' },
+      moves: [{ k: 'atk', v: 12, label: '증기 분출' }, { k: 'blk', v: 14, label: '황동 장갑' }, { k: 'multi', v: 6, hits: 2, label: '연타' }, { k: 'buff', v: 3, label: '과열' }],
+      moves2: [{ k: 'multi', v: 7, hits: 3, label: '증기 연타' }, { k: 'atk', v: 18, label: '과열 분출' }, { k: 'break', v: 1, label: '증기 세례' }]
     },
     {
       id: 'witch', name: '촛농 마녀', sprite: 'boss_witch', hp: 118, kind: 'boss', act: 2,
       intro: '몸에서 수십 개의 초가 타오르는 손님이 미소 짓는다.',
-      moves: [{ k: 'debuff', d: 'burn', n: 3, v: 4, label: '촛농 세례' }, { k: 'atk', v: 14, label: '국자 후려치기' }, { k: 'heal', v: 12, label: '밀랍 봉합' }, { k: 'multi', v: 7, hits: 3, label: '촛불 연쇄' }]
+      passive: { name: '밀랍 봉인', icon: '☾', desc: '코스터 두 칸이 저주에 잠깁니다. 손님의 턴마다 저주가 옮겨갑니다.', curse: 2 },
+      rage: { at: 0.45, dmg: 4, dmgAdd: 2, text: '촛불 폭주', desc: '체력이 45% 이하가 되면 촛불이 폭주 — 공격 피해 +4, 내 토큰을 태웁니다.' },
+      moves: [{ k: 'debuff', d: 'burn', n: 3, v: 4, label: '촛농 세례' }, { k: 'atk', v: 14, label: '국자 후려치기' }, { k: 'heal', v: 12, label: '밀랍 봉합' }, { k: 'multi', v: 7, hits: 3, label: '촛불 연쇄' }],
+      moves2: [{ k: 'break', v: 2, label: '촛불 삼키기' }, { k: 'multi', v: 7, hits: 4, label: '불꽃 연쇄' }, { k: 'debuff', d: 'burn', n: 4, v: 5, label: '촛농 폭우' }]
     },
     {
       id: 'dawn', name: '여명의 조주사', sprite: 'boss_dawn', hp: 136, kind: 'boss', act: 3,
       intro: '황금빛 술병을 든 마지막 손님. 새벽이 온다.',
-      moves: [{ k: 'atk', v: 16, label: '여명의 일격' }, { k: 'buff', v: 4, label: '빛의 예열' }, { k: 'heal', v: 14, label: '황금 되돌림' }, { k: 'multi', v: 6, hits: 4, label: '빛의 연쇄' }]
+      passive: { name: '여명의 눈', icon: '❄', desc: '6의 눈이 봉인되어 굴릴 때마다 1로 변조됩니다.', sealFace: 6 },
+      rage: { at: 0.4, dmg: 6, dmgAdd: 3, text: '일출', desc: '체력이 40% 이하가 되면 일출 — 공격 피해 +6, 내 토큰을 태우고 눈을 봉인합니다.' },
+      moves: [{ k: 'atk', v: 16, label: '여명의 일격' }, { k: 'buff', v: 4, label: '빛의 예열' }, { k: 'heal', v: 14, label: '황금 되돌림' }, { k: 'multi', v: 6, hits: 4, label: '빛의 연쇄' }],
+      moves2: [{ k: 'break', v: 2, label: '빛의 수확' }, { k: 'multi', v: 8, hits: 3, label: '새벽 연쇄' }, { k: 'debuff', d: 'vuln', n: 2, v: 6, label: '눈부심' }]
     },
     {
       id: 'merchant2', name: '큰손 상인', sprite: 'enemy_merchant', hp: 88, kind: 'normal',
       intro: '금니를 드러내는 큰손. 주머니가 두둑하다.',
+      passive: { name: '금고', icon: '⛨', desc: '받는 모든 피해가 2 감소합니다.', armor: 2 },
       moves: [{ k: 'atk', v: 12, label: '수표 찢기' }, { k: 'blk', v: 12, label: '금고 잠금' }, { k: 'atk', v: 8, label: '계산서', d: 'vuln', n: 2 }]
     },
     {
       id: 'wraith2', name: '심야의 망령', sprite: 'enemy_wraith', hp: 96, kind: 'normal',
       intro: '자정을 넘긴 안개가 짙어진다.',
+      passive: { name: '심야의 장막', icon: '☾', desc: '2의 눈이 봉인되고, 코스터 한 칸에 저주가 내립니다.', sealFace: 2, curse: 1 },
       moves: [{ k: 'poison', v: 6, label: '심야 안개' }, { k: 'multi', v: 7, hits: 2, label: '그림자 손' }, { k: 'debuff', d: 'seal', n: 2, v: 4, label: '숨죽이기' }]
     },
     {
       id: 'drunkard', name: '주정뱅이', sprite: 'enemy_imp', hp: 82, kind: 'normal',
       intro: '빈 잔을 들고 비틀거리며 다가온다.',
+      passive: { name: '휘청이는 몸', icon: '✖', desc: '내가 피해를 줄 때마다 2의 피해를 돌려받습니다.', thorns: 2 },
       moves: [{ k: 'atk', v: 13, label: '휘청이는 주먹' }, { k: 'buff', v: 3, label: '취기' }, { k: 'multi', v: 6, hits: 3, label: '연속 잔부딪기' }]
     },
     {
       id: 'golem2', name: '서리 성배', sprite: 'enemy_golem', hp: 104, kind: 'normal',
       intro: '얼음으로 빚은 성배가 손님 자리에 놓인다.',
+      passive: { name: '서리 갑주', icon: '❄', desc: '받는 피해가 4 감소하고 5의 눈이 봉인됩니다.', armor: 4, sealFace: 5 },
       moves: [{ k: 'blk', v: 14, label: '빙결' }, { k: 'atk', v: 15, label: '성배 강타' }, { k: 'poison', v: 5, label: '서리 독' }]
     }
   ];
@@ -1463,6 +1560,21 @@ window.CD = window.CD || {};
     if (!r) return null;
     r._rng = mulberry32(r._rngSeed || 12345);
     E.state.run = r;
+    E.migrateRun(r);
+    return r;
+  };
+  /* 이전 버전 저장본에 새 필드를 채워 넣는다 */
+  E.migrateRun = function (r) {
+    if (!r || !r.battle) return r;
+    var b = r.battle, base = CD.enemyById[b.enemy.id] || { moves: [] };
+    if (!b.gim) b.gim = E.gimOf(base, r.asc || 0);
+    if (!b.cursed) b.cursed = [];
+    if (!b.hexed) b.hexed = [false, false, false, false, false];
+    if (b.enemy.armor == null) b.enemy.armor = b.gim.armor || 0;
+    if (b.enemy.regen == null) b.enemy.regen = b.gim.regen || 0;
+    if (b.enemy.thorns == null) b.enemy.thorns = b.gim.thorns || 0;
+    if (b.enemy.raged == null) b.enemy.raged = false;
+    if (!b.pendingRage && b.enemy.raged === false) b.pendingRage = null;
     return r;
   };
   E.runSeed = function () { return E.state.run ? E.state.run.seed : ''; };
@@ -1508,8 +1620,17 @@ window.CD = window.CD || {};
       block: 0, vuln: 0, weak: 0, burn: 0, seal: 0,
       strBonus: 0, thorns: 0, burstBonus: 0, rerollNext: 0,
       turn: 1, phase: 'player', bingoCount: 0, damageTaken: 0, damagedThisBattle: false,
-      over: false, log: [], lastAct: null, pendingBingo: null
+      over: false, log: [], lastAct: null, pendingBingo: null,
+      gim: E.gimOf(base, asc), cursed: [], hexed: [false, false, false, false, false], raced: false
     };
+    // 격노로 바뀐 패턴 여부
+    b.enemy.phase2 = false;
+    b.enemy.raged = false; b.enemy.rageShown = false;
+    b.enemy.armor = b.gim.armor;
+    b.enemy.regen = b.gim.regen;
+    b.enemy.thorns = b.gim.thorns;
+    b.gim.rage = base.rage ? { at: base.rage.at, text: base.rage.text, desc: base.rage.desc } : null;
+    E.rollCurses(b);
     // 유물 효과
     b.actsMax += E.hasRelic('master_shaker') ? 1 : 0;
     b.actsLeft = b.actsMax;
@@ -1520,15 +1641,89 @@ window.CD = window.CD || {};
     b.rollsLeft = b.rollsMax;
     r.tokens = r.board.map(function () { return 0; });
     r.battle = b;
+    b.cursed = b.cursed.filter(function (i) { return i < r.board.length; });
     r.battles++;
     E.state.meta.battles++;
     E.noteCodex('enemies', base.id);
     E.saveMeta();
     E.rollDice(true);
     b.enemy.intent = E.nextIntent(b);
-    E.log('— ' + base.name + ' 등장 —');
+    E.log('— ' + base.name + ' 등장' + (b.gim.name ? ' · ' + b.gim.name : '') + ' —');
     E.saveRun();
     return b;
+  };
+
+  /* ---------- 손님 기믹 ---------- */
+  E.gimOf = function (base, asc) {
+    var p = base.passive || {};
+    var g = {
+      armor: p.armor || 0, regen: p.regen || 0, tax: p.tax || 0, thorns: p.thorns || 0,
+      curse: p.curse || 0, sealedFace: p.sealFace || 0,
+      name: p.name || '', icon: p.icon || '✦', desc: p.desc || ''
+    };
+    if (asc >= 6) g.curse += 1;                       // 승천 6 · 저주의 잔
+    if (asc >= 7) g.sealedFace = g.sealedFace || 1 + Math.floor(rng() * 6);
+    return g;
+  };
+  E.rollCurses = function (b) {
+    var r = E.state.run;
+    var n = b.gim.curse;
+    b.cursed = [];
+    var guard = 0;
+    while (b.cursed.length < n && guard++ < 80) {
+      var cell = ri(r.board.length || 16);
+      if (b.cursed.indexOf(cell) < 0) b.cursed.push(cell);
+    }
+    return b.cursed;
+  };
+  E.shiftCurse = function (b) {
+    if (!b.gim || !b.gim.curse) return;
+    var r = E.state.run;
+    b.cursed.forEach(function (c, i) {
+      var guard = 0, nxt = c;
+      while (guard++ < 40) {
+        nxt = ri(r.board.length);
+        if (b.cursed.indexOf(nxt) < 0) break;
+      }
+      b.cursed[i] = nxt;
+    });
+  };
+  E.isCursed = function (b, idx) { return !!(b && b.cursed && b.cursed.indexOf(idx) >= 0); };
+  E.movesOf = function (b) {
+    var base = CD.enemyById[b.enemy.id];
+    if (b.enemy.raged && base && base.moves2) return base.moves2;
+    return base ? base.moves : [];
+  };
+  E.gimChips = function (b) {
+    var out = [], g = (b && b.gim) || {};
+    if (g.armor) out.push({ ic: '⛨', t: '피해 -' + g.armor, cls: 'def', tip: '받는 피해 -' + g.armor });
+    if (g.regen) out.push({ ic: '✚', t: '재생 ' + g.regen, cls: 'heal', tip: '손님 턴 시작 회복 ' + g.regen });
+    if (g.tax) out.push({ ic: '✋', t: '강탈 ' + g.tax, cls: 'gold', tip: '내 턴 시작 금화 -' + g.tax });
+    if (g.thorns) out.push({ ic: '✖', t: '반사 ' + g.thorns, cls: 'bad', tip: '피해를 줄 때마다 반사 ' + g.thorns });
+    if (g.sealedFace) out.push({ ic: '❄', t: g.sealedFace + ' 봉인', cls: 'seal', tip: g.sealedFace + '의 눈이 봉인됨 (1로 변조)' });
+    if (g.curse) out.push({ ic: '☾', t: '저주 ' + g.curse + '칸', cls: 'curse', tip: '코스터 ' + g.curse + '칸이 저주로 잠김' });
+    if (g.rage) out.push({ ic: '✦', t: g.rage.text + ' ' + Math.round(g.rage.at * 100) + '%', cls: 'rage', tip: g.rage.desc || '' });
+    return out;
+  };
+  E.enterRage = function (b) {
+    var base = CD.enemyById[b.enemy.id];
+    if (!base || !base.rage || b.enemy.raged) return false;
+    var R = base.rage;
+    b.enemy.raged = true;
+    b.enemy.phase2 = true;
+    b.enemy.str += R.dmg || 0;
+    b.enemy.dmgAdd += R.dmgAdd || 0;
+    b.pendingRage = { text: R.text, desc: R.desc };
+    E.log(b.enemy.name + ' 격노 — ' + R.text + ' (공격 +' + ((R.dmg || 0) + (R.dmgAdd || 0)) + ')', 'rage');
+    b.enemy.moveIdx = 0;
+    b.enemy.intent = E.nextIntent(b);
+    return true;
+  };
+  E.checkRage = function (b) {
+    var base = CD.enemyById[b.enemy.id];
+    if (!base || !base.rage || b.enemy.raged || b.enemy.hp <= 0) return false;
+    if (b.enemy.hp > b.enemy.maxHp * base.rage.at) return false;
+    return E.enterRage(b);
   };
 
   E.hasRelic = function (id) { var r = E.state.run; return !!r && r.relics.indexOf(id) >= 0; };
@@ -1546,10 +1741,10 @@ window.CD = window.CD || {};
       if (b.rollsLeft <= 0) return false;
       b.rollsLeft--;
     }
-    for (var i = 0; i < 5; i++) if (!b.hold[i]) b.dice[i] = 1 + ri(6);
-    if (!first) {
-      var six = b.dice.filter(function (v) { return v === 6; }).length;
-      if (six && E.hasRelic('lucky_die') && b.turn > 1) { /* placeholder */ }
+    var sf = b.gim ? b.gim.sealedFace : 0;
+    for (var i = 0; i < 5; i++) {
+      if (!b.hold[i]) { b.dice[i] = 1 + ri(6); b.hexed[i] = false; }
+      if (sf && b.dice[i] === sf) { b.dice[i] = 1; b.hexed[i] = true; }
     }
     E.saveRun();
     return true;
@@ -1631,6 +1826,7 @@ window.CD = window.CD || {};
     var cond = CD.CONDS[c.cond];
     var ok = cond.test(b.dice);
     res.condOk = ok;
+    if (E.isCursed(b, idx)) { res.cursed = true; res.reason = '손님의 저주가 잠김'; return res; }
     if (r.tokens[idx]) { res.reason = '이미 사용됨'; return res; }
     if (b.actsLeft <= 0) { res.reason = '이번 턴 발동 완료'; return res; }
     if (!ok) { res.reason = cond.need + ' 필요 · ' + cond.prog(b.dice); return res; }
@@ -1689,6 +1885,11 @@ window.CD = window.CD || {};
     var out = { ok: true, cell: idx, coaster: c, adj: adj, dmg: 0, blk: 0, heal: 0, poison: 0, gold: 0, notes: [] };
 
     if (c.fx.dmg) { var d = E.dmgOf(c, adj, 1); E.hurtEnemy(d, c.name); out.dmg = d; }
+    if (b.enemy.thorns > 0 && out.dmg > 0) {
+      var th = b.enemy.thorns;
+      r.hp -= th; out.thorns = th;
+      E.log(b.enemy.name + '의 반사 ' + th + ' 피해', 'enemy');
+    }
     if (c.fx.blk) { var bl = E.blkOf(c, adj); b.block += bl; out.blk = bl; }
     if (c.fx.heal) { var h = E.healOf(c, adj); var before = r.hp; r.hp = Math.min(r.maxHp, r.hp + h); out.heal = r.hp - before; }
     if (c.fx.poison) { var po = E.poisonOf(c); b.enemy.poison += po; out.poison = po; }
@@ -1714,9 +1915,11 @@ window.CD = window.CD || {};
 
   E.hurtEnemy = function (d, src) {
     var b = E.state.run.battle;
+    if (b.enemy.armor) d = Math.max(1, Math.round(d - b.enemy.armor));
     var absorbed = Math.min(b.enemy.blk, d);
     b.enemy.blk -= absorbed;
     b.enemy.hp -= (d - absorbed);
+    E.checkRage(b);
     return d - absorbed;
   };
 
@@ -1779,6 +1982,8 @@ window.CD = window.CD || {};
     if (it.k === 'buff') return '기세 +' + it.v;
     if (it.k === 'poison') return '독 ' + it.v;
     if (it.k === 'gold') return '금화 ' + it.v + ' 강탈';
+    if (it.k === 'break') return '토큰 ' + it.v + '개 파괴';
+    if (it.k === 'curse') return '저주 재배치';
     if (it.k === 'debuff') {
       var nm = { vuln: '취약', burn: '화상', seal: '봉인', weak: '약화' }[it.d] || it.d;
       return nm + ' ' + it.n + '턴';
@@ -1787,8 +1992,9 @@ window.CD = window.CD || {};
     return it.label || '';
   };
   E.nextIntent = function (b) {
-    var base = CD.enemyById[b.enemy.id];
-    var m = base.moves[b.enemy.moveIdx % base.moves.length];
+    var moves = E.movesOf(b);
+    if (!moves || !moves.length) return null;
+    var m = moves[b.enemy.moveIdx % moves.length];
     b.enemy.moveIdx++;
     return m;
   };
@@ -1813,6 +2019,12 @@ window.CD = window.CD || {};
       E.log('독이 ' + p + ' 피해', 'dot');
       if (e.hp <= 0) return;
     }
+    // 재생
+    if (e.regen > 0 && e.hp < e.maxHp) {
+      var rg = Math.min(e.regen, e.maxHp - e.hp);
+      e.hp += rg;
+      E.log(e.name + ' 재생 ' + rg, 'enemy');
+    }
     e.blk = 0;
     var it = e.intent;
     if (!it) return;
@@ -1822,6 +2034,11 @@ window.CD = window.CD || {};
       for (var i = 0; i < hits; i++) E.hurtPlayer(d, e.name);
       if (it.d) E.applyPlayerDebuff(it.d, it.n);
       if (it.k === 'atkvuln') E.applyPlayerDebuff('vuln', 2);
+    } else if (it.k === 'break') {
+      E.breakTokens(it.v || 1);
+    } else if (it.k === 'curse') {
+      E.shiftCurse(b);
+      E.log(e.name + ' 저주를 옮겼습니다', 'enemy');
     } else if (it.k === 'blk') {
       e.blk += it.v + e.str;
     } else if (it.k === 'heal') {
@@ -1845,8 +2062,31 @@ window.CD = window.CD || {};
     // 가시
     if (b.thorns > 0 && (it.k === 'atk' || it.k === 'multi')) {
       e.hp -= b.thorns; E.log('가시 ' + b.thorns + ' 피해', 'dot');
+      E.checkRage(b);
     }
+    // 저주는 게을러지지 않는다 — 매 턴 한 칸씩 옮겨간다
+    if (b.gim && b.gim.curse) E.shiftCurse(b);
     e.intent = E.nextIntent(b);
+  };
+
+  /* 토큰 파괴 — 가장 많이 쌓인 줄부터 */
+  E.breakTokens = function (n) {
+    var r = E.state.run;
+    var removed = 0;
+    for (var k = 0; k < (n || 1); k++) {
+      var best = -1, bestN = 0;
+      for (var i = 0; i < r.board.length; i++) {
+        if (!r.tokens[i]) continue;
+        var pg = E.bingoProgress(i);
+        var sc = pg.n * 10 + E.adjCount(i);
+        if (sc > bestN) { bestN = sc; best = i; }
+      }
+      if (best < 0) break;
+      r.tokens[best] = 0;
+      removed++;
+    }
+    if (removed) E.log('토큰 ' + removed + '개가 파괴되었습니다', 'enemy');
+    return removed;
   };
 
   E.hurtPlayer = function (d, src) {
@@ -1888,6 +2128,18 @@ window.CD = window.CD || {};
     if (E.hasRelic('crystal_ice')) b.block += 3;
     if (E.hasRelic('velvet_glove')) b.block += b.hold.filter(Boolean).length * 2;
     if (b.turn === 1 && E.hasRelic('star_chart')) b.block += 6;
+    // 손님 기믹 · 강탈
+    if (b.gim && b.gim.tax) {
+      var tax = Math.min(r.gold, b.gim.tax);
+      r.gold -= tax;
+      if (tax) E.log(b.enemy.name + ' 금화 ' + tax + ' 강탈', 'enemy');
+      if (tax < b.gim.tax) {
+        var short = b.gim.tax - tax;
+        r.hp -= short; b.damagedThisBattle = true;
+        E.log(b.enemy.name + ' 빈털터리에게 ' + short + ' 피해', 'enemy');
+      }
+      if (r.hp <= 0) { E.loseBattle(); return; }
+    }
     // 디버프 감소
     if (b.vuln > 0) b.vuln--;
     if (b.weak > 0) b.weak--;
@@ -2188,6 +2440,13 @@ window.CD = window.CD || {};
     win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.6, 'triangle', 0.14, i * 0.09); }); },
     lose: function () { [392, 330, 262, 196].forEach(function (f, i) { tone(f, 0.7, 'sine', 0.15, i * 0.14); }); },
     coin: function () { tone(1320, 0.09, 'square', 0.06); tone(1760, 0.16, 'square', 0.05, 0.05); },
+    rage: function () {
+      slide(190, 62, 0.55, 'sawtooth', 0.2);
+      noise(0.4, 0.16, 280);
+      [220, 185, 147].forEach(function (f, i) { tone(f, 0.55, 'triangle', 0.11, i * 0.11); });
+    },
+    seal: function () { tone(300, 0.22, 'sine', 0.12); slide(300, 120, 0.3, 'sine', 0.1, 0.05); },
+    curse: function () { slide(140, 90, 0.5, 'triangle', 0.1); noise(0.3, 0.08, 700); },
     turn: function () { tone(330, 0.16, 'sine', 0.09); tone(440, 0.22, 'sine', 0.07, 0.08); }
   };
   A.play = function (name, arg) {
@@ -2428,13 +2687,13 @@ window.CD = window.CD || {};
   }
   var toastQueue = [], toastLive = 0;
   function pumpToasts() {
-    while (toastLive < 2 && toastQueue.length) {
+    while (toastLive < 1 && toastQueue.length) {
       var txt = toastQueue.shift();
       toastLive++;
       var t = ce('div', 'toast', txt);
       $('toasts').appendChild(t);
       (function (el) {
-        setTimeout(function () { el.remove(); toastLive--; pumpToasts(); }, 1900);
+        setTimeout(function () { el.remove(); toastLive--; pumpToasts(); }, 1750);
       })(t);
     }
   }
@@ -2511,6 +2770,7 @@ window.CD = window.CD || {};
     $('goldTxt').textContent = r.gold;
     $('floorTxt').textContent = r.floor;
     $('actTxt').textContent = r.floor <= 4 ? '1막' : r.floor <= 8 ? '2막' : '3막';
+    ST.battleKey = r.floor + ':' + b.enemy.id;
     // relics
     var rr = $('relicRow'); rr.innerHTML = '';
     r.relics.slice(0, 6).forEach(function (id) {
@@ -2536,9 +2796,23 @@ window.CD = window.CD || {};
     var it = e.intent;
     var iTxt = E.intentText(it, b);
     var iIc = !it ? '' : it.k === 'atk' || it.k === 'multi' || it.k === 'atkvuln' ? '⚔ '
-      : it.k === 'blk' ? '⛨ ' : it.k === 'heal' ? '✚ ' : it.k === 'poison' ? '☣ ' : it.k === 'buff' ? '✦ ' : '✧ ';
+      : it.k === 'blk' ? '⛨ ' : it.k === 'heal' ? '✚ ' : it.k === 'poison' ? '☣ ' : it.k === 'buff' ? '✦ '
+        : it.k === 'break' ? '⛧ ' : it.k === 'curse' ? '☾ ' : '✧ ';
     $('intentTxt').textContent = iIc + iTxt;
-    $('intent').className = 'intent' + (it && (it.k === 'blk' || it.k === 'heal') ? ' block' : '');
+    $('intent').className = 'intent' + (it && (it.k === 'blk' || it.k === 'heal') ? ' block' : '') + (it && it.k === 'break' || it && it.k === 'curse' ? ' curse' : '');
+    // 손님 기믹 칩
+    var gr = $('gimRow');
+    if (gr) {
+      gr.innerHTML = '';
+      E.gimChips(b).forEach(function (g) {
+        var ch = ce('button', 'gim ' + g.cls, '<i>' + g.ic + '</i>' + g.t);
+        ch.title = g.tip;
+        ch.onclick = function () { A.play('tap'); showGuest(b.enemy.id); };
+        gr.appendChild(ch);
+      });
+      if (e.raged) gr.appendChild(ce('span', 'gim rage on', '<i>✦</i>격노'));
+    }
+    img.classList.toggle('raged', !!e.raged);
     // buffs
     var eb = $('eBuffs'); eb.innerHTML = '';
     function buff(cls, txt) { eb.appendChild(ce('span', 'buff ' + cls, txt)); }
@@ -2547,6 +2821,7 @@ window.CD = window.CD || {};
     if (e.weak > 0) buff('good', '약화 ' + e.weak);
     if (e.str > 0) buff('warn', '기세 +' + e.str);
     if (e.blk > 0) buff('good', '방어 ' + e.blk);
+    if (e.raged) buff('bad', '격노');
     var pb = $('pBuffs'); pb.innerHTML = '';
     function pbuff(cls, txt) { pb.appendChild(ce('span', 'buff ' + cls, txt)); }
     if (b.block > 0) pbuff('good', '방어 ' + b.block);
@@ -2577,6 +2852,9 @@ window.CD = window.CD || {};
     $('sumTxt').textContent = sum;
     $('actTxt2').textContent = b.actsLeft + '/' + b.actsMax;
     $('rollN').textContent = b.rollsLeft;
+    var sfN = b.gim ? b.gim.sealedFace : 0;
+    if ($('sealNote')) $('sealNote').textContent = sfN ? sfN + ' 봉인' : '';
+    if ($('sealNote')) $('sealNote').hidden = !sfN;
     $('btnRoll').disabled = b.rollsLeft <= 0 || b.phase !== 'player';
     $('btnEnd').disabled = b.phase !== 'player';
   }
@@ -2599,6 +2877,8 @@ window.CD = window.CD || {};
       var on = PIPS[v] || [];
       for (var q = 0; q < 9; q++) el.children[q].classList.toggle('on', on.indexOf(q) >= 0);
       el.classList.toggle('held', !!b.hold[k]);
+      el.classList.toggle('hexed', !!(b.hexed && b.hexed[k]));
+      el.title = b.hexed && b.hexed[k] ? '봉인된 눈 — 1로 변조됨' : '';
     }
   }
 
@@ -2608,6 +2888,7 @@ window.CD = window.CD || {};
     var pv = E.preview(i);
     var ready = pv.ok;
     var used = !!r.tokens[i];
+    var cursed = E.isCursed(b, i);
     var prog = pv.prog && pv.prog.n >= 3 && !used;
     var dmgTxt = '', lab = '', val = 0;
     if (c.fx.dmg) { lab = '피해'; val = ready ? pv.dmg : E.fxValue(c, 'dmg', 0); }
@@ -2622,6 +2903,7 @@ window.CD = window.CD || {};
       '<div class="c-name">' + c.name + '</div>' +
       '<div class="c-pow">' + dmgTxt + '</div>' +
       (used ? '<div class="c-stamp"><span>✓</span></div><div class="c-token"></div>' : '') +
+      (cursed ? '<div class="c-curse"><b>☾</b><span>저주</span></div>' : '') +
       (nearBingo ? '<div class="c-bingo">' + pv.prog.n + '/4</div>' : '');
   }
 
@@ -2655,6 +2937,7 @@ window.CD = window.CD || {};
       if (pv.ok) el2.classList.add('ready');
       else if (!r.tokens[k] && pv.condOk === false) el2.classList.add('unmet');
       if (r.tokens[k]) el2.classList.add('used');
+      if (E.isCursed(b, k)) el2.classList.add('cursed');
       if (pv.prog && pv.prog.n >= 3 && !r.tokens[k]) el2.classList.add('near');
       if (threeLine[k] && r.tokens[k]) el2.classList.add('line3');
       if (pv.ok && pv.prog && pv.prog.n >= 3) el2.classList.add('wouldBingo');
@@ -2844,7 +3127,21 @@ window.CD = window.CD || {};
       setTimeout(goReward, 900);
       return;
     }
+    if (rageBanner()) { renderBattle(); return; }
     renderBattle();
+  }
+
+  function rageBanner() {
+    var b = E.state.run && E.state.run.battle;
+    if (!b || !b.pendingRage) return false;
+    var pg = b.pendingRage; b.pendingRage = null;
+    A.play('rage');
+    FX.flash('255,96,48', .5); FX.shake(15);
+    UI.banner('격노 · ' + pg.text, '손님의 패턴이 바뀝니다', true);
+    var en = FX.centerOf($('enemyImg'));
+    FX.text(en.x, en.y - en.h / 3, '격노!', { color: '#ff9d6c', size: 30, life: 1.4 });
+    FX.burst(en.x, en.y, { count: 30, color: '#ff7a45', power: 1.5 });
+    return true;
   }
 
   function playBingo(bg, done) {
@@ -2883,6 +3180,7 @@ window.CD = window.CD || {};
     E.endTurn();
     A.play('turn');
     renderBattle();
+    if (rageBanner()) { A.play('hurt'); }
     setTimeout(function () {
       var lost = hpBefore - r.hp;
       if (lost > 0) {
@@ -3121,6 +3419,44 @@ window.CD = window.CD || {};
     openModal('업적 ' + got + ' / ' + CD.ACHIEVEMENTS.length, html);
   }
 
+  function moveTable(moves, add, str) {
+    return '<table class="mv">' + (moves || []).map(function (m) {
+      var d = (m.v || 0) + (add || 0) + (str || 0);
+      var val = m.k === 'atk' ? '공격 ' + d : m.k === 'multi' ? m.hits + '×' + d : m.k === 'blk' ? '방어 ' + (m.v + (str || 0))
+        : m.k === 'heal' ? '회복 ' + m.v : m.k === 'buff' ? '기세 +' + m.v : m.k === 'break' ? '토큰 ' + m.v + '개 파괴'
+          : m.k === 'curse' ? '저주 재배치' : m.k === 'poison' ? '독 ' + m.v : m.k === 'gold' ? '금화 ' + m.v + ' 강탈'
+            : m.k === 'debuff' ? ({ vuln: '취약', burn: '화상', seal: '봉인', weak: '약화' }[m.d] || m.d) + ' ' + m.n + '턴' : '';
+      return '<tr><td>' + m.label + '</td><td>' + (val || '—') + '</td></tr>';
+    }).join('') + '</table>';
+  }
+  function showGuest(eid) {
+    var base = CD.enemyById[eid];
+    if (!base) return;
+    var b = E.state.run && E.state.run.battle;
+    var live = b && b.enemy.id === eid ? b : null;
+    var g = base.passive || {};
+    var h = '<div class="guest-card"><img class="guest-face" src="' + asset(base.sprite) + '" alt=""><div>' +
+      '<p class="guest-kind">' + (base.kind === 'boss' ? '보스' : '손님') + ' · 체력 ' + (live ? b.enemy.maxHp : base.hp) + '</p>' +
+      '<p class="guest-intro">' + base.intro + '</p></div></div>';
+    if (g.name) h += '<h4>' + (g.icon || '✦') + ' ' + g.name + '</h4><p>' + g.desc + '</p>';
+    var rows = [];
+    if (g.armor) rows.push('받는 모든 피해 -' + g.armor);
+    if (g.regen) rows.push('손님의 턴마다 ' + g.regen + ' 회복');
+    if (g.tax) rows.push('내 턴마다 금화 ' + g.tax + ' 강탈');
+    if (g.thorns) rows.push('피해를 줄 때마다 반사 ' + g.thorns);
+    if (g.sealFace) rows.push(g.sealFace + '의 눈 봉인 — 굴리면 1로 변조');
+    if (g.curse) rows.push('코스터 ' + g.curse + '칸에 저주');
+    if (base.rage) rows.push('체력 ' + Math.round(base.rage.at * 100) + '% 이하에서 격노');
+    if (rows.length) h += '<ul class="dash">' + rows.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    h += '<h4>예고되는 행동</h4>' + moveTable(base.moves, live ? b.enemy.dmgAdd : Math.round((E.state.run ? E.state.run.floor : 1) * 0.32), live ? b.enemy.str : 0);
+    if (base.rage && base.moves2) {
+      h += '<h4>격노 후 · ' + base.rage.text + '</h4><p>' + base.rage.desc + '</p>' +
+        moveTable(base.moves2, live ? b.enemy.dmgAdd : Math.round((E.state.run ? E.state.run.floor : 1) * 0.32), live ? b.enemy.str : 0);
+    }
+    h += '<p class="modal-note">손님의 의도를 누르면 이 창이 열립니다. 발동 가능한 코스터는 금빛, 저주받은 칸은 보랏빛으로 표시됩니다.</p>';
+    openModal(base.name, h);
+  }
+
   function showGlossary() {
     var html = '<h4>상태 효과</h4><ul>' +
       '<li><b>방어</b> — 받는 피해를 그만큼 먼저 흡수합니다. 턴이 시작되면 사라집니다(유물 제외).</li>' +
@@ -3129,8 +3465,12 @@ window.CD = window.CD || {};
       '<li><b>화상</b> — 턴 시작 시 지속 피해를 받습니다.</li>' +
       '<li><b>독</b> — 손님의 턴 시작 시 피해를 주고 1씩 줄어듭니다.</li>' +
       '<li><b>기세</b> — 손님의 공격력이 영구히 증가합니다.</li>' +
-      '<li><b>봉인</b> — 다음 턴 리롤이 1 줄어듭니다.</li></ul>' +
-      '<p style="font-size:.7rem;color:#a08d75;margin-top:.6rem">손님의 의도는 다음 행동을 미리 알려줍니다. 의도를 누르면 이 안내가 열립니다.</p>';
+      '<li><b>봉인</b> — 다음 턴 리롤이 1 줄어듭니다.</li>' +
+      '<li><b>봉인된 눈</b> — 해당 눈이 나오면 1로 변조됩니다. 주사위 위의 ❄ 표시를 보세요.</li>' +
+      '<li><b>저주</b> — 보랏빛으로 잠긴 코스터 칸. 발동할 수 없고, 손님의 턴마다 다른 칸으로 옮겨갑니다.</li>' +
+      '<li><b>격노</b> — 손님 체력이 일정 비율 이하가 되면 패턴이 바뀌고 공격이 강해집니다.</li>' +
+      '<li><b>반사</b> — 내가 피해를 줄 때마다 일정량을 돌려받습니다.</li></ul>' +
+      '<p style="font-size:.7rem;color:#a08d75;margin-top:.6rem">손님의 의도를 누르면 기믹·행동·격노 조건을 한 번에 볼 수 있습니다.</p>';
     openModal('상태 효과', html);
   }
 
@@ -3144,6 +3484,11 @@ window.CD = window.CD || {};
       '<li><b>턴 종료</b> — 손님이 예고한 행동을 합니다.</li></ul>' +
       '<h4>코스터 보드</h4><p>4×4 보드의 코스터마다 다른 주사위 조합이 적혀 있습니다. 발동하면 그 칸에 내 토큰이 놓이고, <b>가로·세로·대각선 8방향으로 인접한 내 토큰 1개당</b> 보너스가 붙습니다.</p>' +
       '<h4>피냐 콜라다이스</h4><p>한 줄(4칸)을 모두 내 토큰으로 채우면 <b>그 줄의 코스터들이 연쇄 폭발</b>하고 보드가 새 코스터로 바뀝니다. 빙고는 한 전투에서 여러 번 노릴 수 있습니다.</p>' +
+      '<h4>손님 기믹</h4><p>손님이나 보스마다 <b>고유 기믹</b>이 하나씩 있습니다. 이름 아래 칩으로 표시되고, 누르면 자세한 설명이 열립니다.</p><ul>' +
+      '<li><b style="color:#cdd8ff">눈 봉인</b> — 특정 눈이 1로 변조됩니다. 그 눈이 필요한 코스터는 쉬이 발동되지 않습니다.</li>' +
+      '<li><b style="color:#e3c4ff">저주</b> — 코스터 칸이 잠깁니다. 손님의 턴마다 위치가 바뀌므로 미리 읽어야 합니다.</li>' +
+      '<li><b style="color:#ffb49c">강탈·반사·갑주</b> — 금화를 뜯기거나, 피해를 돌려받거나, 받는 피해가 줄어듭니다.</li>' +
+      '<li><b style="color:#ffc9a8">격노·페이즈</b> — 보스는 체력이 일정 이하로 내려가면 패턴이 바뀝니다. 의도 칩과 칩 목록으로 미리 확인하세요.</li></ul>' +
       '<h4>색의 의미</h4><ul><li><b style="color:#48cf95">초록</b> — 페어 계열, 쉽고 빠름</li><li><b style="color:#5aa0ff">파랑</b> — 트리플·스트레이트·합계, 중간</li><li><b style="color:#e5604f">빨강</b> — 복합 조합, 강력</li><li><b style="color:#e9bd58">금색</b> — 전설, 매우 어려움</li></ul>' +
       '<h4>보상</h4><p>전투마다 새 코스터·연마·유물·금화 중 하나를 고릅니다. 금화로 쉬어 체력을 회복하거나 보상 목록을 새로 고르고, 보스 뒤 술장에서 물건을 살 수 있습니다.</p>' +
       '<h4>상태 효과</h4><p>방어·취약·약화·화상·독·기세·봉인이 있습니다. 손님의 <b>의도</b>를 누르면 자세한 설명이 열립니다.</p>' +
@@ -3261,7 +3606,11 @@ window.CD = window.CD || {};
     $('btn-help').onclick = function () { A.init(); showHelp(); };
     $('btn-settings').onclick = function () { A.init(); showSettings(); };
     $('btn-menu').onclick = showPause;
-    $('intent').onclick = function () { showGlossary(); };
+    $('intent').onclick = function () {
+      var r = E.state.run;
+      if (r && r.battle && !r.battle.over) showGuest(r.battle.enemy.id);
+      else showGlossary();
+    };
     $('intent').style.cursor = 'pointer';
     $('btnRoll').onclick = doRoll;
     $('btnEnd').onclick = endTurn;
