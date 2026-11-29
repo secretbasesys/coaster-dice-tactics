@@ -1049,8 +1049,8 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
 }
 .chal-txt { min-width: 0; flex: 1; }
 .chal-name { font-family: var(--serif); font-size: .92rem; color: #ffeccd; margin: 0 0 .1rem; }
-.chal-rule { font-family: var(--sans); font-size: .54rem; font-weight: 800; letter-spacing: .04em; color: #2a1a08;
-  background: linear-gradient(180deg, #f4d489, #c99a3f); border-radius: 999px; padding: .04rem .34rem; margin-left: .35rem; vertical-align: middle; }
+.chal-rule { font-family: var(--sans); font-size: .62rem; font-weight: 800; letter-spacing: 0; line-height: 1.25; color: #2a1a08;
+  background: linear-gradient(180deg, #f4d489, #c99a3f); border-radius: 999px; padding: .12rem .5rem; margin-left: .42rem; vertical-align: middle; white-space: nowrap; display: inline-block; }
 .chal-desc { font-size: .66rem; color: var(--ink2); margin: 0; line-height: 1.4; word-break: keep-all; }
 .chal-rec { font-size: .58rem; color: var(--muted); margin: .12rem 0 0; }
 .chal-go { color: var(--brass); font-size: .7rem; opacity: .7; }
@@ -1608,6 +1608,30 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 }
 
 
+/* ============ v5.5 — 픽셀 아이콘 세트 ============ */
+.pix { width: 1em; height: 1em; display: block; flex: 0 0 auto; }
+.iconBtn .pix { width: 1.3rem; height: 1.3rem; }
+.iconBtn.sm .pix { width: 1.1rem; height: 1.1rem; }
+.chal-ic {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #26365f, #18244a);
+  border: 2px solid #3a4f86;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35);
+}
+.chal-ic .pix { width: 1.62rem; height: 1.62rem; }
+.chal-row.locked .chal-ic { border-color: #33456f; background: #1b2745; }
+.chal-go .pix { width: 1rem; height: 1rem; opacity: .95; }
+.ach-ic {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #26365f, #18244a);
+  border: 2px solid #3a4f86;
+}
+.ach-ic .pix { width: 1.2rem; height: 1.2rem; }
+.ach-row.locked .ach-ic { background: #1b2745; border-color: #33456f; opacity: .62; }
+.settings-row .set-l { display: flex; align-items: center; gap: .5rem; }
+.settings-row .set-l .pix { width: 1.15rem; height: 1.15rem; opacity: .95; }
+.modal-body .settings-ver { font-size: .62rem; color: #8d7a66; margin-top: .8rem; }
+
 </style>
 </head>
 <body>
@@ -1825,13 +1849,14 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 
 
 
+
 <script>
 /* ==== src/data.js ==== */
 /* ============================================================
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.4.0';
+CD.VERSION = '5.5.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2287,37 +2312,37 @@ CD.PNG_ASSETS = [];
   /* ---------- 도전 모드 ---------- */
   CD.CHALLENGES = [
     {
-      id: 'bare', name: '맨손의 시련', ic: '✋',
+      id: 'bare', name: '맨손의 시련', ic: '✋', pix: 'chalBare',
       desc: '시작 유물이 없고, 보상과 상점에 유물이 나오지 않습니다.',
       rule: '유물 없이 12층', rules: { noStartRelic: true, noRelicReward: true }
     },
     {
-      id: 'nohold', name: '흔들리는 손', ic: '⟳',
+      id: 'nohold', name: '흔들리는 손', ic: '⟳', pix: 'chalNohold',
       desc: '주사위를 홀드할 수 없습니다. 매 굴림이 전부 새로 나옵니다.',
       rule: '홀드 금지', rules: { noHold: true }
     },
     {
-      id: 'oneact', name: '한 번만', ic: '◍',
+      id: 'oneact', name: '한 번만', ic: '◍', pix: 'chalOne',
       desc: '발동은 항상 1회. 대신 룬 레벨이 2로 시작합니다.',
       rule: '발동 1회 고정', rules: { actsFixed: 1, startLevel: 2 }
     },
     {
-      id: 'curse', name: '저주받은 판', ic: '☾',
+      id: 'curse', name: '저주받은 판', ic: '☾', pix: 'chalCurse',
       desc: '모든 몬스터가 룬석판 한 칸을 더 저주하고, 승리 골드가 25% 줄어듭니다.',
       rule: '저주 +1칸', rules: { cursePlus: 1, goldMul: 0.75 }
     },
     {
-      id: 'anomaly', name: '변칙의 탑', ic: '☾',
+      id: 'anomaly', name: '변칙의 탑', ic: '☾', pix: 'chalAnomaly',
       desc: '모든 층에 심연의 변칙이 걸립니다. 변칙이 바뀌는 층마다 규칙이 달라집니다.',
       rule: '심연의 변칙', rules: { anomalyAll: true, offers2: true }
     },
     {
-      id: 'bingo', name: '체인만', ic: '✦',
+      id: 'bingo', name: '체인만', ic: '✦', pix: 'chalBingo',
       desc: '룬 피해가 절반이 됩니다. 대신 체인 버스트 폭발 피해가 2배가 됩니다.',
       rule: '체인 2배', rules: { dmgMul: 0.5, bingoMul: 2 }
     },
     {
-      id: 'curator', name: '수집가의 시련', ic: '❖', unlockedBy: 'codex',
+      id: 'curator', name: '수집가의 시련', ic: '❖', pix: 'chalCurator', unlockedBy: 'codex',
       desc: '무작위 유물 2개를 들고 시작합니다. 대신 최대 체력 -10, 보상에 유물이 나오지 않습니다.',
       rule: '유물 2개 시작', rules: { startRelic2: true, noRelicReward: true, hpMinus: 10 }
     }
@@ -2380,6 +2405,270 @@ CD.PNG_ASSETS = [];
     { p: 0.60, name: '명인 모험가', ic: '♛', desc: '도감 60% · 도전 「수집가의 시련」 해금' },
     { p: 0.80, name: '전설의 모험가', ic: '★', desc: '도감 80%를 채웠습니다' }
   ];
+})(window.CD);
+
+</script>
+<script>
+/* ==== src/icons.js ==== */
+/* ============================================================
+   픽셀 아이콘 세트 (12×12) — 이모지 대신 쓰는 도트 아이콘
+   '.' 투명 · '#' 기본색(currentColor) · '+' 금빛 · 'o' 어두운 테두리
+   'x' 차분한 회색빛 · 'r' 경고 적색 · 'p' 보랏빛
+   ============================================================ */
+(function (CD) {
+  'use strict';
+  var P = CD.PIX = {
+    star: { pal: { '+': '#ffd06a' }, rows: [
+      '.....++.....',
+      '....++++....',
+      '....++++....',
+      '++++++++++++',
+      '.++++++++++.',
+      '..++++++++..',
+      '..++++++++..',
+      '.+++....+++.',
+      '.++......++.',
+      '............',
+      '............',
+      '............'] },
+    lock: { pal: { '+': '#8fa2c8', '#': '#6f82ab' }, rows: [
+      '............',
+      '...######...',
+      '..#......#..',
+      '..#......#..',
+      '..#......#..',
+      '.##########.',
+      '.#++++++++#.',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '.#++++++++#.',
+      '.##########.',
+      '............'] },
+
+
+    sliders: { pal: { '#': '#c9d6f2' }, rows: [
+      '............',
+      '............',
+      '...##.......',
+      '##########..',
+      '...##.......',
+      '............',
+      '.......##...',
+      '..##########',
+      '.......##...',
+      '............',
+      '............',
+      '............'] },
+    menu: { pal: { '#': '#e8dcc4' }, rows: [
+      '............',
+      '............',
+      '.##########.',
+      '.##########.',
+      '............',
+      '.##########.',
+      '.##########.',
+      '............',
+      '.##########.',
+      '.##########.',
+      '............',
+      '............'] },
+    close: { pal: { '#': '#e8dcc4' }, rows: [
+      '............',
+      '.##......##.',
+      '.###....###.',
+      '..###..###..',
+      '...######...',
+      '....####....',
+      '...######...',
+      '..###..###..',
+      '.###....###.',
+      '.##......##.',
+      '............',
+      '............'] },
+    chevron: { pal: { '#': '#ffd06a' }, rows: [
+      '............',
+      '............',
+      '...##.......',
+      '....###.....',
+      '.....###....',
+      '......###...',
+      '.....###....',
+      '....###.....',
+      '...##.......',
+      '............',
+      '............',
+      '............'] },
+    /* 도전: 맨손 — 빈 보석 테두리 */
+    chalBare: { slash: true, pal: { 'x': '#9fb0d0' }, rows: [
+      '............',
+      '.....xx.....',
+      '....x..x....',
+      '...x....x...',
+      '..x......x..',
+      '..x......x..',
+      '..x......x..',
+      '..x......x..',
+      '...x....x...',
+      '....x..x....',
+      '.....xx.....',
+      '............'] },
+    /* 도전: 흔들리는 손 — 주사위에 금지선 */
+    chalNohold: { slash: true, pal: { '#': '#cdd8f0' }, rows: [
+      '............',
+      '.##########.',
+      '.#........#.',
+      '.#..##....#.',
+      '.#........#.',
+      '.#..... #.#.',
+      '.#..##....#.',
+      '.#........#.',
+      '.##########.',
+      '............',
+      '............',
+      '............'] },
+    chalOne: { pal: { '+': '#ffd06a' }, rows: [
+      '............',
+      '.....++.....',
+      '....+++.....',
+      '...++++.....',
+      '.....++.....',
+      '.....++.....',
+      '.....++.....',
+      '.....++.....',
+      '...++++++...',
+      '...++++++...',
+      '............',
+      '............'] },
+    chalCurse: { pal: { 'p': '#b08cf0' }, rows: [
+      '............',
+      '...pppp.....',
+      '..pppp......',
+      '.pppp.......',
+      '.ppp........',
+      '.ppp........',
+      '.ppp........',
+      '.pppp.......',
+      '..pppp......',
+      '...pppp.....',
+      '............',
+      '............'] },
+    /* 도전: 변칙의 탑 — 여덟 갈래 별 */
+    chalAnomaly: { pal: { 'p': '#b08cf0' }, rows: [
+      '.....pp.....',
+      '....pppp....',
+      '....pppp....',
+      '..pppppppp..',
+      '.pppppppppp.',
+      '.pppppppppp.',
+      '..pppppppp..',
+      '....pppp....',
+      '....pppp....',
+      '.....pp.....',
+      '............',
+      '............'] },
+    /* 도전: 체인만 — 이어진 네 칸 */
+    chalBingo: { pal: { '+': '#ffd06a' }, rows: [
+      '............',
+      '............',
+      '............',
+      '++.++.++.++.',
+      '++.++.++.++.',
+      '++.++.++.++.',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............'] },
+    /* 도전: 수집가 — 채워진 보석 */
+    chalCurator: { pal: { '+': '#ffd06a', '#': '#b8863a' }, rows: [
+      '............',
+      '....####....',
+      '...#++++#...',
+      '..#++++++#..',
+      '.#++++++++#.',
+      '.#++++++++#.',
+      '..#++++++#..',
+      '...#++++#...',
+      '....####....',
+      '............',
+      '............',
+      '............'] },
+    sound: { pal: { '#': '#dce6ff' }, rows: [
+      '............',
+      '.....#......',
+      '....##...#..',
+      '...###..#.#.',
+      '...###..#.#.',
+      '...###..#.#.',
+      '...###..#.#.',
+      '....##...#..',
+      '.....#......',
+      '............',
+      '............',
+      '............'] },
+    music: { pal: { '#': '#dce6ff' }, rows: [
+      '............',
+      '.......###..',
+      '.......#.#..',
+      '.......#....',
+      '.......#....',
+      '.......#....',
+      '.......#....',
+      '...###.#....',
+      '..#####.....',
+      '..####......',
+      '............',
+      '............'] },
+    book: { pal: { '#': '#c9d6f2', '+': '#e8dcc4' }, rows: [
+      '............',
+      '............',
+      '..###..###..',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '.#+++##+++#.',
+      '..###..###..',
+      '............',
+      '............',
+      '............'] },
+    trash: { pal: { '#': '#e6b0a6' }, rows: [
+      '............',
+      '...####.....',
+      '.##########.',
+      '..########..',
+      '..##.##.##..',
+      '..##.##.##..',
+      '..##.##.##..',
+      '..##.##.##..',
+      '...######...',
+      '............',
+      '............',
+      '............'] }
+  };
+
+  CD.pixIcon = function (name, cls) {
+    var d = P[name];
+    if (!d) return '';
+    var pal = d.pal || {}, rows = d.rows;
+    var out = [];
+    for (var y = 0; y < rows.length; y++) {
+      var row = rows[y];
+      for (var x = 0; x < row.length; x++) {
+        var ch = row.charAt(x);
+        if (ch === '.') continue;
+        out.push('<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + (pal[ch] || 'currentColor') + '"/>');
+      }
+    }
+    if (d.slash) {
+      var pts = [[9, 1], [8, 2], [7, 3], [6, 4], [5, 5], [4, 6], [3, 7], [2, 8]];
+      for (var i = 0; i < pts.length; i++) {
+        out.push('<rect x="' + pts[i][0] + '" y="' + pts[i][1] + '" width="1.6" height="1.6" fill="#ff6b6b"/>');
+      }
+    }
+    return '<svg class="pix' + (cls ? ' ' + cls : '') + '" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">' + out.join('') + '</svg>';
+  };
 })(window.CD);
 
 </script>
@@ -5333,11 +5622,11 @@ CD.PNG_ASSETS = [];
       var rec = (m.chal && m.chal[c.id]) || { best: 0, wins: 0 };
       var locked = c.unlockedBy === 'codex' && rate < 0.6;
       html += '<div class="chal-row' + (locked ? ' locked' : '') + '" data-c="' + c.id + '">' +
-        '<div class="chal-ic">' + (locked ? '🔒' : c.ic) + '</div>' +
+        '<div class="chal-ic">' + CD.pixIcon(locked ? 'lock' : (c.pix || 'star')) + '</div>' +
         '<div class="chal-txt"><p class="chal-name">' + c.name + '<span class="chal-rule">' + c.rule + '</span></p>' +
         '<p class="chal-desc">' + (locked ? '도감 60%를 채우면 열립니다 (현재 ' + Math.round(rate * 100) + '%)' : c.desc) + '</p>' +
         '<p class="chal-rec">' + (locked ? '잠김' : rec.best ? '최고 ' + rec.best + '층 · 클리어 ' + (rec.wins || 0) + '회' : '기록 없음') + '</p></div>' +
-        '<div class="chal-go">' + (locked ? '·' : '▶') + '</div></div>';
+        '<div class="chal-go">' + (locked ? '' : CD.pixIcon('chevron')) + '</div></div>';
     });
     html += '</div>';
     openModal('도전 모드', html);
@@ -5358,7 +5647,7 @@ CD.PNG_ASSETS = [];
     var html = '';
     CD.ACHIEVEMENTS.forEach(function (a) {
       var on = !!m.ach[a.id]; if (on) got++;
-      html += '<div class="ach-row' + (on ? '' : ' locked') + '"><div class="ach-ic">' + (on ? '★' : '·') + '</div>' +
+      html += '<div class="ach-row' + (on ? '' : ' locked') + '"><div class="ach-ic">' + CD.pixIcon(on ? 'star' : 'lock') + '</div>' +
         '<div><p class="ach-name">' + a.name + '</p><p class="ach-desc">' + a.desc + '</p></div></div>';
     });
     openModal('업적 ' + got + ' / ' + CD.ACHIEVEMENTS.length, html);
@@ -5451,11 +5740,11 @@ CD.PNG_ASSETS = [];
   function showSettings() {
     var m = E.state.meta;
     var html =
-      '<div class="settings-row"><span>효과음</span><div class="switch ' + (A.muted ? '' : 'on') + '" id="swSfx"><i></i></div></div>' +
-      '<div class="settings-row"><span>배경 음악</span><div class="switch ' + (A.bgmOn ? 'on' : '') + '" id="swBgm"><i></i></div></div>' +
-      '<div class="settings-row"><span>도움말</span><button class="btn tiny" id="setHelp">열기</button></div>' +
-      '<div class="settings-row"><span>기록 초기화</span><button class="btn tiny" id="setReset">초기화</button></div>' +
-      '<p style="font-size:.62rem;color:#8d7a66;margin-top:.8rem">룬 다이스 그리드 · v' + (CD.VERSION || '1.0') + '</p>';
+      '<div class="settings-row"><span class="set-l">' + CD.pixIcon('sound') + '효과음</span><div class="switch ' + (A.muted ? '' : 'on') + '" id="swSfx"><i></i></div></div>' +
+      '<div class="settings-row"><span class="set-l">' + CD.pixIcon('music') + '배경 음악</span><div class="switch ' + (A.bgmOn ? 'on' : '') + '" id="swBgm"><i></i></div></div>' +
+      '<div class="settings-row"><span class="set-l">' + CD.pixIcon('book') + '도움말</span><button class="btn tiny" id="setHelp">열기</button></div>' +
+      '<div class="settings-row"><span class="set-l">' + CD.pixIcon('trash') + '기록 초기화</span><button class="btn tiny" id="setReset">초기화</button></div>' +
+      '<p class="settings-ver">룬 다이스 그리드 · v' + (CD.VERSION || '1.0') + '</p>';
     openModal('설정', html);
     $('swSfx').onclick = function () { A.toggleMute(); showSettings(); };
     $('swBgm').onclick = function () { A.setBgm(!A.bgmOn); showSettings(); };
@@ -5567,6 +5856,11 @@ CD.PNG_ASSETS = [];
     fitFont();
     window.addEventListener('resize', fitFont);
     FX.init($('fx'));
+    /* 상단·모달 버튼의 글리프를 픽셀 아이콘으로 통일 */
+    if ($('btn-settings')) $('btn-settings').innerHTML = CD.pixIcon('sliders');
+    if ($('btn-menu')) $('btn-menu').innerHTML = CD.pixIcon('menu');
+    if ($('modalClose')) $('modalClose').innerHTML = CD.pixIcon('close');
+    if ($('shClose')) $('shClose').innerHTML = CD.pixIcon('close');
     ST.hoverCap = false;   // 호버로 패널이 튀어나오면 오히려 조작을 방해한다 — 클릭으로만 연다
     renderTitle();
 
