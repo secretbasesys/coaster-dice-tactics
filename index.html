@@ -1645,6 +1645,12 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 .gim .gim-ic { display: inline-flex; align-items: center; margin-right: .22rem; vertical-align: -2px; }
 .gim .gim-ic .pix { width: .84rem; height: .84rem; }
 .anom-ic .pix { width: 1.5rem; height: 1.5rem; }
+.rw-kind { display: inline-flex; align-items: center; gap: .22rem; }
+.rw-kind .pix { width: .9rem; height: .9rem; }
+.nx-chip .nx-ic { display: inline-flex; align-items: center; margin-right: .2rem; vertical-align: -2px; }
+.nx-chip .nx-ic .pix { width: .78rem; height: .78rem; }
+.modal-body h4 { display: flex; align-items: center; gap: .3rem; }
+.modal-body h4 .h4-ic .pix { width: 1rem; height: 1rem; }
 
 </style>
 </head>
@@ -1870,7 +1876,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.8.0';
+CD.VERSION = '5.9.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2913,6 +2919,21 @@ CD.PNG_ASSETS = [];
       '............'] }
   };
 
+  CD.gimPix = function (g) {
+    if (!g) return 'star';
+    if (g.armor) return 'shield';
+    if (g.regen) return 'cross';
+    if (g.tax) return 'coin';
+    if (g.thorns) return 'spike';
+    if (g.stealHold) return 'hand';
+    if (g.reflect) return 'mirror';
+    if (g.sealTurn) return 'reroll';
+    if (g.sealedFace) return 'snow';
+    if (g.curse) return 'moon';
+    if (g.rage) return 'flame';
+    return 'star';
+  };
+
   CD.pixIcon = function (name, cls) {
     var d = P[name];
     if (!d) return '';
@@ -3387,7 +3408,7 @@ CD.PNG_ASSETS = [];
     }
     if (g.armor) out.push({ ic: '⛨', pix: 'shield', t: '피해 -' + g.armor, cls: 'def', tip: '받는 피해 -' + g.armor });
     if (g.regen) out.push({ ic: '✚', pix: 'cross', t: '재생 ' + g.regen, cls: 'heal', tip: '몬스터 턴 시작 회복 ' + g.regen });
-    if (g.tax) out.push({ ic: '✋', pix: 'coin', t: '강탈 ' + g.tax, cls: 'gold', tip: '내 턴 시작 금화 -' + g.tax });
+    if (g.tax) out.push({ ic: '✋', pix: 'coin', t: '강탈 ' + g.tax, cls: 'gold', tip: '내 턴 시작 골드 -' + g.tax });
     if (g.thorns) out.push({ ic: '✖', pix: 'spike', t: '반사 ' + g.thorns, cls: 'bad', tip: '피해를 줄 때마다 반사 ' + g.thorns });
     if (g.sealedFace) out.push({ ic: '❄', pix: 'snow', t: g.sealedFace + ' 봉인', cls: 'seal', tip: g.sealedFace + '의 눈이 봉인됨 (1로 변조)' });
     if (g.sealTurn) out.push({ ic: '⏳', pix: 'reroll', t: '리롤 -' + g.sealTurn, cls: 'seal', tip: '내 턴마다 리롤 -' + g.sealTurn });
@@ -3807,7 +3828,7 @@ CD.PNG_ASSETS = [];
     if (it.k === 'heal') return '회복 ' + it.v;
     if (it.k === 'buff') return '기세 +' + it.v;
     if (it.k === 'poison') return '독 ' + it.v;
-    if (it.k === 'gold') return '금화 ' + it.v + ' 강탈';
+    if (it.k === 'gold') return '골드 ' + it.v + ' 강탈';
     if (it.k === 'break') return '토큰 ' + it.v + '개 파괴';
     if (it.k === 'scramble') return '룬석판 뒤섞기';
     if (it.k === 'curse') return '저주 재배치';
@@ -3883,7 +3904,7 @@ CD.PNG_ASSETS = [];
     } else if (it.k === 'gold') {
       var g = Math.min(r.gold, it.v);
       r.gold -= g;
-      E.log(e.name + ' 금화 ' + g + ' 강탈', 'enemy');
+      E.log(e.name + ' 골드 ' + g + ' 강탈', 'enemy');
     } else if (it.k === 'debuff') {
       E.applyPlayerDebuff(it.d, it.n);
     } else if (it.k === 'seal') {
@@ -3991,7 +4012,7 @@ CD.PNG_ASSETS = [];
     if (b.gim && b.gim.tax) {
       var tax = Math.min(r.gold, b.gim.tax);
       r.gold -= tax;
-      if (tax) E.log(b.enemy.name + ' 금화 ' + tax + ' 강탈', 'enemy');
+      if (tax) E.log(b.enemy.name + ' 골드 ' + tax + ' 강탈', 'enemy');
       if (tax < b.gim.tax) {
         var short = b.gim.tax - tax;
         r.hp -= short; b.damagedThisBattle = true;
@@ -5447,11 +5468,11 @@ CD.PNG_ASSETS = [];
     show('reward');
   }
   function kickerOf(o) {
-    if (o.type === 'coaster') return { k: '새 룬', ic: '◍' };
-    if (o.type === 'upgrade') return { k: '연마', ic: '✧' };
-    if (o.type === 'relic') return { k: '유물', ic: '✦' };
-    if (o.type === 'gold') return { k: '골드', ic: '❖' };
-    return { k: '', ic: '•' };
+    if (o.type === 'coaster') return { k: '새 룬', ic: '◍', pix: 'chalCurator' };
+    if (o.type === 'upgrade') return { k: '연마', ic: '✧', pix: 'up' };
+    if (o.type === 'relic') return { k: '유물', ic: '✦', pix: 'star' };
+    if (o.type === 'gold') return { k: '골드', ic: '❖', pix: 'coin' };
+    return { k: '', ic: '•', pix: 'star' };
   }
   function descOf(o) {
     if (o.type === 'coaster') {
@@ -5582,7 +5603,7 @@ CD.PNG_ASSETS = [];
     var syn = priced ? '' : synOf(o);
     var icKey = o.type === 'coaster' ? 'ic_rune' : o.type === 'upgrade' ? 'ic_up' : o.type === 'relic' ? 'ic_relic' : o.type === 'gold' ? 'ic_gold' : 'ic_rune';
     return '<div class="rw-card tone-' + tone + '">' +
-      '<div class="rw-top"><span class="rw-kind">' + k.ic + ' ' + k.k + '</span><span class="rw-rar">' + stars(rar) + '</span></div>' +
+      '<div class="rw-top"><span class="rw-kind">' + (k.pix ? CD.pixIcon(k.pix) : k.ic) + ' ' + k.k + '</span><span class="rw-rar">' + stars(rar) + '</span></div>' +
       '<div class="rw-body"><img class="rw-ic" src="' + asset(icKey) + '" alt="">' + '<div class="rw-txt">' +
       '<p class="rw-name">' + name + '</p>' + cond +
       '<p class="rw-eff">' + eff + '</p>' +
@@ -5672,7 +5693,7 @@ CD.PNG_ASSETS = [];
           '<img class="nx-img" src="' + asset(base.sprite) + '" alt="">' +
           '<div class="nx-txt"><p class="nx-k">' + (r.floor + 1) + '층' + (node.boss ? ' · 보스' : '') + '</p>' +
           '<p class="nx-n">' + base.name + '</p>' +
-          '<div class="nx-gim">' + (chips.length ? chips.map(function (c) { return '<span class="nx-chip ' + c.cls + '"><i>' + c.ic + '</i>' + c.t + '</span>'; }).join('') : '<span class="nx-chip"><i>—</i>기믹 없음</span>') + '</div>' +
+          '<div class="nx-gim">' + (chips.length ? chips.map(function (c) { return '<span class="nx-chip ' + c.cls + '"><i class="nx-ic">' + (c.pix ? CD.pixIcon(c.pix) : c.ic) + '</i>' + c.t + '</span>'; }).join('') : '<span class="nx-chip"><i>—</i>기믹 없음</span>') + '</div>' +
           anLine +
           '</div></div>';
       }
@@ -5895,7 +5916,7 @@ CD.PNG_ASSETS = [];
         var g = e.passive || {};
         html += '<div class="cx' + (seen ? '' : ' locked') + '"><p class="cx-name">' + (seen ? e.name : '???') +
           '<span class="cx-tag">' + (e.kind === 'boss' ? '보스' : '몬스터') + ' · 체력 ' + e.hp + '</span></p>' +
-          (seen && g.name ? '<p class="cx-sub">' + g.icon + ' ' + g.name + ' — ' + g.desc + '</p>' : '<p class="cx-sub">' + (seen ? '기믹 없음' : '') + '</p>') +
+          (seen && g.name ? '<p class="cx-sub">' + g.name + ' — ' + g.desc + '</p>' : '<p class="cx-sub">' + (seen ? '기믹 없음' : '') + '</p>') +
           (seen && e.rage ? '<p class="cx-desc">격노 ' + Math.round(e.rage.at * 100) + '% · ' + e.rage.desc + '</p>' : '') +
           '</div>';
       });
@@ -5968,7 +5989,7 @@ CD.PNG_ASSETS = [];
     var h = '<div class="guest-card"><img class="guest-face" src="' + asset(base.sprite) + '" alt=""><div>' +
       '<p class="guest-kind">' + (base.kind === 'boss' ? '보스' : '몬스터') + ' · 체력 ' + (live ? b.enemy.maxHp : base.hp) + '</p>' +
       '<p class="guest-intro">' + base.intro + '</p></div></div>';
-    if (g.name) h += '<h4>' + (g.icon || '✦') + ' ' + g.name + '</h4><p>' + g.desc + '</p>';
+    if (g.name) h += '<h4><span class="h4-ic">' + CD.pixIcon(CD.gimPix(g)) + '</span>' + g.name + '</h4><p>' + g.desc + '</p>';
     var rows = [];
     if (g.armor) rows.push('룬 피해 -' + g.armor + ' (체인 폭발은 무시)');
     if (g.regen) rows.push('몬스터의 턴마다 ' + g.regen + ' 회복');
@@ -5985,7 +6006,7 @@ CD.PNG_ASSETS = [];
       h += '<h4>격노 후 · ' + base.rage.text + '</h4><p>' + base.rage.desc + '</p>' +
         moveTable(base.moves2, live ? b.enemy.dmgAdd : Math.round((E.state.run ? E.state.run.floor : 1) * 0.32), live ? b.enemy.str : 0);
     }
-    h += '<p class="modal-note">몬스터의 의도를 누르면 이 창이 열립니다. 발동 가능한 룬는 금빛, 저주받은 칸은 보랏빛으로 표시됩니다.</p>';
+    h += '<p class="modal-note">몬스터의 의도를 누르면 이 창이 열립니다. 발동 가능한 룬은 금빛, 저주받은 칸은 보랏빛으로 표시됩니다.</p>';
     openModal(base.name, h);
   }
 
