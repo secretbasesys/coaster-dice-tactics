@@ -579,10 +579,11 @@ b, strong { font-weight: 800; }
   font-size: .68rem; color: var(--ink2);
 }
 .rw-status .hpBar { width: 6.4rem; }
+.rw-status .hpBar i { background: linear-gradient(180deg, #ef7d6a, #c33a2c); }
 .rw-status .st { display: inline-flex; align-items: center; gap: .22rem; white-space: nowrap; }
 .rw-status .st b { color: var(--brass2); }
 .rw-status .coins { color: #ffd98a; }
-.rw-list { display: flex; flex-direction: column; gap: .45rem; }
+.rw-list { display: flex; flex-direction: column; gap: .45rem; flex: 1; justify-content: center; }
 .rw-card {
   position: relative; display: grid; grid-template-columns: 2.3rem 1fr auto; gap: .55rem; align-items: center;
   padding: .6rem .65rem; border-radius: 12px; cursor: pointer;
@@ -597,8 +598,8 @@ b, strong { font-weight: 800; }
 .rw-kind { font-size: .56rem; letter-spacing: .12em; color: var(--muted); margin: 0 0 .1rem; }
 .rw-name { font-family: var(--serif); font-size: .92rem; color: #ffeccd; margin: 0 0 .1rem; }
 .rw-desc { font-size: .66rem; color: var(--ink2); margin: 0; line-height: 1.35; word-break: keep-all; }
-.rw-side { display: flex; justify-content: center; }
-.rw-deck { margin-top: auto; padding: .3rem 0 .2rem; }
+.rw-side { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; }
+.rw-deck { padding: .3rem 0 .2rem; }
 .rw-deck h5 { font-size: .6rem; letter-spacing: .14em; color: var(--muted); margin: 0 0 .3rem; text-align: center; font-weight: 700; }
 .rw-deck .dk { display: flex; gap: .22rem; flex-wrap: wrap; justify-content: center; }
 .dkc { font-size: .56rem; padding: .14rem .38rem; border-radius: 6px; border: 1px solid var(--line);
@@ -669,6 +670,25 @@ b, strong { font-weight: 800; }
 .switch i { position: absolute; top: .13rem; left: .15rem; width: 1.08rem; height: 1.08rem; border-radius: 50%; background: #a08d75; transition: .18s; }
 .switch.on { background: #6b5120; border-color: var(--brass3); }
 .switch.on i { left: 1.3rem; background: var(--brass2); }
+
+/* 첫 안내 */
+.coach {
+  position: absolute; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center;
+  background: rgba(6, 4, 3, .74); backdrop-filter: blur(3px); padding: 1rem;
+}
+.coach[hidden] { display: none !important; }
+.coach-card {
+  width: min(22rem, 92vw); padding: 1.1rem 1.15rem 1rem; border-radius: 16px;
+  background: linear-gradient(180deg, #2a1a12, #170e09);
+  border: 1px solid var(--brass3); box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+  text-align: center; animation: sheetPop .2s ease-out;
+}
+.coach-step { font-size: .58rem; letter-spacing: .22em; color: var(--brass); margin: 0 0 .3rem; }
+.coach-card h3 { font-family: var(--serif); font-size: 1.15rem; color: #ffeccd; margin: 0 0 .45rem; }
+.coach-card p { font-size: .78rem; color: var(--ink2); line-height: 1.55; margin: 0 0 .9rem; word-break: keep-all; }
+.coach-dots { display: flex; gap: .25rem; justify-content: center; margin-bottom: .7rem; }
+.coach-dots i { width: .34rem; height: .34rem; border-radius: 50%; background: #4a3424; display: block; }
+.coach-dots i.on { background: var(--brass2); }
 
 /* 배너 */
 .banner {
@@ -935,6 +955,7 @@ b, strong { font-weight: 800; }
     <div class="rw-deck" id="rwDeck"></div>
     <div class="rw-side">
       <button class="btn ghost small" id="btnRest">한 잔 쉬기 · 15 G <span id="restNote"></span></button>
+      <button class="btn ghost small" id="btnReroll">보상 새로 고르기 · 8 G</button>
     </div>
     <footer class="rw-foot">
       <button class="btn primary big" id="btnNext" disabled>다음 손님</button>
@@ -968,6 +989,7 @@ b, strong { font-weight: 800; }
   </div>
 
   <div class="banner" id="banner"></div>
+  <div class="coach" id="coach" hidden></div>
   <div class="toasts" id="toasts"></div>
 </div>
 
@@ -1117,7 +1139,13 @@ window.CD = window.CD || {};
     { id: 'staranise', name: '스타 아니스', tone: 'gold', rar: 4, cond: 'tripleOf1', fx: { dmg: { v: 34, adj: 3, up: 5 } }, flavor: '가장 낮은 눈이 가장 아프다.' },
     { id: 'cherrybomb', name: '체리 밤', tone: 'gold', rar: 4, cond: 'pairOf2', fx: { dmg: { v: 26, adj: 3 }, burst: { v: 8 } }, flavor: '두 알이면 충분한 폭발.' },
     { id: 'fireball', name: '파이어볼', tone: 'gold', rar: 4, cond: 'five', fx: { dmg: { v: 55, adj: 4, up: 6 } }, flavor: '다섯 개의 같은 눈. 전설의 잔.' },
-    { id: 'eveningstar', name: '이브닝 스타', tone: 'gold', rar: 4, cond: 'evenTriple', fx: { dmg: { v: 22, adj: 2, up: 3 }, act: { v: 1 } }, flavor: '한 번 더, 해가 지기 전에.' }
+    { id: 'eveningstar', name: '이브닝 스타', tone: 'gold', rar: 4, cond: 'evenTriple', fx: { dmg: { v: 22, adj: 2, up: 3 }, act: { v: 1 } }, flavor: '한 번 더, 해가 지기 전에.' },
+    { id: 'blossom', name: '오렌지 블로섬', tone: 'blue', rar: 2, cond: 'triple', fx: { dmg: { v: 14, adj: 2, up: 2 }, reroll: { v: 1 } }, flavor: '꽃잎이 다음 손짓을 부른다.' },
+    { id: 'velvet', name: '벨벳 해머', tone: 'red', rar: 3, cond: 'fullHouse', fx: { dmg: { v: 20, adj: 3, up: 3 }, str: { v: 2 } }, flavor: '부드러운 망치가 뼈를 부순다.' },
+    { id: 'icepeak', name: '아이스 피크', tone: 'blue', rar: 2, cond: 'smallStraight', fx: { blk: { v: 10, adj: 2, up: 2 }, thorn: { v: 3 } }, flavor: '봉우리에 닿으면 손이 찢긴다.' },
+    { id: 'cascade', name: '골든 캐스케이드', tone: 'gold', rar: 3, cond: 'sum1214', fx: { gold: { v: 6 }, heal: { v: 4, up: 1 } }, flavor: '황금빛이 잔을 타고 흐른다.' },
+    { id: 'blackrussian', name: '블랙 러시안', tone: 'red', rar: 3, cond: 'allDiff', fx: { dmg: { v: 15, adj: 2, up: 2 }, vuln: { v: 2 } }, flavor: '다섯 가지 어둠이 겹친다.' },
+    { id: 'cherrysoda', name: '체리 소다', tone: 'green', rar: 1, cond: 'pairOf2', fx: { blk: { v: 6, adj: 1 }, heal: { v: 4 } }, flavor: '두 알이면 충분한 위로.' }
   ];
 
   CD.coasterById = {};
@@ -1170,7 +1198,10 @@ window.CD = window.CD || {};
     { id: 'trophy_cup', name: '우승컵', rar: 3, desc: '빙고마다 이번 전투 피해 +3', flavor: '한 번 이기면 계속 이긴다.' },
     { id: 'candle_stub', name: '초 꽁초', rar: 2, desc: '턴 종료 시 방어 2 유지', flavor: '꺼지기 직전의 촛불.' },
     { id: 'smoke_ring', name: '연기 고리', rar: 2, desc: '취약 지속 +1턴', flavor: '고리가 풀리지 않는다.' },
-    { id: 'copper_abacus', name: '구리 주판', rar: 1, desc: '상점 가격 30% 할인', flavor: '알을 튕길 때마다 값이 줄어든다.' }
+    { id: 'copper_abacus', name: '구리 주판', rar: 1, desc: '상점 가격 30% 할인', flavor: '알을 튕길 때마다 값이 줄어든다.' },
+    { id: 'drunken_glass', name: '주정뱅이의 잔', rar: 2, desc: '체력이 절반 이하일 때 피해 +5', flavor: '취할수록 손이 매서워진다.' },
+    { id: 'silver_candlestick', name: '은 촛대', rar: 2, desc: '턴 시작 시 적에게 3 피해', flavor: '촛농이 떨어질 때마다 지진다.' },
+    { id: 'wax_figure', name: '밀랍 인형', rar: 3, desc: '최대 체력 +12, 치유 효과 -2', flavor: '나를 닮은 인형이 대신 녹는다.' }
   ];
   CD.relicById = {};
   CD.RELICS.forEach(function (r) { CD.relicById[r.id] = r; });
@@ -1227,6 +1258,16 @@ window.CD = window.CD || {};
       id: 'wraith2', name: '심야의 망령', sprite: 'enemy_wraith', hp: 96, kind: 'normal',
       intro: '자정을 넘긴 안개가 짙어진다.',
       moves: [{ k: 'poison', v: 6, label: '심야 안개' }, { k: 'multi', v: 7, hits: 2, label: '그림자 손' }, { k: 'debuff', d: 'seal', n: 2, v: 4, label: '숨죽이기' }]
+    },
+    {
+      id: 'drunkard', name: '주정뱅이', sprite: 'enemy_imp', hp: 82, kind: 'normal',
+      intro: '빈 잔을 들고 비틀거리며 다가온다.',
+      moves: [{ k: 'atk', v: 13, label: '휘청이는 주먹' }, { k: 'buff', v: 3, label: '취기' }, { k: 'multi', v: 6, hits: 3, label: '연속 잔부딪기' }]
+    },
+    {
+      id: 'golem2', name: '서리 성배', sprite: 'enemy_golem', hp: 104, kind: 'normal',
+      intro: '얼음으로 빚은 성배가 손님 자리에 놓인다.',
+      moves: [{ k: 'blk', v: 14, label: '빙결' }, { k: 'atk', v: 15, label: '성배 강타' }, { k: 'poison', v: 5, label: '서리 독' }]
     }
   ];
   CD.enemyById = {};
@@ -1398,6 +1439,7 @@ window.CD = window.CD || {};
       log: [], over: false, won: false, startedAt: Date.now(), t0: Date.now(),
       daily: seedStr || null
     };
+    if (run.relics.indexOf('wax_figure') >= 0) { run.maxHp += 12; run.hp += 12; }
     run._rngSeed = E.hashStr(seed);
     run._rng = mulberry32(run._rngSeed);
     E.state.run = run;
@@ -1600,6 +1642,7 @@ window.CD = window.CD || {};
     if (E.hasRelic('rusted_grail')) v += 2;
     if (E.hasRelic('ruby_ring')) v += 4;
     if (E.hasRelic('dice_sigil') && CD.CONDS.allDiff.test(b.dice)) v += 7;
+    if (E.hasRelic('drunken_glass') && E.state.run.hp * 2 <= E.state.run.maxHp) v += 5;
     v += b.strBonus;
     if (b.weak > 0) v = Math.round(v * 0.75);
     if (b.enemy.vuln > 0) v = Math.round(v * 1.5);
@@ -1614,6 +1657,7 @@ window.CD = window.CD || {};
     var v = E.fxValue(c, 'heal', adj);
     if (E.hasRelic('silver_strainer')) v += 2;
     if (E.classId() === 'emerald') v += 2;
+    if (E.hasRelic('wax_figure')) v -= 2;
     return Math.max(0, Math.round(v));
   };
   E.poisonOf = function (c) {
@@ -1826,6 +1870,11 @@ window.CD = window.CD || {};
       if (r.hp <= 0) { E.loseBattle(); return; }
     }
     b.block = 0;
+    if (E.hasRelic('silver_candlestick') && b.enemy.hp > 0) {
+      E.hurtEnemy(3, '은 촛대');
+      E.log('은 촛대가 3 피해', 'dot');
+      if (b.enemy.hp <= 0) { E.winBattle(); return; }
+    }
     if (E.hasRelic('crystal_ice')) b.block += 3;
     if (E.hasRelic('velvet_glove')) b.block += b.hold.filter(Boolean).length * 2;
     if (b.turn === 1 && E.hasRelic('star_chart')) b.block += 6;
@@ -1969,6 +2018,18 @@ window.CD = window.CD || {};
     else if (it.type === 'upgrade') E.upgrade(it.id);
     else if (it.type === 'heal') r.hp = Math.min(r.maxHp, r.hp + it.v);
     r.shop.items.splice(i, 1);
+    E.saveRun();
+    return true;
+  };
+  E.rerollReward = function () {
+    var r = E.state.run;
+    if (!r || !r.reward || r.reward.taken) return false;
+    var cost = 8;
+    if (r.gold < cost) return false;
+    r.gold -= cost;
+    var b = r.battle;
+    E.prepareReward();
+    r.reward.rerolled = (r.reward.rerolled || 0) + 1;
     E.saveRun();
     return true;
   };
@@ -2337,7 +2398,7 @@ window.CD = window.CD || {};
     wax_seal: '☾', silver_bell: '♧', rusted_grail: '⚱', master_shaker: '♨', guest_ledger: '❖',
     absinthe_bottle: '⚱', ember_charm: '✦', velvet_glove: '✋', cracked_flask: '⚗', brass_bellows: '♨',
     night_cap: '☾', dice_sigil: '⬢', silver_strainer: '⌘', trophy_cup: '♛', candle_stub: '✧',
-    smoke_ring: '◌', copper_abacus: '⚖'
+    smoke_ring: '◌', copper_abacus: '⚖', drunken_glass: '♨', silver_candlestick: '✧', wax_figure: '☾'
   };
   var PIPS = {
     1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
@@ -3081,8 +3142,38 @@ window.CD = window.CD || {};
     E.newRun(cls, asc || 0, null);
     show('battle');
     renderBattle();
-    var e = E.state.run.battle.enemy;
     A.play('turn');
+    if (!E.state.meta.seenHelp) setTimeout(showCoach, 450);
+  }
+
+  var COACH = [
+    { h: '주사위를 굴린다', p: '주사위 5개를 굴려 조합을 맞춥니다. 손가락으로 눌러 잠그면(홀드) 다음 굴림에서 바뀌지 않습니다. 리롤은 최대 3회.' },
+    { h: '금빛 코스터를 터뜨린다', p: ' 현재 주사위로 조건을 채운 코스터가 금빛으로 빛납니다. 눌러서 예상 피해와 인접 보너스를 확인하고 발동하세요. 한 턴에 1개.' },
+    { h: '한 줄을 완성한다', p: '토큰 4개를 한 줄로 채우면 그 줄이 연쇄 폭발하며 새 코스터로 교체됩니다. 이게 피냐 콜라다이스!' }
+  ];
+  var coachIdx = 0;
+  function showCoach() {
+    var c = $('coach');
+    if (!c) return;
+    coachIdx = 0;
+    renderCoach();
+    c.hidden = false;
+  }
+  function renderCoach() {
+    var step = COACH[coachIdx];
+    var dots = COACH.map(function (_, i) { return '<i class="' + (i === coachIdx ? 'on' : '') + '"></i>'; }).join('');
+    $('coach').innerHTML = '<div class="coach-card"><p class="coach-step">첫 잔 안내 ' + (coachIdx + 1) + ' / ' + COACH.length + '</p>' +
+      '<h3>' + step.h + '</h3><p>' + step.p + '</p><div class="coach-dots">' + dots + '</div>' +
+      '<button class="btn primary" id="coachNext">' + (coachIdx === COACH.length - 1 ? '시작하기' : '다음') + '</button></div>';
+    $('coachNext').onclick = function () {
+      A.play('tap');
+      coachIdx++;
+      if (coachIdx >= COACH.length) {
+        $('coach').hidden = true;
+        E.state.meta.seenHelp = true; E.saveMeta();
+        UI.banner('1번째 턴', '주사위를 굴리세요');
+      } else renderCoach();
+    };
   }
   function continueRun() {
     var r = E.resumeRun();
@@ -3130,6 +3221,10 @@ window.CD = window.CD || {};
     };
     $('btnRest').onclick = function () {
       if (E.rest()) { A.play('heal'); renderReward(); UI.toast('체력을 회복했습니다'); }
+    };
+    $('btnReroll').onclick = function () {
+      if (E.rerollReward()) { A.play('tap'); renderReward(); }
+      else UI.toast('금화가 부족합니다');
     };
     $('btnAgain').onclick = function () { goTitle(); };
     $('btnToTitle').onclick = goTitle;
