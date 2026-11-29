@@ -447,6 +447,12 @@ b, strong { font-weight: 800; }
   50% { box-shadow: 0 0 0 1px rgba(244, 212, 137, .95), 0 0 20px rgba(233, 189, 88, .55), inset 0 0 22px rgba(233, 189, 88, .22); }
 }
 .cell.ready .c-name { color: #fff0cf; }
+.cell.flip { animation: flipIn .5s cubic-bezier(.2, .9, .3, 1); }
+@keyframes flipIn {
+  0% { transform: rotateY(90deg) scale(.9); opacity: .2; }
+  60% { transform: rotateY(-8deg) scale(1.02); opacity: 1; }
+  100% { transform: rotateY(0) scale(1); }
+}
 .cell.sel { transform: scale(.955); border-color: #ffe6ac; box-shadow: 0 0 0 2px #ffe6ac, 0 0 22px rgba(255, 220, 150, .5); }
 .cell.used { cursor: default; }
 .cell.unmet .c-cond { opacity: .5; }
@@ -730,6 +736,10 @@ b, strong { font-weight: 800; }
 @keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
 
 /* 짧은 화면 */
+@media (max-height: 700px) {
+  .legend { display: none; }
+  .tickbar { height: 1.15rem; font-size: .56rem; }
+}
 @media (max-height: 720px) {
   .stage { height: auto; }
   .enemyImg { height: 100%; }
@@ -784,8 +794,8 @@ b, strong { font-weight: 800; }
   .die { width: 3.1rem; height: 3.1rem; }
   .rollBtn { height: 3.4rem; width: 4.4rem; }
   .btn.end { font-size: .82rem; padding: .55rem 1.2rem; }
-  .sheet { left: 50%; top: 46%; bottom: auto; transform: translate(-50%, -50%); width: min(27rem, 92vw); border-radius: 14px; border: 1px solid var(--brass3); animation: sheetPop .18s cubic-bezier(.2, .9, .3, 1); }
-  @keyframes sheetPop { from { transform: translate(-50%, -46%) scale(.96); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+  .sheet { left: 0; top: 0; bottom: auto; right: auto; width: 26rem; border-radius: 14px; border: 1px solid var(--brass3); animation: fadeIn .16s ease-out; box-shadow: 0 18px 48px rgba(0, 0, 0, .7); }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal { align-items: center; }
   .modal-card { border-radius: 16px; max-height: 80dvh; }
   .cls-list { flex-direction: row; justify-content: center; align-items: stretch; max-width: 60rem; margin: 0 auto; width: 100%; }
@@ -2525,7 +2535,9 @@ window.CD = window.CD || {};
     $('eHpTxt').textContent = Math.max(0, e.hp) + ' / ' + e.maxHp;
     var it = e.intent;
     var iTxt = E.intentText(it, b);
-    $('intentTxt').textContent = iTxt;
+    var iIc = !it ? '' : it.k === 'atk' || it.k === 'multi' || it.k === 'atkvuln' ? '⚔ '
+      : it.k === 'blk' ? '⛨ ' : it.k === 'heal' ? '✚ ' : it.k === 'poison' ? '☣ ' : it.k === 'buff' ? '✦ ' : '✧ ';
+    $('intentTxt').textContent = iIc + iTxt;
     $('intent').className = 'intent' + (it && (it.k === 'blk' || it.k === 'heal') ? ' block' : '');
     // buffs
     var eb = $('eBuffs'); eb.innerHTML = '';
@@ -2648,7 +2660,12 @@ window.CD = window.CD || {};
       if (pv.ok && pv.prog && pv.prog.n >= 3) el2.classList.add('wouldBingo');
       if (ST.sheetCell === k) el2.classList.add('sel');
       el2.innerHTML = cellHtml(c, r, k, b);
+      if (ST.prevBoard && ST.prevBoard[k] && ST.prevBoard[k] !== cid) {
+        el2.classList.add('flip');
+        (function (el) { setTimeout(function () { el.classList.remove('flip'); }, 520); })(el2);
+      }
     }
+    ST.prevBoard = r.board.slice();
   }
 
   /* ---------------- 코스터 시트 ---------------- */
@@ -2661,6 +2678,26 @@ window.CD = window.CD || {};
     var pv = E.preview(idx);
     var tone = CD.TONES[c.tone];
     $('sheet').hidden = false;
+    var sh = $('sheet');
+    if (window.innerWidth >= 900) {
+      var host = $('board').children[idx];
+      var hr = host ? host.getBoundingClientRect() : null;
+      var w = Math.min(420, window.innerWidth * 0.36);
+      sh.style.width = w + 'px';
+      sh.style.transform = 'none';
+      if (hr) {
+        var left = hr.right + 12;
+        if (left + w > window.innerWidth - 16) left = hr.left - w - 12;
+        if (left < 16) left = Math.max(16, Math.min(window.innerWidth - w - 16, hr.left + 20));
+        var top = Math.min(window.innerHeight - 230, Math.max(16, hr.top - 10));
+        sh.style.left = left + 'px';
+        sh.style.top = top + 'px';
+        sh.style.right = 'auto';
+        sh.style.bottom = 'auto';
+      }
+    } else {
+      sh.style.width = ''; sh.style.left = ''; sh.style.top = ''; sh.style.right = ''; sh.style.bottom = '';
+    }
     var chip = $('shTone');
     chip.textContent = c.tone === 'green' ? '페어' : c.tone === 'blue' ? '트리플' : c.tone === 'red' ? '복합' : '전설';
     chip.style.setProperty('--tc', tone.color); chip.style.background = tone.color;
@@ -2741,13 +2778,14 @@ window.CD = window.CD || {};
     A.play('roll');
     var row = $('diceRow');
     for (var i = 0; i < 5; i++) if (!b.hold[i]) row.children[i].classList.add('rolling');
-    E.rollDice(false);
+    ST.busy = true;
     setTimeout(function () {
+      E.rollDice(false);
       for (var i = 0; i < 5; i++) row.children[i].classList.remove('rolling');
       A.play('land');
+      ST.busy = false;
       renderBattle();
-    }, 220);
-    renderBattle();
+    }, 200);
   }
 
   function fire(idx) {
