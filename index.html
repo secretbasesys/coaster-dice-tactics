@@ -1527,7 +1527,29 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
   100% { opacity: 0; transform: scale(1.28); }
 }
 
-/* 보스 등장: 무대를 덮는 암전 위로 카드가 찍히는 슬램 */
+/* 등장 카드 — 일반은 강철, 보스는 홍염, 변종은 금빛 */
+.ei-card {
+  position: relative; width: min(26rem, 96%);
+  padding: .62rem .85rem .7rem; text-align: center;
+  border: 2px solid #4a63a2; border-radius: 8px;
+  background:
+    radial-gradient(110% 80% at 50% 30%, rgba(44, 66, 112, .6), rgba(9, 13, 24, 1) 72%),
+    #090d18;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(150, 180, 240, .12);
+}
+.ei-card::before, .ei-card::after {
+  content: ''; position: absolute; left: 6%; right: 6%; height: 3px;
+  background: repeating-linear-gradient(90deg, #9fc0ff 0 8px, rgba(120, 160, 220, .14) 8px 16px);
+  opacity: .8;
+}
+.ei-card::before { top: .26rem; }
+.ei-card::after { bottom: .26rem; }
+.eintro:not(.boss):not(.var) .ei-card { width: min(21rem, 94%); padding: .4rem .7rem .46rem; }
+.eintro:not(.boss):not(.var) .ei-n { font-size: clamp(.95rem, 4vw, 1.16rem); margin: 0 0 .12rem; }
+.ei-k { color: #a9c2f0; }
+.ei-n { color: #eaf1ff; }
+
+/* 보스: 무대를 덮는 암전 위로 카드가 찍힌다 */
 .eintro.boss {
   top: 0; bottom: 0;
   display: flex; align-items: center; justify-content: center;
@@ -1538,23 +1560,21 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
   animation: bossVeil .3s ease-out both;
 }
 @keyframes bossVeil { from { opacity: 0; } to { opacity: 1; } }
-.ei-card {
-  position: relative; width: min(30rem, 96%);
-  padding: .62rem .85rem .7rem; text-align: center;
-  border: 2px solid #d8566e; border-radius: 8px;
+.eintro.boss .ei-card {
+  border-color: #d8566e;
   background:
     radial-gradient(110% 80% at 50% 30%, rgba(136, 44, 68, .62), rgba(10, 7, 16, 1) 70%),
     #0a0710;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .62), inset 0 0 0 1px rgba(255, 170, 150, .14);
   animation: bossSlam .62s cubic-bezier(.16, 1.2, .3, 1) both;
 }
-.ei-card::before, .ei-card::after {
-  content: ''; position: absolute; left: 6%; right: 6%; height: 3px;
+.eintro.boss .ei-card::before, .eintro.boss .ei-card::after {
   background: repeating-linear-gradient(90deg, #ffcf8a 0 8px, rgba(255, 150, 90, .16) 8px 16px);
-  opacity: .85;
 }
-.ei-card::before { top: .26rem; }
-.ei-card::after { bottom: .26rem; }
+.eintro.boss .ei-k { color: #ff9d84; letter-spacing: .34em; font-size: .56rem; margin: 0 0 .28rem; }
+.eintro.boss .ei-n { font-size: clamp(1.24rem, 5.6vw, 1.9rem); margin: 0 0 .3rem; }
+.eintro.boss .ei-g { display: block; font-size: .64rem; max-width: 32rem; margin: 0 auto; color: #f0dcc4; }
+.eintro.boss .ei-g i { color: #ffb08a; }
 @keyframes bossSlam {
   0% { opacity: 0; transform: translateY(-90%) scale(1.06); }
   48% { opacity: 1; transform: translateY(0) scale(1.01); }
@@ -1562,43 +1582,20 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
   74% { transform: translateY(2px); }
   100% { opacity: 1; transform: none; }
 }
-.eintro.boss .ei-k { letter-spacing: .34em; font-size: .56rem; margin: 0 0 .28rem; }
-.eintro.boss .ei-n { font-size: clamp(1.24rem, 5.6vw, 1.9rem); margin: 0 0 .3rem; }
-.eintro.boss .ei-g { display: block; font-size: .64rem; max-width: 32rem; margin: 0 auto; color: #f0dcc4; }
-.eintro.boss .ei-g i { color: #ffb08a; }
-/* Lv.3 각성: 금빛 왕관과 섬광 */
-.cell.awake {
-  animation: awakePulse .9s ease-out both;
-  z-index: 4;
+
+/* 변종: 금빛 테두리 */
+.eintro.var .ei-card {
+  border-color: #c9963c;
+  background:
+    radial-gradient(110% 80% at 50% 28%, rgba(104, 68, 24, .42), rgba(12, 10, 7, 1) 64%),
+    #0c0a07;
 }
-@keyframes awakePulse {
-  0% { box-shadow: inset 0 0 0 2px #ffe08a, 0 0 0 rgba(255, 220, 140, 0); }
-  22% { box-shadow: inset 0 0 0 3px #fff1c2, 0 0 26px rgba(255, 214, 130, .85); }
-  100% { box-shadow: inset 0 0 0 1px rgba(255, 224, 138, .28), 0 0 0 rgba(255, 220, 140, 0); }
+.eintro.var .ei-card::before, .eintro.var .ei-card::after {
+  background: repeating-linear-gradient(90deg, #ffd88a 0 8px, rgba(220, 160, 70, .16) 8px 16px);
 }
-.awakecrown {
-  position: absolute; left: 50%; top: -6%; transform: translateX(-50%);
-  width: 62%; height: 26%; z-index: 7; pointer-events: none;
-  display: flex; align-items: flex-end; justify-content: space-between;
-}
-.awakecrown i {
-  width: 18%; background: linear-gradient(180deg, #fff6cf, #ffcf63);
-  box-shadow: 0 0 8px rgba(255, 210, 120, .9);
-  animation: crownUp .9s steps(3) both;
-  opacity: 0;
-}
-.awakecrown i:nth-child(1) { height: 44%; animation-delay: 0ms; }
-.awakecrown i:nth-child(2) { height: 76%; animation-delay: 40ms; }
-.awakecrown i:nth-child(3) { height: 100%; animation-delay: 80ms; }
-.awakecrown i:nth-child(4) { height: 76%; animation-delay: 120ms; }
-.awakecrown i:nth-child(5) { height: 44%; animation-delay: 160ms; }
-@keyframes crownUp {
-  0% { opacity: 0; transform: translateY(40%); }
-  35% { opacity: 1; transform: none; }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-22%); }
-}
-.eintro.boss.out { animation: eiOut .55s ease-in forwards; }
+.eintro.var .ei-k { color: #ffcf8a; }
+.eintro.var .ei-n { color: #fff6e2; }
+
 .enemyImg.enter { animation: bossIn .8s cubic-bezier(.16, 1.1, .3, 1) both; }
 @keyframes bossIn {
   0% { opacity: 0; transform: translateY(-26px) scale(.82); filter: brightness(2.2) saturate(.4); }
@@ -1631,6 +1628,14 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
 .settings-row .set-l { display: flex; align-items: center; gap: .5rem; }
 .settings-row .set-l .pix { width: 1.15rem; height: 1.15rem; opacity: .95; }
 .modal-body .settings-ver { font-size: .62rem; color: #8d7a66; margin-top: .8rem; }
+
+/* v5.7 — 심연의 변종 칩 */
+.gim.var {
+  color: #ffe9c4; border-color: #b8863a;
+  background: linear-gradient(180deg, rgba(120, 82, 32, .95), rgba(62, 40, 16, .95));
+  box-shadow: 0 0 10px rgba(255, 190, 90, .22);
+}
+.gim.var i { color: #ffd06a; }
 
 </style>
 </head>
@@ -1856,7 +1861,7 @@ img, .enemyImg, .cls-port, .nx-img, .guest-face { image-rendering: pixelated; im
    룬 다이스 그리드 — 데이터 (룬석판·조건·모험가·유물·몬스터)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '5.6.0';
+CD.VERSION = '5.7.0';
 CD.PNG_ASSETS = [];
 (function (CD) {
   'use strict';
@@ -2026,6 +2031,12 @@ CD.PNG_ASSETS = [];
     { id: 'thunder', name: '천둥 룬', tone: 'blue', rar: 3, cond: 'sum1719', fx: { dmg: { v: 20, adj: 3, up: 3 }, vuln: { v: 1 } }, flavor: '하늘의 합이 맞으면 벼락이 떨어진다.' },
     { id: 'holy', name: '성수 룬', tone: 'green', rar: 2, cond: 'twoPair', fx: { heal: { v: 7, up: 2 }, blk: { v: 6, adj: 1 } }, flavor: '두 쌍이 모이면 샘이 솟는다.' },
     { id: 'magma', name: '용암 룬', tone: 'red', rar: 3, cond: 'allHigh', fx: { dmg: { v: 24, adj: 2, up: 3 }, poison: { v: 3 } }, flavor: '높은 눈이 땅을 녹인다.' },
+    /* --- v5.7 --- */
+    { id: 'frostcrown', name: '서리 왕관 룬', tone: 'blue', rar: 3, cond: 'evenTriple', fx: { blk: { v: 14, adj: 2, up: 2 }, thorn: { v: 3 } }, flavor: '짝수 셋이 왕관을 이루고, 닿는 손을 얼린다.' },
+    { id: 'hancold', name: '한기 룬', tone: 'blue', rar: 2, cond: 'tripleOf1', fx: { dmg: { v: 12, adj: 2, up: 2 }, blk: { v: 8, adj: 1 } }, flavor: '가장 낮은 눈이 가장 차갑다.' },
+    { id: 'dawnbell', name: '여명 룬', tone: 'gold', rar: 3, cond: 'pairOf6', fx: { dmg: { v: 18, adj: 2, up: 3 }, heal: { v: 6 } }, flavor: '여섯이 두 번 모이면 새벽이 온다.' },
+    { id: 'abyssong', name: '심연의 노래 룬', tone: 'red', rar: 3, cond: 'sum2123', fx: { poison: { v: 7 }, blk: { v: 9, adj: 2 } }, flavor: '무거운 합이 낮게 울린다.' },
+    { id: 'starpath', name: '별의 길 룬', tone: 'gold', rar: 4, cond: 'allDiff', fx: { pierce: { v: 18, adj: 2, up: 3 }, gold: { v: 4 } }, flavor: '다섯 갈래 길이 하나의 별로 모인다.' },
     /* --- 모험가 전용 (시그니처) --- */
     { id: 'brassmark', name: '기사의 문장', tone: 'green', rar: 3, cond: 'twoPair', sig: 'brass', fx: { blk: { v: 10, adj: 3, up: 2 }, dmg: { v: 8, adj: 1 } }, flavor: '정확히 두 번, 방패를 세운다.' },
     { id: 'rubyheart', name: '마법사의 심장', tone: 'red', rar: 3, cond: 'triple', sig: 'ruby', fx: { dmg: { v: 16, adj: 2, up: 3 }, vuln: { v: 2 } }, flavor: '세 번 뛰면 불이 붙는다.' },
@@ -2093,6 +2104,10 @@ CD.PNG_ASSETS = [];
     { id: 'loaded_dice', name: '조작된 주사위', rar: 2, desc: '리롤 +1', flavor: '무게가 한쪽으로 쏠려 있다.' },
     { id: 'marked_deck', name: '표시된 카드', rar: 2, desc: '상점 가격 20% 할인', flavor: '모서리에 손톱 자국.' },
     { id: 'lucky_coin', name: '행운의 동전', rar: 3, desc: '체인마다 골드 +4', flavor: '앞면만 나오는 동전.' },
+    /* --- v5.7 별의 서약 --- */
+    { id: 'star_lens', name: '별의 렌즈', rar: 3, desc: '6의 눈 1개당 피해 +1', flavor: '여섯의 빛만 모아 본다.' },
+    { id: 'comet_shard', name: '혜성 조각', rar: 2, desc: '체인 폭발 시 골드 +3', flavor: '떨어진 별은 금빛 가루를 남긴다.' },
+    { id: 'orbit_ring', name: '궤도 반지', rar: 2, desc: '전투 첫 턴 발동 +1', flavor: '한 바퀴 돌면 손이 한 번 더 움직인다.' },
     /* --- v3.x --- */
     { id: 'night_lantern', name: '밤의 등불', rar: 2, desc: '전투 시작 시 방어 8', flavor: '불빛이 어둠을 밀어낸다.' },
     { id: 'seven_eyes', name: '일곱 눈의 성각', rar: 3, desc: '짝수 눈 1개당 피해 +2', flavor: '짝수는 언제나 짝을 찾는다.' },
@@ -2149,6 +2164,12 @@ CD.PNG_ASSETS = [];
       relics: ['guest_ledger', 'cracked_flask', 'silver_strainer'],
       b2: { name: '두둑한 주머니', desc: '전투에서 승리할 때 골드 5를 더 받습니다.', ic: '❖' },
       b3: { name: '비상금', desc: '전투에서 승리할 때 체력을 8 더 회복합니다.', ic: '✚' }
+    },
+    {
+      id: 'star', name: '별의 서약', tone: '#fbbf24',
+      relics: ['star_lens', 'comet_shard', 'orbit_ring'],
+      b2: { name: '유성', desc: '체인 폭발 피해가 8 증가합니다.', ic: '✦' },
+      b3: { name: '별의 서약', desc: '체인마다 다음 턴 리롤이 1 늘어납니다.', ic: '✧' }
     },
     {
       id: 'nightfall', name: '심연의 잔향', tone: '#a78bfa',
@@ -2289,6 +2310,17 @@ CD.PNG_ASSETS = [];
   CD.ENEMIES.forEach(function (e) { CD.enemyById[e.id] = e; });
 
   /* ---------- 모험 구성 ---------- */
+  /* ---------- 심연의 변종 (13층 이후) ---------- */
+  CD.ENEMY_VARIANTS = [
+    { id: 'hardened', name: '굳은살', prefix: '굳은살', gim: { armor: 1 }, hp: 1.1, intro: '살갗이 돌처럼 굳어 있다.' },
+    { id: 'thorned', name: '가시', prefix: '가시 돋친', gim: { thorns: 2 }, hp: 1.05, intro: '몸마다 가시가 솟아 있다.' },
+    { id: 'reviving', name: '되살아남', prefix: '되살아나는', gim: { regen: 3 }, hp: 1.05, intro: '상처가 메워지고 있다.' },
+    { id: 'drought', name: '메마름', prefix: '메마른', gim: { sealTurn: 1 }, hp: 1.05, intro: '공기가 바싹 말라 손이 굳는다.' },
+    { id: 'greedy', name: '탐욕', prefix: '탐욕스러운', gim: { tax: 2 }, hp: 1.05, intro: '주머니를 노려본다.' }
+  ];
+  CD.variantById = {};
+  CD.ENEMY_VARIANTS.forEach(function (v) { CD.variantById[v.id] = v; });
+
   CD.JOURNEY = [
     { floor: 1, enemy: 'merchant' }, { floor: 2, enemy: 'golem' }, { floor: 3, enemy: 'imp' },
     { floor: 4, enemy: 'colossus', boss: true },
@@ -2382,7 +2414,10 @@ CD.PNG_ASSETS = [];
     { id: 'firstabyss', name: '심연의 입구', desc: '끝없는 심연에 처음 들어선다' },
     { id: 'deep10', name: '깊은 잠', desc: '심연 10층(22층)을 넘는다' },
     { id: 'awaken1', name: '첫 각성', desc: '룬 하나를 각성시킨다' },
-    { id: 'awaken3', name: '각성의 방', desc: '한 판에서 각성 룬 3개를 만든다' }
+    { id: 'awaken3', name: '각성의 방', desc: '한 판에서 각성 룬 3개를 만든다' },
+    { id: 'oath', name: '별의 서약', desc: '별의 서약 세트를 완성한다' },
+    { id: 'variant', name: '변종 사냥꾼', desc: '심연의 변종을 꺾는다' },
+    { id: 'awakechain', name: '각성의 폭발', desc: '각성 룬의 폭발로 체인을 완성한다' }
   ];
 
   /* ---------- 심연의 변칙 (8층 주기) ---------- */
@@ -3005,6 +3040,18 @@ CD.PNG_ASSETS = [];
       if (anom.id === 'thorn') b.gim.thorns += 2;
       E.noteAnom(anom.id);
     });
+    // 심연의 변종 — 13층 이후 일반 몬스터에게 기믹이 하나 더 붙는다
+    if (floor > 12 && !node.boss && CD.ENEMY_VARIANTS.length) {
+      if (Math.floor(r._rng() * 100) < 45) {
+        var vv = CD.ENEMY_VARIANTS[Math.floor(r._rng() * CD.ENEMY_VARIANTS.length)];
+        b.variant = vv.id;
+        b.enemy.name = vv.prefix + ' ' + base.name;
+        b.enemy.intro = vv.intro;
+        b.enemy.maxHp = Math.round(b.enemy.maxHp * (vv.hp || 1.05));
+        b.enemy.hp = b.enemy.maxHp;
+        Object.keys(vv.gim).forEach(function (k) { b.gim[k] = (b.gim[k] || 0) + vv.gim[k]; });
+      }
+    }
     b.enemy.armor = b.gim.armor;
     b.enemy.regen = b.gim.regen;
     b.enemy.thorns = b.gim.thorns;
@@ -3104,6 +3151,10 @@ CD.PNG_ASSETS = [];
   };
   E.gimChips = function (b) {
     var out = [], g = (b && b.gim) || {};
+    if (b && b.variant) {
+      var vinfo = CD.variantById && CD.variantById[b.variant];
+      out.push({ ic: '✧', t: '변종 · ' + (vinfo ? vinfo.name : '심연'), cls: 'var', tip: '심연의 변종 — 기믹이 하나 더 붙은 개체입니다. 승리 시 골드 +2' });
+    }
     if (g.armor) out.push({ ic: '⛨', t: '피해 -' + g.armor, cls: 'def', tip: '받는 피해 -' + g.armor });
     if (g.regen) out.push({ ic: '✚', t: '재생 ' + g.regen, cls: 'heal', tip: '몬스터 턴 시작 회복 ' + g.regen });
     if (g.tax) out.push({ ic: '✋', t: '강탈 ' + g.tax, cls: 'gold', tip: '내 턴 시작 금화 -' + g.tax });
@@ -3342,6 +3393,7 @@ CD.PNG_ASSETS = [];
       v += ev * 2;
     }
     if (E.hasRelic('moon_shard')) v += b.hold.filter(Boolean).length * 2;
+    if (E.hasRelic('star_lens')) { var six = 0; for (var q6 = 0; q6 < b.dice.length; q6++) if (b.dice[q6] === 6) six++; v += six; }
     if (E.hasAnom(b, 'even')) {
       var ev2 = 0; for (var q2 = 0; q2 < b.dice.length; q2++) if (!(b.dice[q2] % 2)) ev2++;
       v += ev2 * 3;
@@ -3482,9 +3534,9 @@ CD.PNG_ASSETS = [];
       if (dmg) { E.hurtEnemy(dmg, c.name, true); total += dmg; }
       if (blk) b.block += blk;
       if (heal) r.hp = Math.min(r.maxHp, r.hp + heal);
-      hits.push({ cell: j, dmg: dmg, blk: blk, heal: heal, name: c.name });
+      hits.push({ cell: j, dmg: dmg, blk: blk, heal: heal, name: c.name, id: c.id, lv: E.lvlOf(c.id) });
     });
-    var extra = 12 + b.burstBonus + b.bingoCount * 6 + (E.hasRelic('ember_charm') ? 10 : 0) + (E.setOn('legend', 2) ? 10 : 0);
+    var extra = 12 + b.burstBonus + b.bingoCount * 6 + (E.hasRelic('ember_charm') ? 10 : 0) + (E.setOn('legend', 2) ? 10 : 0) + (E.setOn('star', 2) ? 8 : 0);
     if (E.hasAnom(b, 'bingo')) extra = Math.round(extra * 1.5);
     var bm = E.chalRule('bingoMul');
     if (bm) extra = Math.round(extra * bm);
@@ -3493,9 +3545,12 @@ CD.PNG_ASSETS = [];
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
     if (E.hasRelic('lucky_coin')) r.gold += 4;
     if (E.hasRelic('toast_goblet')) b.rerollNext += 1;
+    if (E.hasRelic('comet_shard')) r.gold += 3;
+    if (E.setOn('star', 3)) b.rerollNext += 1;
     if (b.cursed && b.cursed.length) E.unlockAch('cursebingo');
     if (b.anoms && b.anoms.length) E.unlockAch('anomaly');
     if (b.bingoCount >= 5) E.unlockAch('chain5');
+    if (hits.some(function (h) { return h.lv >= 3; })) E.unlockAch('awakechain');
     if (E.hasRelic('trophy_cup')) { b.strBonus += 3; }
     if (E.setOn('legend', 3)) { b.actsExtra += 1; b.pendingActBonus = true; }
     E.unlockAch('bingo');
@@ -3740,6 +3795,7 @@ CD.PNG_ASSETS = [];
     b.over = true; b.phase = 'win';
     var gold = 6 + Math.floor(r.floor * 1.5) + (b.boss ? 12 : 0) + (E.hasRelic('guest_ledger') ? 4 : 0);
     if (E.hasRelic('coin_purse')) gold += 3;
+    if (b.variant) gold += 2;
     if (E.setOn('shelf', 2)) gold += 5;
     if (E.hasAnom(b, 'greed')) gold = Math.max(1, Math.round(gold * 0.7));
     if (r.asc >= 8) gold = Math.max(1, Math.round(gold * 0.75));
@@ -3755,6 +3811,7 @@ CD.PNG_ASSETS = [];
     if (r.battles >= 100) E.unlockAch('hundred');
     if (b.boss && r.floor === 4) E.unlockAch('boss1');
     if (b.boss && r.floor === 8) E.unlockAch('boss2');
+    if (b.variant) E.unlockAch('variant');
     if (b.enemy.id === 'thief' && (b.stolen || 0) >= 2) E.unlockAch('stealwin');
     if (b.enemy.id === 'reflection' && (b.reflected || 0) >= 20) E.unlockAch('mirrorwin');
     if (b.enemy.id === 'nightlord') {
@@ -4602,9 +4659,9 @@ CD.PNG_ASSETS = [];
     if (old) old.remove();
     var base = CD.enemyById[b.enemy.id] || {};
     var g = base.passive || {};
-    var el = ce('div', 'eintro' + (b.boss ? ' boss' : ''));
+    var el = ce('div', 'eintro' + (b.boss ? ' boss' : (b.variant ? ' var' : '')));
     el.innerHTML = '<div class="ei-card">' +
-      '<p class="ei-k">' + (b.boss ? '보스 등장' : '새 몬스터') + '</p>' +
+      '<p class="ei-k">' + (b.boss ? '보스 등장' : (b.variant ? '심연의 변종' : '새 몬스터')) + '</p>' +
       '<p class="ei-n">' + b.enemy.name + '</p>' +
       (g.name ? '<p class="ei-g"><i>' + (g.icon || '✦') + '</i><b>' + g.name + '</b> — ' + g.desc + '</p>' : '') +
       '</div>';
@@ -4628,11 +4685,12 @@ CD.PNG_ASSETS = [];
     }
     var it = $('intro');
     if (it) it.style.visibility = 'hidden';
-    setTimeout(function () { el.classList.add('out'); }, 1900);
+    var hold = (b.boss || b.variant) ? 1900 : 1300;
+    setTimeout(function () { el.classList.add('out'); }, hold);
     setTimeout(function () {
       if (el.parentNode) el.remove();
       if (it) it.style.visibility = '';
-    }, 2560);
+    }, hold + 620);
   }
 
   function renderDice() {
