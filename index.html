@@ -1078,6 +1078,29 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
   72% { opacity: 1; }
   100% { opacity: 0; transform: translateY(-4px); }
 }
+.codex-grid.one { grid-template-columns: 1fr; }
+.cx-tag { font-size: .54rem; color: var(--muted); font-weight: 400; margin-left: .4rem; }
+.setcx .cx-desc b { color: var(--brass2); margin-right: .2rem; }
+
+/* 손님 등장 카드 */
+.eintro {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+  padding: .5rem .7rem .55rem;
+  background: linear-gradient(180deg, rgba(14, 8, 5, 0) 0%, rgba(14, 8, 5, .82) 38%, rgba(10, 6, 4, .96) 100%);
+  border-top: 1px solid rgba(122, 90, 52, .5);
+  animation: eiIn .42s cubic-bezier(.2, .9, .3, 1) both;
+  pointer-events: none;
+}
+.eintro.boss { border-top-color: #7a3a2c; background: linear-gradient(180deg, rgba(30, 8, 6, 0) 0%, rgba(34, 10, 7, .85) 38%, rgba(18, 5, 4, .97) 100%); }
+.eintro.out { animation: eiOut .55s ease-in forwards; }
+@keyframes eiIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes eiOut { to { opacity: 0; transform: translateY(8px); } }
+.ei-k { font-size: .54rem; letter-spacing: .22em; color: var(--brass); margin: 0 0 .12rem; font-weight: 800; }
+.eintro.boss .ei-k { color: #ff9d84; }
+.ei-n { font-family: var(--serif); font-size: clamp(1rem, 4.6vw, 1.35rem); color: #ffe9c8; margin: 0 0 .18rem; letter-spacing: .04em; text-shadow: 0 2px 8px rgba(0, 0, 0, .9); }
+.ei-g { font-size: .62rem; color: #e6d3ae; margin: 0; line-height: 1.4; word-break: keep-all; }
+.ei-g i { font-style: normal; margin-right: .2rem; color: var(--brass2); }
+.ei-g b { color: #ffd79a; }
 
 </style>
 </head>
@@ -1289,7 +1312,7 @@ table.mv td:last-child { text-align: right; color: #ffd79a; font-weight: 700; wh
    코스터 다이스 택틱스 — 데이터 (코스터·조건·클래스·유물·손님)
    ============================================================ */
 window.CD = window.CD || {};
-CD.VERSION = '2.7.0';
+CD.VERSION = '2.8.0';
 (function (CD) {
   'use strict';
 
@@ -1447,22 +1470,22 @@ CD.VERSION = '2.7.0';
   /* ---------- 클래스 ---------- */
   CD.CLASSES = [
     {
-      id: 'brass', name: '황동 연금술사', sub: 'BRASS ALCHEMIST', portrait: 'class_brass', hp: 70,
+      id: 'brass', name: '황동 연금술사', sub: 'BRASS ALCHEMIST', portrait: 'class_brass', hp: 74,
       passive: '코스터를 발동할 때마다 방어 3을 얻습니다.',
       note: '균형형 · 초보자 추천', startRelic: 'brass_jigger', bias: { green: 4, blue: 3, red: 2 }
     },
     {
-      id: 'ruby', name: '루비 소서러', sub: 'RUBY SORCERER', portrait: 'class_ruby', hp: 62,
+      id: 'ruby', name: '루비 소서러', sub: 'RUBY SORCERER', portrait: 'class_ruby', hp: 66,
       passive: '가하는 모든 피해 +3, 대신 최대 체력이 낮습니다.',
       note: '공격형 · 화력 집중', startRelic: 'ruby_ring', bias: { green: 2, blue: 2, red: 4, gold: 1 }
     },
     {
-      id: 'emerald', name: '에메랄드 미스트리스', sub: 'EMERALD MISTRESS', portrait: 'class_emerald', hp: 76,
+      id: 'emerald', name: '에메랄드 미스트리스', sub: 'EMERALD MISTRESS', portrait: 'class_emerald', hp: 80,
       passive: '인접 보너스가 2배, 치유 효과 +2.',
       note: '시너지형 · 보드 장악', startRelic: 'herb_pouch', bias: { green: 5, blue: 2, red: 1 }
     },
     {
-      id: 'sapphire', name: '사파이어 점성술사', sub: 'SAPPHIRE ASTROLOGER', portrait: 'class_sapphire', hp: 66,
+      id: 'sapphire', name: '사파이어 점성술사', sub: 'SAPPHIRE ASTROLOGER', portrait: 'class_sapphire', hp: 70,
       passive: '리롤 +1, 스트레이트 계열 코스터 피해 +6.',
       note: '조작형 · 주사위 통제', startRelic: 'star_chart', bias: { green: 2, blue: 4, red: 2 }
     }
@@ -1592,15 +1615,15 @@ CD.VERSION = '2.7.0';
       moves: [{ k: 'poison', v: 4, label: '초록 안개' }, { k: 'atk', v: 8, label: '차가운 손' }, { k: 'multi', v: 5, hits: 2, label: '이중 손길' }]
     },
     {
-      id: 'colossus', name: '황동의 거인', sprite: 'boss_colossus', hp: 96, kind: 'boss', act: 1,
+      id: 'colossus', name: '황동의 거인', sprite: 'boss_colossus', hp: 82, kind: 'boss', act: 1,
       intro: '뜨거운 증기를 내뿜으며 황동 거인이 일어선다.',
-      passive: { name: '황동 장갑판', icon: '⛨', desc: '받는 모든 피해가 3 감소합니다.', armor: 3 },
-      rage: { at: 0.5, dmg: 5, dmgAdd: 2, text: '과열', desc: '체력이 절반이 되면 과열 — 공격 피해 +5, 연타가 3회로 늘어납니다.' },
-      moves: [{ k: 'atk', v: 12, label: '증기 분출' }, { k: 'blk', v: 14, label: '황동 장갑' }, { k: 'multi', v: 6, hits: 2, label: '연타' }, { k: 'buff', v: 3, label: '과열' }],
+      passive: { name: '황동 장갑판', icon: '⛨', desc: '받는 모든 피해가 2 감소합니다.', armor: 2 },
+      rage: { at: 0.5, dmg: 4, dmgAdd: 1, text: '과열', desc: '체력이 절반이 되면 과열 — 공격 피해 +5, 연타가 3회로 늘어납니다.' },
+      moves: [{ k: 'atk', v: 12, label: '증기 분출' }, { k: 'blk', v: 14, label: '황동 장갑' }, { k: 'multi', v: 6, hits: 2, label: '연타' }, { k: 'buff', v: 2, label: '과열' }],
       moves2: [{ k: 'multi', v: 7, hits: 3, label: '증기 연타' }, { k: 'atk', v: 18, label: '과열 분출' }, { k: 'break', v: 1, label: '증기 세례' }]
     },
     {
-      id: 'witch', name: '촛농 마녀', sprite: 'boss_witch', hp: 118, kind: 'boss', act: 2,
+      id: 'witch', name: '촛농 마녀', sprite: 'boss_witch', hp: 110, kind: 'boss', act: 2,
       intro: '몸에서 수십 개의 초가 타오르는 손님이 미소 짓는다.',
       passive: { name: '밀랍 봉인', icon: '☾', desc: '코스터 두 칸이 저주에 잠깁니다. 손님의 턴마다 저주가 옮겨갑니다.', curse: 2 },
       rage: { at: 0.45, dmg: 4, dmgAdd: 2, text: '촛불 폭주', desc: '체력이 45% 이하가 되면 촛불이 폭주 — 공격 피해 +4, 내 토큰을 태웁니다.' },
@@ -1608,11 +1631,11 @@ CD.VERSION = '2.7.0';
       moves2: [{ k: 'break', v: 2, label: '촛불 삼키기' }, { k: 'multi', v: 7, hits: 4, label: '불꽃 연쇄' }, { k: 'debuff', d: 'burn', n: 4, v: 5, label: '촛농 폭우' }]
     },
     {
-      id: 'dawn', name: '여명의 조주사', sprite: 'boss_dawn', hp: 136, kind: 'boss', act: 3,
+      id: 'dawn', name: '여명의 조주사', sprite: 'boss_dawn', hp: 124, kind: 'boss', act: 3,
       intro: '황금빛 술병을 든 마지막 손님. 새벽이 온다.',
       passive: { name: '여명의 눈', icon: '❄', desc: '6의 눈이 봉인되어 굴릴 때마다 1로 변조됩니다.', sealFace: 6 },
       rage: { at: 0.4, dmg: 6, dmgAdd: 3, text: '일출', desc: '체력이 40% 이하가 되면 일출 — 공격 피해 +6, 내 토큰을 태우고 눈을 봉인합니다.' },
-      moves: [{ k: 'atk', v: 16, label: '여명의 일격' }, { k: 'buff', v: 4, label: '빛의 예열' }, { k: 'heal', v: 14, label: '황금 되돌림' }, { k: 'multi', v: 6, hits: 4, label: '빛의 연쇄' }],
+      moves: [{ k: 'atk', v: 16, label: '여명의 일격' }, { k: 'buff', v: 3, label: '빛의 예열' }, { k: 'heal', v: 14, label: '황금 되돌림' }, { k: 'multi', v: 6, hits: 4, label: '빛의 연쇄' }],
       moves2: [{ k: 'break', v: 2, label: '빛의 수확' }, { k: 'multi', v: 8, hits: 3, label: '새벽 연쇄' }, { k: 'debuff', d: 'vuln', n: 2, v: 6, label: '눈부심' }]
     },
     {
@@ -1921,7 +1944,7 @@ CD.VERSION = '2.7.0';
     var node = E.journeyAt(floor);
     var base = CD.enemyById[node.enemy];
     var asc = r.asc;
-    var mul = 1 + 0.09 * (Math.max(0, floor - 4)) + (asc >= 1 ? 0.15 : 0) + (base.kind === 'boss' && asc >= 5 ? 0.25 : 0);
+    var mul = 1 + 0.075 * (Math.max(0, floor - 4)) + (asc >= 1 ? 0.15 : 0) + (base.kind === 'boss' && asc >= 5 ? 0.25 : 0);
     var hp = Math.round(base.hp * mul);
     var extras = [];
     var b = {
@@ -1929,7 +1952,7 @@ CD.VERSION = '2.7.0';
       enemy: {
         id: base.id, name: base.name, sprite: base.sprite, kind: base.kind, intro: base.intro,
         hp: hp, maxHp: hp, blk: 0, poison: 0, vuln: 0, weak: 0, str: 0, moveIdx: 0, intent: null,
-        dmgAdd: Math.round(floor * 0.32 + (asc >= 3 ? 2 : 0))
+        dmgAdd: Math.round(floor * 0.24 + (asc >= 3 ? 2 : 0))
       },
       dice: [1, 2, 3, 4, 5], hold: [false, false, false, false, false],
       rollsLeft: 0, rollsMax: 2,
@@ -2325,7 +2348,7 @@ CD.VERSION = '2.7.0';
       if (heal) r.hp = Math.min(r.maxHp, r.hp + heal);
       hits.push({ cell: j, dmg: dmg, blk: blk, heal: heal, name: c.name });
     });
-    var extra = 9 + b.burstBonus + b.bingoCount * 5 + (E.hasRelic('ember_charm') ? 10 : 0) + (E.setOn('legend', 2) ? 10 : 0);
+    var extra = 12 + b.burstBonus + b.bingoCount * 6 + (E.hasRelic('ember_charm') ? 10 : 0) + (E.setOn('legend', 2) ? 10 : 0);
     E.hurtEnemy(extra, '빙고');
     total += extra;
     if (E.hasRelic('silver_bell')) r.hp = Math.min(r.maxHp, r.hp + 8);
@@ -2550,7 +2573,7 @@ CD.VERSION = '2.7.0';
     var gm = E.chalRule('goldMul');
     if (gm) gold = Math.max(1, Math.round(gold * gm));
     r.gold += gold;
-    var heal = b.boss ? Math.round(r.maxHp * 0.2) : Math.round(r.maxHp * 0.12);
+    var heal = b.boss ? Math.round(r.maxHp * 0.24) : Math.round(r.maxHp * 0.16);
     if (E.setOn('shelf', 3)) heal += 8;
     r.hp = Math.min(r.maxHp, r.hp + heal);
     b.healOnWin = heal;
@@ -3196,7 +3219,12 @@ CD.VERSION = '2.7.0';
     $('goldTxt').textContent = r.gold;
     $('floorTxt').textContent = r.floor;
     $('actTxt').textContent = r.floor <= 4 ? '1막' : r.floor <= 8 ? '2막' : '3막';
-    ST.battleKey = r.floor + ':' + b.enemy.id;
+    var bk = r.floor + ':' + b.enemy.id + ':' + b.enemy.maxHp;
+    if (ST.battleKey !== bk) {
+      ST.battleKey = bk;
+      if (!ST.firstRender) enemyIntro(b);
+      ST.firstRender = false;
+    }
     // relics
     var rr = $('relicRow'); rr.innerHTML = '';
     r.relics.slice(0, 6).forEach(function (id) {
@@ -3283,6 +3311,22 @@ CD.VERSION = '2.7.0';
     if ($('sealNote')) $('sealNote').hidden = !sfN;
     $('btnRoll').disabled = b.rollsLeft <= 0 || b.phase !== 'player';
     $('btnEnd').disabled = b.phase !== 'player';
+  }
+
+  function enemyIntro(b) {
+    var stage = document.querySelector('.stage');
+    if (!stage) return;
+    var old = stage.querySelector('.eintro');
+    if (old) old.remove();
+    var base = CD.enemyById[b.enemy.id] || {};
+    var g = base.passive || {};
+    var el = ce('div', 'eintro' + (b.boss ? ' boss' : ''));
+    el.innerHTML = '<p class="ei-k">' + (b.boss ? '보스 등장' : '새 손님') + '</p>' +
+      '<p class="ei-n">' + b.enemy.name + '</p>' +
+      (g.name ? '<p class="ei-g"><i>' + (g.icon || '✦') + '</i><b>' + g.name + '</b> — ' + g.desc + '</p>' : '');
+    stage.appendChild(el);
+    setTimeout(function () { el.classList.add('out'); }, 2300);
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 3000);
   }
 
   function renderDice() {
@@ -3987,37 +4031,60 @@ CD.VERSION = '2.7.0';
   function showCodex(tab) {
     var m = E.state.meta, html = '';
     tab = tab || 'coaster';
-    html += '<div class="tabs">' +
-      ['coaster', 'relic', 'enemy'].map(function (t) {
-        var nm = t === 'coaster' ? '코스터' : t === 'relic' ? '유물' : '손님';
-        return '<div class="tab' + (t === tab ? ' on' : '') + '" data-tab="' + t + '">' + nm + '</div>';
-      }).join('') + '</div>';
+    var TABS = [['coaster', '코스터'], ['relic', '유물'], ['set', '세트'], ['enemy', '손님']];
+    html += '<div class="tabs">' + TABS.map(function (t) {
+      return '<div class="tab' + (t[0] === tab ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>';
+    }).join('') + '</div>';
     if (tab === 'coaster') {
-      html += '<div class="codex-grid">';
-      CD.COASTERS.forEach(function (c) {
-        var seen = m.codex.coasters.indexOf(c.id) >= 0;
-        html += '<div class="cx' + (seen ? '' : ' locked') + '"><p class="cx-name" style="color:' + (seen ? CD.TONES[c.tone].color : '') + '">' + (seen ? c.name : '???') + '</p>' +
-          '<p class="cx-sub">' + CD.CONDS[c.cond].short + ' · ' + CD.TONES[c.tone].name + '</p>' +
-          (seen ? '<p class="cx-desc">' + fxSummary(c) + '</p>' : '') + '</div>';
+      var byTone = { green: [], blue: [], red: [], gold: [] };
+      CD.COASTERS.forEach(function (c) { byTone[c.tone].push(c); });
+      ['green', 'blue', 'red', 'gold'].forEach(function (tn) {
+        if (!byTone[tn].length) return;
+        html += '<h4 style="color:' + CD.TONES[tn].color + '">' + CD.TONES[tn].name + ' <span style="color:#8d7a66;font-weight:400">' + byTone[tn].length + '종</span></h4>';
+        html += '<div class="codex-grid">';
+        byTone[tn].forEach(function (c) {
+          var seen = m.codex.coasters.indexOf(c.id) >= 0;
+          html += '<div class="cx' + (seen ? '' : ' locked') + '"><p class="cx-name" style="color:' + (seen ? CD.TONES[c.tone].color : '') + '">' + (seen ? c.name : '???') + '</p>' +
+            '<p class="cx-sub">' + CD.CONDS[c.cond].short + '</p>' +
+            (seen ? '<p class="cx-desc">' + fxSummary(c) + '</p>' : '') + '</div>';
+        });
+        html += '</div>';
       });
-      html += '</div>';
     } else if (tab === 'relic') {
       html += '<div class="codex-grid">';
       CD.RELICS.forEach(function (r) {
         var seen = m.codex.relics.indexOf(r.id) >= 0;
+        var st = CD.setsOfRelic(r.id)[0];
         html += '<div class="cx' + (seen ? '' : ' locked') + '"><p class="cx-name">' + (RELIC_GLYPH[r.id] || '✦') + ' ' + (seen ? r.name : '???') + '</p>' +
+          (st ? '<p class="cx-sub" style="color:' + st.tone + '">' + st.name + '</p>' : '') +
           (seen ? '<p class="cx-desc">' + r.desc + '</p>' : '') + '</div>';
       });
       html += '</div>';
+    } else if (tab === 'set') {
+      html += '<div class="codex-grid one">';
+      CD.SETS.forEach(function (st) {
+        var n = E.setLevels ? E.setCount(st.id) : 0;
+        html += '<div class="cx setcx" style="border-color:' + st.tone + '55"><p class="cx-name" style="color:' + st.tone + '">' + st.name +
+          ' <span style="font-size:.6rem;color:#8d7a66">' + st.relics.length + '종</span></p>' +
+          '<p class="cx-sub">' + st.relics.map(function (id) { return CD.relicById[id].name; }).join(' · ') + '</p>' +
+          '<p class="cx-desc"><b>2</b> ' + st.b2.desc + '</p><p class="cx-desc"><b>3</b> ' + st.b3.desc + '</p></div>';
+      });
+      html += '</div>';
     } else {
-      html += '<div class="codex-grid">';
+      html += '<div class="codex-grid one">';
       CD.ENEMIES.forEach(function (e) {
         var seen = m.codex.enemies.indexOf(e.id) >= 0;
-        html += '<div class="cx' + (seen ? '' : ' locked') + '"><p class="cx-name">' + (seen ? e.name : '???') + '</p>' +
-          '<p class="cx-sub">' + (e.kind === 'boss' ? '보스' : '손님') + ' · 체력 ' + e.hp + '</p></div>';
+        var g = e.passive || {};
+        html += '<div class="cx' + (seen ? '' : ' locked') + '"><p class="cx-name">' + (seen ? e.name : '???') +
+          '<span class="cx-tag">' + (e.kind === 'boss' ? '보스' : '손님') + ' · 체력 ' + e.hp + '</span></p>' +
+          (seen && g.name ? '<p class="cx-sub">' + g.icon + ' ' + g.name + ' — ' + g.desc + '</p>' : '<p class="cx-sub">' + (seen ? '기믹 없음' : '') + '</p>') +
+          (seen && e.rage ? '<p class="cx-desc">격노 ' + Math.round(e.rage.at * 100) + '% · ' + e.rage.desc + '</p>' : '') +
+          '</div>';
       });
       html += '</div>';
     }
+    var gotC = m.codex.coasters.length, gotR = m.codex.relics.length, gotE = m.codex.enemies.length;
+    html += '<p class="modal-note">코스터 ' + gotC + '/' + CD.COASTERS.length + ' · 유물 ' + gotR + '/' + CD.RELICS.length + ' · 손님 ' + gotE + '/' + CD.ENEMIES.length + '</p>';
     openModal('도감', html);
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       t.onclick = function () { showCodex(t.dataset.tab); };
@@ -4110,7 +4177,8 @@ CD.VERSION = '2.7.0';
       '<li><b>봉인된 눈</b> — 해당 눈이 나오면 1로 변조됩니다. 주사위 위의 ❄ 표시를 보세요.</li>' +
       '<li><b>저주</b> — 보랏빛으로 잠긴 코스터 칸. 발동할 수 없고, 손님의 턴마다 다른 칸으로 옮겨갑니다.</li>' +
       '<li><b>격노</b> — 손님 체력이 일정 비율 이하가 되면 패턴이 바뀌고 공격이 강해집니다.</li>' +
-      '<li><b>반사</b> — 내가 피해를 줄 때마다 일정량을 돌려받습니다.</li></ul>' +
+      '<li><b>반사</b> — 내가 피해를 줄 때마다 일정량을 돌려받습니다.</li>' +
+      '<li><b>관통</b> — 손님의 방어와 갑주를 무시하고 체력에 바로 들어가는 피해입니다.</li></ul>' +
       '<p style="font-size:.7rem;color:#a08d75;margin-top:.6rem">손님의 의도를 누르면 기믹·행동·격노 조건을 한 번에 볼 수 있습니다.</p>';
     openModal('상태 효과', html);
   }
@@ -4133,7 +4201,9 @@ CD.VERSION = '2.7.0';
       '<h4>색의 의미</h4><ul><li><b style="color:#48cf95">초록</b> — 페어 계열, 쉽고 빠름</li><li><b style="color:#5aa0ff">파랑</b> — 트리플·스트레이트·합계, 중간</li><li><b style="color:#e5604f">빨강</b> — 복합 조합, 강력</li><li><b style="color:#e9bd58">금색</b> — 전설, 매우 어려움</li></ul>' +
       '<h4>보상</h4><p>전투마다 새 코스터·연마·유물·금화 중 하나를 고릅니다. 금화로 쉬어 체력을 회복하거나 보상 목록을 새로 고르고, 보스 뒤 술장에서 물건을 살 수 있습니다.</p>' +
       '<h4>상태 효과</h4><p>방어·취약·약화·화상·독·기세·봉인이 있습니다. 손님의 <b>의도</b>를 누르면 자세한 설명이 열립니다.</p>' +
-      '<h4>모드</h4><p>일반 여정 · 승천 0~5 · 매일 도전 · 12층 격파 후 <b>끝없는 밤</b>.</p>';
+      '<h4>유물 세트</h4><p>같은 이름의 세트 유물을 <b>2개, 3개</b> 모으면 세트 보너스가 켜집니다. 유물 창에서 진행도를 볼 수 있고, 보상 카드에는 「세트 2/3 → 3/3」처럼 미리보기가 붙습니다.</p>' +
+      '<h4>모드</h4><p>일반 여정 · 승천 0~8 · 매일 시드 · <b>도전 모드 4종</b> · 12층 격파 후 <b>끝없는 밤</b>.</p>' +
+      '<h4>도전 모드</h4><p>맨손의 밤(유물 없이) · 흔들리는 손(홀드 금지) · 한 잔만(발동 1회 고정) · 저주의 잔(저주 +1칸). 도전별 최고 기록이 남습니다.</p>';
     openModal('도움말', html);
   }
 
