@@ -3936,6 +3936,7 @@ window.SD = window.SD || {};
   UI.renderReward = function () {
     var rw = run().reward;
     if (!rw) { UI.showResult(); return; }
+    var isFinal = run().floor >= 12 && !run().endless;
     UI.show('reward');
     var b2 = b();
     $('rwKicker').textContent = run().floor === 4 || run().floor === 8 || run().floor === 12 ? '보스 격파' : '전투 승리';
@@ -3968,20 +3969,24 @@ window.SD = window.SD || {};
         el.onclick = function () { onShop(+el.getAttribute('data-shop')); };
       });
     }
-    if (rw.next) {
+    if (rw.next && !isFinal) {
       var ne = SD.ENEMY_BY_ID[rw.next.id];
       var isB = ne && (rw.next.floor === 4 || rw.next.floor === 8 || rw.next.floor === 12 || (rw.next.floor > 12 && (rw.next.floor - 12) % 6 === 0));
       $('rwNext').innerHTML = ne ? '<img src="' + SD.asset(ne.sprite) + '" alt="">' +
         '<div><div class="nm">' + (isB ? '보스 · ' : '다음 · ') + esc(ne.name) + '</div>' +
         '<div class="ds">' + (rw.next.floor) + '층 · 체력 ' + Math.round(ne.hp * SD.TUNE.hpScale(rw.next.floor) * (run().asc >= 4 && ne.boss ? 1.15 : 1) * (run().chal === 'horde' ? 1.2 : 1)) + ' 예상</div></div>' : '';
       $('rwNext').style.display = ne ? 'flex' : 'none';
+    } else {
+      $('rwNext').style.display = 'none';
     }
     $('btnRest').disabled = rw.rested;
     $('restNote').textContent = rw.rested ? '완료' : '(+' + Math.round(run().maxHp * (run().asc >= 7 ? 0.12 : 0.24)) + ')';
     $('btnReroll').disabled = rw.taken;
     $('rerollNote').textContent = '(' + (8 + rw.rerolled * 4) + 'G)';
     $('btnNext').disabled = !rw.taken;
+    $('btnNext').textContent = isFinal ? '모험 완료' : '다음 몬스터';
     $('btnNext').onclick = function () {
+      if (isFinal) { UI.showResult(); return; }
       A.play('coin');
       E.nextFloor();
       UI.mountBattle(true);
