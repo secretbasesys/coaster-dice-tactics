@@ -2577,7 +2577,9 @@ window.SD = window.SD || {};
     run.stats.floor = Math.max(run.stats.floor, run.floor);
     run.battle.goldGained = gold;
     E.meta.stats.bestFloor = Math.max(E.meta.stats.bestFloor || 0, run.floor);
+    E.meta.stats.ach.first_win = 1;
     if (run.floor >= 4) E.meta.stats.ach.act1 = 1;
+    if (run.endless && run.floor >= 22) E.meta.stats.ach.endless10 = 1;
     if (run.floor >= 8) { E.meta.stats.ach.act2 = 1; E.meta.unlocked.alchemist = true; }
     if (run.floor >= 12) E.meta.stats.ach.act3 = 1;
     run.lastWin = { gold: gold, floor: run.floor };
@@ -3979,6 +3981,7 @@ window.SD = window.SD || {};
     } else {
       $('rwNext').style.display = 'none';
     }
+    checkAchToasts();
     $('btnRest').disabled = rw.rested;
     $('restNote').textContent = rw.rested ? '완료' : '(+' + Math.round(run().maxHp * (run().asc >= 7 ? 0.12 : 0.24)) + ')';
     $('btnReroll').disabled = rw.taken;
@@ -4442,8 +4445,12 @@ window.SD = window.SD || {};
   }
 
   var seenAch = null;
+  function initAch() {
+    seenAch = {};
+    for (var k in E.meta.stats.ach) if (E.meta.stats.ach[k]) seenAch[k] = 1;
+  }
   function checkAchToasts() {
-    if (!seenAch) { seenAch = {}; for (var k in E.meta.stats.ach) if (E.meta.stats.ach[k]) seenAch[k] = 1; return; }
+    if (!seenAch) initAch();
     SD.ACHIEVEMENTS.forEach(function (a) {
       if (E.meta.stats.ach[a.id] && !seenAch[a.id]) {
         seenAch[a.id] = 1;
@@ -4455,6 +4462,7 @@ window.SD = window.SD || {};
 
   UI.boot = function () {
     E.init();
+    initAch();
     A.muted = E.meta.settings.mute;
     FX.init();
     $('modalClose').innerHTML = SD.pixIcon('close');
