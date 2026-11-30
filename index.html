@@ -1446,7 +1446,7 @@ window.SD = window.SD || {};
       flavor: '2막의 문을 지키는 마녀. 영창이 길다.',
       passives: [{ t: 'enrage', v: 5 }],
       acts: [{ t: 'channel', v: 20, turns: 1, w: 3 }, { t: 'debuff', v: 4, w: 2 }, { t: 'atk', v: 10, w: 2 }, { t: 'armor', v: 3, w: 1 }] },
-    { id: 'dawn', name: '새벽의 용', sprite: 'boss_dawn', hp: 138, tier: 3, boss: true,
+    { id: 'dawn', name: '새벽의 용', sprite: 'boss_dawn', hp: 148, tier: 3, boss: true,
       flavor: '12층의 끝에서 아침을 삼킨 용.',
       passives: [{ t: 'armor', v: 4 }, { t: 'enrage', v: 6 }, { t: 'regen', v: 3 }],
       acts: [{ t: 'atk', v: 11, w: 3 }, { t: 'multi', v: 4, n: 3, w: 2 }, { t: 'channel', v: 24, turns: 1, w: 2 }, { t: 'armor', v: 4, w: 1 }] },
@@ -2106,7 +2106,11 @@ window.SD = window.SD || {};
       dmg = Math.floor(base * mult);
       var armor = b.enemy.armor || 0;
       var ignore = fx.pierce || (res && (res.name === '쇄빙' || res.name === '과부하'));
-      if (!ignore) dmg = Math.max(1, dmg - armor);
+      var absorbed = 0;
+      if (!ignore && armor > 0) {
+        absorbed = Math.min(armor, dmg);
+        dmg = Math.max(1, dmg - armor);
+      }
       if (b.enemy.mark > 0) dmg = Math.floor(dmg * 1.25);
       dmg += b.enemy.shock || 0;
     }
@@ -2117,7 +2121,7 @@ window.SD = window.SD || {};
     if (heal && oc) heal = Math.round(heal * ocMul);
     return {
       ok: true, used: m.used, sum: m.sum, el: el, res: res, oc: oc, ocFull: ocFull, ocMul: ocMul,
-      dmg: dmg, blk: blk, heal: heal, fx: fx, hits: hits, st: st,
+      dmg: dmg, blk: blk, heal: heal, fx: fx, hits: hits, st: st, absorbed: absorbed,
       consumesAll: m.used.length === E.avail().length
     };
   };
@@ -2154,6 +2158,7 @@ window.SD = window.SD || {};
 
     // 피해
     if (pv.dmg > 0) {
+      if (pv.absorbed) b.enemy.armor = Math.max(0, (b.enemy.armor || 0) - pv.absorbed);
       E.damageEnemy(pv.dmg, { final: true, el: el });
       if (pv.dmg >= 40) run.lastHit40 = true;
     }
@@ -2308,6 +2313,8 @@ window.SD = window.SD || {};
     var hpScale = SD.TUNE.hpScale(floor);
     if (run.asc >= 1 && !enemyBase.boss) hpScale *= 1.08;
     if (run.asc >= 4 && enemyBase.boss) hpScale *= 1.15;
+    if (run.asc >= 6) hpScale *= 1.08;
+    if (run.asc >= 8) hpScale *= 1.1;
     if (run.chal === 'horde') hpScale *= 1.2;
     if (floor > 12) hpScale *= 1 + (floor - 12) * 0.06;
     var hp = Math.round(enemyBase.hp * hpScale);
@@ -2404,7 +2411,7 @@ window.SD = window.SD || {};
 
   E.intentValue = function (a) {
     var b = E.run.battle, en = b.enemy, run = E.run;
-    var scale = SD.TUNE.atkScale(run.floor) + (run.asc >= 2 ? 1 : 0) + (en.atkBuff || 0);
+    var scale = SD.TUNE.atkScale(run.floor) + (run.asc >= 2 ? 1 : 0) + (run.asc >= 8 ? 2 : 0) + (en.atkBuff || 0);
     if (a.v === undefined) return 0;
     if (a.t === 'atk' || a.t === 'multi' || a.t === 'drain' || a.t === 'channel' || a.t === 'debuff' || a.t === 'tax') {
       return Math.max(1, Math.round(a.v * scale));
